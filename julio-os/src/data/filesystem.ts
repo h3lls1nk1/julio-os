@@ -2,10 +2,12 @@ import readme from "../content/README.md?raw";
 
 import type { DirectoryNode } from "../types/filesystem";
 import { profile } from "./profile";
+import { createProjectsFilesystem } from "../utils/projectFilesystem";
 
 import about from "../content/personal/about.md?raw";
 import experience from "../content/personal/experience.md?raw";
 import education from "../content/personal/education.md?raw";
+
 
 export const filesystem: DirectoryNode = {
   id: "home",
@@ -50,38 +52,7 @@ export const filesystem: DirectoryNode = {
       ],
     },
 
-    {
-      id: "projects",
-      name: "Proyectos",
-      type: "directory",
-
-      children: [
-        {
-          id: "development",
-          name: "Desarrollo",
-          type: "directory",
-          children: [],
-        },
-        {
-          id: "cybersecurity",
-          name: "Ciberseguridad",
-          type: "directory",
-          children: [],
-        },
-        {
-          id: "ai",
-          name: "Inteligencia Artificial",
-          type: "directory",
-          children: [],
-        },
-        {
-          id: "systems",
-          name: "Sistemas",
-          type: "directory",
-          children: [],
-        },
-      ],
-    },
+    createProjectsFilesystem(),
 
     {
       id: "certifications",
