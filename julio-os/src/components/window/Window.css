@@ -112,3 +112,17 @@
     background-color: var(--color-background);
     color: var(--color-text-secondary);
 }
+
+.window-maximized {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.window-maximized .window-header {
+    cursor: default;
+}
+
+.window-maximized .window-header:active {
+    cursor: default;
+}

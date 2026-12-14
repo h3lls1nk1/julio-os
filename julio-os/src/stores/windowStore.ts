@@ -6,6 +6,9 @@ interface WindowStore {
   windows: WindowState[];
   nextZIndex: number;
   activeWindowId: string | null;
+  minimizeWindow: (id: string) => void;
+  restoreWindow: (id: string) => void;
+  toggleMaximize: (id: string) => void;
 
   focusWindow: (id: string) => void;
 
@@ -118,5 +121,52 @@ export const useWindowStore = create<WindowStore>((set) => ({
         nextZIndex: state.nextZIndex + 1,
       };
     });
+  },
+
+  minimizeWindow: (id) => {
+    set((state) => {
+      const windows = state.windows.map((window) =>
+        window.id === id ? { ...window, isMinimized: true } : window,
+      );
+
+      const nextWindow = windows
+        .filter((window) => !window.isMinimized)
+        .sort((a, b) => b.zIndex - a.zIndex)[0];
+
+      return {
+        windows,
+        activeWindowId: nextWindow?.id ?? null,
+      };
+    });
+  },
+
+  restoreWindow: (id) => {
+    set((state) => ({
+      windows: state.windows.map((window) =>
+        window.id === id
+          ? {
+              ...window,
+              isMinimized: false,
+              zIndex: state.nextZIndex,
+            }
+          : window,
+      ),
+
+      activeWindowId: id,
+      nextZIndex: state.nextZIndex + 1,
+    }));
+  },
+
+  toggleMaximize: (id) => {
+    set((state) => ({
+      windows: state.windows.map((window) =>
+        window.id === id
+          ? {
+              ...window,
+              isMaximized: !window.isMaximized,
+            }
+          : window,
+      ),
+    }));
   },
 }));
