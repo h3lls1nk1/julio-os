@@ -4,15 +4,17 @@ import DockItem from './DockItem'
 import './Dock.css'
 
 export default function Dock() {
-    const hasMaximizedWindow = useWindowStore((state) =>
+    const hasExpandedWindow = useWindowStore((state) =>
         state.windows.some(
-            (window) => window.isMaximized && !window.isMinimized
+            (window) =>
+                (window.isMaximized || window.snapped !== null)
+                && !window.isMinimized
         )
     )
 
     return (
         <div
-            className={`dock-container ${hasMaximizedWindow ? 'dock-autohide' : ''
+            className={`dock-container ${hasExpandedWindow ? 'dock-autohide' : ''
                 }`}
         >
             <nav className="dock" aria-label="Aplicaciones">

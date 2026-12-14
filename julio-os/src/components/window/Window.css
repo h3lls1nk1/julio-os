@@ -142,8 +142,3 @@
 .window-snapped .window-header:active {
     cursor: grabbing;
 }
-
-.rnd-maximized {
-    width: 100% !important;
-    height: calc(100dvh - var(--topbar-height)) !important;
-}

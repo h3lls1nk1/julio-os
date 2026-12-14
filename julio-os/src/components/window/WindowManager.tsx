@@ -2,16 +2,21 @@ import { useWindowStore } from '../../stores/windowStore'
 import Window from './Window'
 import './WindowManager.css'
 import SnapPreview from './SnapPreview'
+import { useWorkspaceSize } from '../../hooks/useWorkspaceSize'
 
 export default function WindowManager() {
     const windows = useWindowStore((state) => state.windows)
-    const hasMaximizedWindow = windows.some(
-        (window) => window.isMaximized && !window.isMinimized
+    const hasExpandedWindow = windows.some(
+        (window) =>
+            (window.isMaximized || window.snapped !== null)
+            && !window.isMinimized
     )
+    const { workspaceRef, size } = useWorkspaceSize()
 
     return (
         <div
-            className={`window-manager ${hasMaximizedWindow ? 'window-manager-expanded' : ''
+            ref={workspaceRef}
+            className={`window-manager ${hasExpandedWindow ? 'window-manager-expanded' : ''
                 }`}
         >
             <SnapPreview />
@@ -20,6 +25,7 @@ export default function WindowManager() {
                 <Window
                     key={windowData.id}
                     windowData={windowData}
+                    workspace={size}
                 >
                     <div className="p-6">
                         <h2 className="text-2xl font-bold">

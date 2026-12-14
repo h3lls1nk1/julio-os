@@ -7,13 +7,20 @@ import { useWindowStore } from '../../stores/windowStore'
 import { applications } from '../../config/applications'
 import './Window.css'
 import { detectSnapZone } from '../../utils/windowSnap'
+import type { WorkspaceSize } from '../../hooks/useWorkspaceSize'
+import { getWindowBounds } from '../../utils/windowBounds'
 
 interface WindowProps {
     windowData: WindowState
+    workspace: WorkspaceSize
     children?: ReactNode
 }
 
-export default function Window({ windowData, children }: WindowProps) {
+export default function Window({
+    windowData,
+    workspace,
+    children,
+}: WindowProps) {
     const closeWindow = useWindowStore((state) => state.closeWindow)
     const moveWindow = useWindowStore((state) => state.moveWindow)
     const resizeWindow = useWindowStore((state) => state.resizeWindow)
@@ -158,22 +165,24 @@ export default function Window({ windowData, children }: WindowProps) {
         setSnapZone(zone)
     }
 
+    const bounds = getWindowBounds(windowData, workspace)
+
     const getWindowSize = () => {
         if (isMaximized) {
             return {
-                width: '100%',
-                height: '100%',
+                width: workspace.width,
+                height: workspace.height,
             }
         }
 
         if (snapped) {
             return {
-                width: '50%',
-                height: '100%',
+                width: workspace.width / 2,
+                height: workspace.height,
             }
         }
 
-        return windowData.size
+        return bounds.size
     }
 
     const getWindowPosition = () => {
@@ -182,15 +191,13 @@ export default function Window({ windowData, children }: WindowProps) {
         }
 
         if (snapped === 'right') {
-            const workspace = document.querySelector('.window-manager')
-
             return {
-                x: (workspace?.clientWidth ?? window.innerWidth) / 2,
+                x: workspace.width / 2,
                 y: 0,
             }
         }
 
-        return windowData.position
+        return bounds.position
     }
 
     const applySnap = (): boolean => {
@@ -208,14 +215,12 @@ export default function Window({ windowData, children }: WindowProps) {
     }
 
     return (
-        <Rnd
-            className={isMaximized ? 'rnd-maximized' : ''}
-            
+        <Rnd          
             size={getWindowSize()}
             position={getWindowPosition()}
 
-            minWidth={isAdjusted ? 0 : 350}
-            minHeight={isAdjusted ? 0 : 200}
+            minWidth={isAdjusted ? 0 : Math.min(350, workspace.width)}
+            minHeight={isAdjusted ? 0 : Math.min(200, workspace.height)}
 
             disableDragging={isAdjusted}
             enableResizing={!isAdjusted}
