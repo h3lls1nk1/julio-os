@@ -1,56 +1,47 @@
+import { useState } from 'react'
+
 import {
-    Folder,
-    FileText,
-    FileImage,
-    File,
-    Link,
     FolderOpen,
+    ChevronUp,
+    ChevronDown,
 } from 'lucide-react'
 
 import type { FileSystemNode } from '../../../types/filesystem'
 
+import type {
+    ViewMode,
+    SortConfig,
+    SortField,
+} from '../types'
+
+import ExplorerItem from './ExplorerItem'
+
 interface ExplorerContentProps {
     items: FileSystemNode[]
+    viewMode: ViewMode
+    sortConfig: SortConfig
+    onSort: (field: SortField) => void
     onOpen: (item: FileSystemNode) => void
 }
 
-function getFileIcon(item: FileSystemNode) {
-    if (item.type === 'directory') return Folder
-
-    switch (item.fileType) {
-        case 'markdown':
-        case 'text':
-            return FileText
-
-        case 'image':
-            return FileImage
-
-        case 'link':
-            return Link
-
-        default:
-            return File
-    }
-}
-
-function getFileType(item: FileSystemNode) {
-    if (item.type === 'directory') return 'Carpeta'
-
-    const types = {
-        markdown: 'Markdown',
-        pdf: 'Documento PDF',
-        image: 'Imagen',
-        link: 'Enlace',
-        text: 'Texto',
-    }
-
-    return types[item.fileType]
-}
+const columns: {
+    field: SortField
+    label: string
+}[] = [
+        { field: 'name', label: 'Nombre' },
+        { field: 'type', label: 'Tipo' },
+        { field: 'modifiedAt', label: 'Modificación' },
+    ]
 
 export default function ExplorerContent({
     items,
+    viewMode,
+    sortConfig,
+    onSort,
     onOpen,
 }: ExplorerContentProps) {
+    const [selectedId, setSelectedId] = useState<string | null>(null)
+
     if (items.length === 0) {
         return (
             <div className="explorer-empty">
@@ -61,56 +52,54 @@ export default function ExplorerContent({
     }
 
     return (
-        <div className="explorer-content">
+        <div
+            className="explorer-content"
+            onClick={() => setSelectedId(null)}
+        >
+            {viewMode === 'list' && (
+                <div className="explorer-list-header">
 
-            <div className="explorer-list-header">
-                <span>Nombre</span>
-                <span>Tipo</span>
-                <span>Modificación</span>
-            </div>
+                    {columns.map((column) => (
+                        <button
+                            key={column.field}
+                            className="explorer-sort-button"
+                            onClick={(event) => {
+                                event.stopPropagation()
+                                onSort(column.field)
+                            }}
+                        >
+                            {column.label}
 
-            {items.map((item) => {
-                const Icon = getFileIcon(item)
+                            {sortConfig.field === column.field && (
+                                sortConfig.direction === 'asc'
+                                    ? <ChevronUp size={15} />
+                                    : <ChevronDown size={15} />
+                            )}
 
-                return (
-                    <button
+                        </button>
+                    ))}
+
+                </div>
+            )}
+
+            <div
+                className={
+                    viewMode === 'grid'
+                        ? 'explorer-grid'
+                        : 'explorer-list'
+                }
+            >
+                {items.map((item) => (
+                    <ExplorerItem
                         key={item.id}
-                        className="explorer-row"
-                        onDoubleClick={() => onOpen(item)}
-                        onKeyDown={(event) => {
-                            if (event.key === 'Enter') onOpen(item)
-                        }}
-                    >
-                        <div className="explorer-item-name">
-
-                            <Icon
-                                size={26}
-                                strokeWidth={1.5}
-                                className={
-                                    item.type === 'directory'
-                                        ? 'folder-icon'
-                                        : 'file-icon'
-                                }
-                            />
-
-                            <span className="truncate">
-                                {item.name}
-                            </span>
-
-                        </div>
-
-                        <span className="explorer-item-type">
-                            {getFileType(item)}
-                        </span>
-
-                        <span className="explorer-item-date">
-                            {item.modifiedAt ?? '—'}
-                        </span>
-
-                    </button>
-                )
-            })}
-
+                        item={item}
+                        viewMode={viewMode}
+                        selected={selectedId === item.id}
+                        onSelect={() => setSelectedId(item.id)}
+                        onOpen={() => onOpen(item)}
+                    />
+                ))}
+            </div>
         </div>
     )
 }

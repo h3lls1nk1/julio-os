@@ -6,11 +6,13 @@ import {
 } from '../../utils/filesystem'
 
 import { useExplorerNavigation } from './hooks/useExplorerNavigation'
+import { useExplorerView } from './hooks/useExplorerView'
 
 import ExplorerToolbar from './components/ExplorerToolbar'
 import ExplorerSidebar from './components/ExplorerSidebar'
 import ExplorerContent from './components/ExplorerContent'
 import ExplorerStatusBar from './components/ExplorerStatusBar'
+
 
 import './Explorer.css'
 
@@ -27,6 +29,14 @@ export default function Explorer() {
     } = useExplorerNavigation()
 
     const items = listDirectory(currentPath)
+
+    const {
+        viewMode,
+        setViewMode,
+        sortConfig,
+        changeSort,
+        sortedItems,
+    } = useExplorerView(items)
 
     const openItem = (item: FileSystemNode) => {
         if (item.type === 'directory') {
@@ -49,6 +59,8 @@ export default function Explorer() {
                 canGoBack={canGoBack}
                 canGoForward={canGoForward}
                 canGoUp={canGoUp}
+                viewMode={viewMode}
+                onViewChange={setViewMode}
             />
 
             <div className="explorer-body">
@@ -59,7 +71,11 @@ export default function Explorer() {
                 />
 
                 <ExplorerContent
-                    items={items}
+                    key={currentPath}
+                    items={sortedItems}
+                    viewMode={viewMode}
+                    sortConfig={sortConfig}
+                    onSort={changeSort}
                     onOpen={openItem}
                 />
 

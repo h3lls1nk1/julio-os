@@ -3,7 +3,10 @@ import {
     ChevronRight,
     ArrowUp,
     Search,
+    LayoutGrid,
+    List,
 } from 'lucide-react'
+import type { ViewMode } from '../types'
 
 import ExplorerBreadcrumbs from './ExplorerBreadcrumbs'
 
@@ -16,6 +19,8 @@ interface ExplorerToolbarProps {
     canGoBack: boolean
     canGoForward: boolean
     canGoUp: boolean
+    viewMode: ViewMode
+    onViewChange: (mode: ViewMode) => void
 }
 
 export default function ExplorerToolbar({
@@ -27,6 +32,8 @@ export default function ExplorerToolbar({
     canGoBack,
     canGoForward,
     canGoUp,
+    viewMode,
+    onViewChange,
 }: ExplorerToolbarProps) {
     return (
         <div className="explorer-toolbar">
@@ -68,6 +75,30 @@ export default function ExplorerToolbar({
                     currentPath={currentPath}
                     onNavigate={onNavigate}
                 />
+
+            </div>
+
+            <div className="explorer-view-switch">
+
+                <button
+                    title="Vista de lista"
+                    aria-label="Vista de lista"
+                    aria-pressed={viewMode === 'list'}
+                    className={viewMode === 'list' ? 'view-active' : ''}
+                    onClick={() => onViewChange('list')}
+                >
+                    <List size={19} />
+                </button>
+
+                <button
+                    title="Vista de cuadrícula"
+                    aria-label="Vista de cuadrícula"
+                    aria-pressed={viewMode === 'grid'}
+                    className={viewMode === 'grid' ? 'view-active' : ''}
+                    onClick={() => onViewChange('grid')}
+                >
+                    <LayoutGrid size={18} />
+                </button>
 
             </div>
 

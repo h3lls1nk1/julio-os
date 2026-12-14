@@ -345,3 +345,150 @@
 
     background-color: rgb(41 79 19 / 7%);
 }
+
+.explorer-view-switch {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+    padding: 3px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+
+    background-color: rgb(41 79 19 / 4%);
+}
+
+.explorer-toolbar .explorer-view-switch button {
+    width: 30px;
+    height: 28px;
+
+    border-radius: 6px;
+}
+
+.explorer-toolbar .explorer-view-switch .view-active {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.explorer-toolbar .explorer-view-switch .view-active:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.explorer-sort-button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    width: fit-content;
+
+    font-weight: 600;
+
+    transition: color 0.15s ease;
+}
+
+.explorer-sort-button:hover {
+    color: var(--color-primary);
+}
+
+.explorer-grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(110px, 1fr)
+    );
+
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.explorer-grid-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 120px;
+
+    padding: 14px 8px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    user-select: none;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.explorer-grid-item .explorer-item-name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+}
+
+.grid-item-label {
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+.explorer-grid-item:hover {
+    background-color: rgb(41 79 19 / 7%);
+}
+
+.explorer-row.explorer-selected,
+.explorer-grid-item.explorer-selected {
+    background-color: rgb(41 79 19 / 13%);
+}
+
+.explorer-grid-item.explorer-selected {
+    border-color: rgb(41 79 19 / 35%);
+}
+
+.explorer-row.explorer-selected {
+    border-radius: 8px;
+}
+
+.explorer-grid-item:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+@container (max-width: 720px) {
+    .explorer-list-header button:last-child {
+        display: none;
+    }
+}
+
+@container (max-width: 400px) {
+    .explorer-list-header button:nth-child(2) {
+        display: none;
+    }
+
+    .explorer-toolbar {
+        gap: 3px;
+    }
+
+    .explorer-navigation {
+        gap: 0;
+    }
+
+    .explorer-toolbar button {
+        width: 28px;
+    }
+
+    .explorer-grid {
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(85px, 1fr)
+        );
+    }
+}
