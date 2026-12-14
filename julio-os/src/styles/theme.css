@@ -1,0 +1,27 @@
+:root {
+    /* Fondos */
+    --color-background: #f5efdf;
+    --color-surface: #fff8e9;
+    --color-surface-secondary: #eae2cf;
+
+    /* Textos */
+    --color-text: #103524;
+    --color-text-secondary: #5c7659;
+
+    /* Colores principales */
+    --color-primary: #294f13;
+    --color-primary-hover: #38691c;
+
+    /* Bordes y sombras */
+    --color-border: #d3c8ac;
+    --shadow-window: 0 12px 40px rgb(0 0 0 / 20%);
+
+    /* Tamaños */
+    --radius-window: 18px;
+    --radius-button: 10px;
+    --topbar-height: 44px;
+    --dock-height: 68px;
+
+    /* Fondo de pantalla */
+    --wallpaper: url('/wallpapers/galicia-day.png');
+}
