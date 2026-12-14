@@ -38,7 +38,13 @@ export default function Window({ windowData, children }: WindowProps) {
         (state) => state.toggleMaximize
     )
 
-    const { isMaximized, isMinimized } = windowData
+    const snapWindow = useWindowStore(
+        (state) => state.snapWindow
+    )
+
+    const { isMaximized, isMinimized, snapped } = windowData
+
+    const isAdjusted = isMaximized || snapped !== null
 
     const Icon = app?.icon
 
@@ -53,7 +59,7 @@ export default function Window({ windowData, children }: WindowProps) {
     const handlePointerDown = (
         event: PointerEvent<HTMLElement>
     ) => {
-        if (!isMaximized || event.button !== 0) return
+        if (!isAdjusted || event.button !== 0) return
 
         if (
             (event.target as HTMLElement).closest('.window-controls')
@@ -87,7 +93,11 @@ export default function Window({ windowData, children }: WindowProps) {
 
             drag.dragging = true
 
-            toggleMaximize(windowData.id)
+            if (isMaximized) {
+                toggleMaximize(windowData.id)
+            } else {
+                snapWindow(windowData.id, null)
+            }
         }
 
         const workspace = event.currentTarget.closest('.window-manager')
@@ -123,7 +133,12 @@ export default function Window({ windowData, children }: WindowProps) {
     const handlePointerUp = (
         event: PointerEvent<HTMLElement>
     ) => {
+        if (dragStart.current?.dragging && event.type === 'pointerup') {
+            applySnap()
+        }
+
         setSnapZone(null)
+
         dragStart.current = null
 
         if (event.currentTarget.hasPointerCapture(event.pointerId)) {
@@ -143,25 +158,67 @@ export default function Window({ windowData, children }: WindowProps) {
         setSnapZone(zone)
     }
 
+    const getWindowSize = () => {
+        if (isMaximized) {
+            return {
+                width: '100%',
+                height: '100%',
+            }
+        }
+
+        if (snapped) {
+            return {
+                width: '50%',
+                height: '100%',
+            }
+        }
+
+        return windowData.size
+    }
+
+    const getWindowPosition = () => {
+        if (isMaximized || snapped === 'left') {
+            return { x: 0, y: 0 }
+        }
+
+        if (snapped === 'right') {
+            const workspace = document.querySelector('.window-manager')
+
+            return {
+                x: (workspace?.clientWidth ?? window.innerWidth) / 2,
+                y: 0,
+            }
+        }
+
+        return windowData.position
+    }
+
+    const applySnap = (): boolean => {
+        const zone = useWindowStore.getState().snapZone
+
+        if (!zone) return false
+
+        if (zone === 'top') {
+            toggleMaximize(windowData.id)
+        } else {
+            snapWindow(windowData.id, zone)
+        }
+
+        return true
+    }
+
     return (
         <Rnd
-            size={
-                isMaximized
-                    ? { width: '100%', height: '100%' }
-                    : windowData.size
-            }
+            className={isMaximized ? 'rnd-maximized' : ''}
+            
+            size={getWindowSize()}
+            position={getWindowPosition()}
 
-            position={
-                isMaximized
-                    ? { x: 0, y: 0 }
-                    : windowData.position
-            }
+            minWidth={isAdjusted ? 0 : 350}
+            minHeight={isAdjusted ? 0 : 200}
 
-            minWidth={isMaximized ? 0 : 350}
-            minHeight={isMaximized ? 0 : 200}
-
-            disableDragging={isMaximized}
-            enableResizing={!isMaximized}
+            disableDragging={isAdjusted}
+            enableResizing={!isAdjusted}
 
             bounds="parent"
             dragHandleClassName="window-header"
@@ -173,7 +230,10 @@ export default function Window({ windowData, children }: WindowProps) {
             }}
 
             onDragStop={(_, data) => {
-                moveWindow(windowData.id, data.x, data.y)
+                if (!applySnap()) {
+                    moveWindow(windowData.id, data.x, data.y)
+                }
+
                 setSnapZone(null)
             }}
 
@@ -199,10 +259,11 @@ export default function Window({ windowData, children }: WindowProps) {
         >
             <section
                 className={`
-                window
-                ${isActive ? 'window-active' : ''}
-                ${isMaximized ? 'window-maximized' : ''}
-                `}
+                    window
+                    ${isActive ? 'window-active' : ''}
+                    ${isMaximized ? 'window-maximized' : ''}
+                    ${snapped ? 'window-snapped' : ''}
+                    `}
                 aria-label={windowData.title}
                 onPointerDownCapture={() => focusWindow(windowData.id)}
                 onFocusCapture={() => focusWindow(windowData.id)}

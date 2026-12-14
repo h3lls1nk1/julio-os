@@ -16,4 +16,6 @@ export interface WindowState {
   isMinimized: boolean;
   isMaximized: boolean;
   zIndex: number;
+
+  snapped: "left" | "right" | null;
 }

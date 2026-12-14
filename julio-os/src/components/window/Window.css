@@ -128,3 +128,22 @@
 .window-maximized .window-header:active {
     cursor: grabbing;
 }
+
+.window-snapped {
+    border-radius: 0;
+    box-shadow: none;
+    border: 1px solid var(--color-border);
+}
+
+.window-snapped .window-header {
+    cursor: grab;
+}
+
+.window-snapped .window-header:active {
+    cursor: grabbing;
+}
+
+.rnd-maximized {
+    width: 100% !important;
+    height: calc(100dvh - var(--topbar-height)) !important;
+}

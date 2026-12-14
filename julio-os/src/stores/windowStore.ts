@@ -28,6 +28,8 @@ interface WindowStore {
 
   snapZone: SnapZone;
   setSnapZone: (zone: SnapZone) => void;
+
+  snapWindow: (id: string, zone: "left" | "right" | null) => void;
 }
 
 export const useWindowStore = create<WindowStore>((set) => ({
@@ -60,6 +62,7 @@ export const useWindowStore = create<WindowStore>((set) => ({
           isMinimized: false,
           isMaximized: false,
           zIndex: state.nextZIndex,
+          snapped: null,
         },
       ],
 
@@ -169,9 +172,11 @@ export const useWindowStore = create<WindowStore>((set) => ({
           ? {
               ...window,
               isMaximized: !window.isMaximized,
+              snapped: null,
             }
           : window,
       ),
+      snapZone: null,
     }));
   },
 
@@ -181,5 +186,20 @@ export const useWindowStore = create<WindowStore>((set) => ({
 
       return { snapZone: zone };
     });
+  },
+
+  snapWindow: (id, zone) => {
+    set((state) => ({
+      windows: state.windows.map((window) =>
+        window.id === id
+          ? {
+              ...window,
+              snapped: zone,
+              isMaximized: false,
+            }
+          : window,
+      ),
+      snapZone: null,
+    }));
   },
 }));
