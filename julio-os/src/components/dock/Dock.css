@@ -1,9 +1,20 @@
-.dock {
+.dock-container {
     position: absolute;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%);
+    bottom: 0;
+    left: 0;
 
+    width: 100%;
+    height: calc(var(--dock-height) + 32px);
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    pointer-events: none;
+    z-index: 100;
+}
+
+.dock {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -21,7 +32,11 @@
     box-shadow: 0 8px 32px rgb(0 0 0 / 15%);
 
     user-select: none;
-    z-index: 100;
+    pointer-events: auto;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
 }
 
 .dock-item {
@@ -84,4 +99,39 @@
     opacity: 1;
     visibility: visible;
     transform: translateX(-50%) translateY(0);
+}
+
+/* Zona de activación inferior */
+.dock-container.dock-autohide::before {
+    content: "";
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 12px;
+
+    pointer-events: auto;
+
+}
+
+/* Dock oculto */
+.dock-container.dock-autohide .dock {
+    transform: translateY(120px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Mantener activa la zona mientras aparece el dock */
+.dock-container.dock-autohide:hover {
+    pointer-events: auto;
+}
+
+/* Mostrar dock */
+.dock-container.dock-autohide:hover .dock,
+.dock-container.dock-autohide:focus-within .dock {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
 }

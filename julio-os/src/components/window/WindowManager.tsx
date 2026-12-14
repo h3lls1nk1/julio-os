@@ -4,9 +4,15 @@ import './WindowManager.css'
 
 export default function WindowManager() {
     const windows = useWindowStore((state) => state.windows)
+    const hasMaximizedWindow = windows.some(
+        (window) => window.isMaximized && !window.isMinimized
+    )
 
     return (
-        <div className="window-manager">
+        <div
+            className={`window-manager ${hasMaximizedWindow ? 'window-manager-expanded' : ''
+                }`}
+        >
             {windows.map((windowData) => (
                 <Window
                     key={windowData.id}
