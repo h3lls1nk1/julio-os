@@ -7,12 +7,12 @@ import {
 
 import { useExplorerNavigation } from './hooks/useExplorerNavigation'
 import { useExplorerView } from './hooks/useExplorerView'
+import { useExplorerSearch } from './hooks/useExplorerSearch'
 
 import ExplorerToolbar from './components/ExplorerToolbar'
 import ExplorerSidebar from './components/ExplorerSidebar'
 import ExplorerContent from './components/ExplorerContent'
 import ExplorerStatusBar from './components/ExplorerStatusBar'
-
 
 import './Explorer.css'
 
@@ -28,7 +28,19 @@ export default function Explorer() {
         canGoUp,
     } = useExplorerNavigation()
 
-    const items = listDirectory(currentPath)
+    const {
+        query,
+        setQuery,
+        isSearching,
+        hasQuery,
+        results,
+        openSearch,
+        closeSearch,
+    } = useExplorerSearch(currentPath)
+
+    const items = hasQuery
+        ? results.map((result) => result.node)
+        : listDirectory(currentPath)
 
     const {
         viewMode,
@@ -38,9 +50,28 @@ export default function Explorer() {
         sortedItems,
     } = useExplorerView(items)
 
+    const handleNavigate = (path: string) => {
+        closeSearch()
+        navigate(path)
+    }
+
+    const getItemPath = (item: FileSystemNode) => {
+        if (hasQuery) {
+            const result = results.find(
+                (result) => result.node.id === item.id
+            )
+
+            if (result) return result.path
+        }
+
+        return joinPath(currentPath, item.name)
+    }
+
     const openItem = (item: FileSystemNode) => {
+        const path = getItemPath(item)
+
         if (item.type === 'directory') {
-            navigate(joinPath(currentPath, item.name))
+            handleNavigate(path)
             return
         }
 
@@ -52,22 +83,42 @@ export default function Explorer() {
 
             <ExplorerToolbar
                 currentPath={currentPath}
-                onNavigate={navigate}
-                onGoBack={goBack}
-                onGoForward={goForward}
-                onGoUp={goUp}
+                onNavigate={handleNavigate}
+
+                onGoBack={() => {
+                    closeSearch()
+                    goBack()
+                }}
+
+                onGoForward={() => {
+                    closeSearch()
+                    goForward()
+                }}
+
+                onGoUp={() => {
+                    closeSearch()
+                    goUp()
+                }}
+
                 canGoBack={canGoBack}
                 canGoForward={canGoForward}
                 canGoUp={canGoUp}
+
                 viewMode={viewMode}
                 onViewChange={setViewMode}
+
+                isSearching={isSearching}
+                query={query}
+                onSearchChange={setQuery}
+                onSearchOpen={openSearch}
+                onSearchClose={closeSearch}
             />
 
             <div className="explorer-body">
 
                 <ExplorerSidebar
                     currentPath={currentPath}
-                    onNavigate={navigate}
+                    onNavigate={handleNavigate}
                 />
 
                 <ExplorerContent
@@ -77,6 +128,9 @@ export default function Explorer() {
                     sortConfig={sortConfig}
                     onSort={changeSort}
                     onOpen={openItem}
+                    isSearching={hasQuery}
+                    getItemPath={getItemPath}
+                    onNavigate={handleNavigate}
                 />
 
             </div>

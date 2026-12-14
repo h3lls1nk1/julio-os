@@ -9,6 +9,7 @@ import {
 import type { ViewMode } from '../types'
 
 import ExplorerBreadcrumbs from './ExplorerBreadcrumbs'
+import ExplorerSearch from './ExplorerSearch'
 
 interface ExplorerToolbarProps {
     currentPath: string
@@ -21,6 +22,11 @@ interface ExplorerToolbarProps {
     canGoUp: boolean
     viewMode: ViewMode
     onViewChange: (mode: ViewMode) => void
+    isSearching: boolean
+    query: string
+    onSearchChange: (value: string) => void
+    onSearchOpen: () => void
+    onSearchClose: () => void
 }
 
 export default function ExplorerToolbar({
@@ -34,6 +40,11 @@ export default function ExplorerToolbar({
     canGoUp,
     viewMode,
     onViewChange,
+    isSearching,
+    query,
+    onSearchChange,
+    onSearchOpen,
+    onSearchClose,
 }: ExplorerToolbarProps) {
     return (
         <div className="explorer-toolbar">
@@ -71,10 +82,18 @@ export default function ExplorerToolbar({
 
             <div className="explorer-address">
 
-                <ExplorerBreadcrumbs
-                    currentPath={currentPath}
-                    onNavigate={onNavigate}
-                />
+                {isSearching ? (
+                    <ExplorerSearch
+                        query={query}
+                        onChange={onSearchChange}
+                        onClose={onSearchClose}
+                    />
+                ) : (
+                    <ExplorerBreadcrumbs
+                        currentPath={currentPath}
+                        onNavigate={onNavigate}
+                    />
+                )}
 
             </div>
 
@@ -103,9 +122,11 @@ export default function ExplorerToolbar({
             </div>
 
             <button
+                type="button"
                 title="Buscar"
                 aria-label="Buscar"
-                disabled
+                aria-pressed={isSearching}
+                onClick={isSearching ? onSearchClose : onSearchOpen}
             >
                 <Search size={20} />
             </button>

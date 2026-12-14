@@ -1,4 +1,4 @@
-import type { DirectoryNode, FileSystemNode } from "../types/filesystem";
+import type { DirectoryNode, FileSystemNode, SearchResult } from "../types/filesystem";
 
 import { filesystem } from "../data/filesystem";
 
@@ -102,4 +102,53 @@ export function listDirectory(
 
       return a.name.localeCompare(b.name, "es");
     });
+}
+
+function normalizeSearchText(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+export function searchFiles(
+  query: string,
+  currentPath: string = HOME_PATH,
+): SearchResult[] {
+  const results: SearchResult[] = [];
+
+  const normalizedQuery = normalizeSearchText(query);
+
+  if (!normalizedQuery) return [];
+
+  const directory = getDirectoryByPath(currentPath);
+
+  if (!directory) return [];
+
+  function searchDirectory(directory: DirectoryNode, path: string) {
+    for (const node of directory.children) {
+      if (node.hidden) continue;
+
+      const nodePath = joinPath(path, node.name);
+
+      const normalizedName = normalizeSearchText(node.name);
+
+      if (normalizedName.includes(normalizedQuery)) {
+        results.push({
+          node,
+          path: nodePath,
+          parentPath: path,
+        });
+      }
+
+      if (node.type === "directory") {
+        searchDirectory(node, nodePath);
+      }
+    }
+  }
+
+  searchDirectory(directory, currentPath);
+
+  return results;
 }

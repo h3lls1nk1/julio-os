@@ -21,3 +21,9 @@ export interface FileNode extends BaseNode {
 }
 
 export type FileSystemNode = DirectoryNode | FileNode;
+
+export interface SearchResult {
+  node: FileSystemNode;
+  path: string;
+  parentPath: string;
+}

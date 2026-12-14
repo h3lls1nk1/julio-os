@@ -492,3 +492,140 @@
         );
     }
 }
+
+.explorer-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.explorer-search input {
+    flex: 1;
+    min-width: 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-size: 13px;
+    color: var(--color-text);
+}
+
+.explorer-search input::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.explorer-address:focus-within {
+    border-color: var(--color-primary);
+
+    box-shadow: 0 0 0 3px rgb(41 79 19 / 8%);
+}
+
+.explorer-toolbar .explorer-search button {
+    width: 24px;
+    height: 24px;
+}
+
+.explorer-result-location {
+    display: block;
+
+    margin-top: 3px;
+
+    max-width: 100%;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    font-size: 11px;
+    font-weight: 400;
+
+    color: var(--color-text-secondary);
+}
+
+.explorer-context-menu {
+    position: fixed;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    width: 220px;
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+
+    overflow-y: auto;
+
+    padding: 6px;
+
+    background-color: rgb(255 248 233 / 96%);
+    backdrop-filter: blur(20px);
+
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+
+    box-shadow: 0 8px 32px rgb(0 0 0 / 18%);
+
+    z-index: 9999;
+
+    user-select: none;
+}
+
+.explorer-context-menu button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 10px 12px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-align: left;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.explorer-context-menu button:hover,
+.explorer-context-menu button:focus-visible {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.context-divider {
+    height: 1px;
+
+    margin: 3px 6px;
+
+    background-color: var(--color-border);
+}
+
+@keyframes context-menu-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .explorer-context-menu {
+        transform-origin: top left;
+        animation: context-menu-appear 0.12s ease-out;
+    }
+}

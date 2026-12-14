@@ -1,5 +1,6 @@
 import type { FileSystemNode } from '../../../types/filesystem'
 import type { ViewMode } from '../types'
+import type { MouseEvent } from 'react'
 
 import {
     getFileIcon,
@@ -12,6 +13,8 @@ interface ExplorerItemProps {
     selected: boolean
     onSelect: () => void
     onOpen: () => void
+    onContextMenu: (event: MouseEvent<HTMLButtonElement>) => void
+    location?: string
 }
 
 export default function ExplorerItem({
@@ -20,6 +23,8 @@ export default function ExplorerItem({
     selected,
     onSelect,
     onOpen,
+    onContextMenu,
+    location,
 }: ExplorerItemProps) {
     const Icon = getFileIcon(item)
 
@@ -48,6 +53,8 @@ export default function ExplorerItem({
                     onOpen()
                 }
             }}
+
+            onContextMenu={onContextMenu}
         >
             <div className="explorer-item-name">
 
@@ -61,9 +68,28 @@ export default function ExplorerItem({
                     }
                 />
 
-                <span className={isGrid ? 'grid-item-label' : 'truncate'}>
-                    {item.name}
-                </span>
+                <div className="min-w-0">
+
+                    <span
+                        className={
+                            isGrid
+                                ? 'grid-item-label'
+                                : 'block truncate'
+                        }
+                    >
+                        {item.name}
+                    </span>
+
+                    {location && (
+                        <span
+                            className="explorer-result-location"
+                            title={location}
+                        >
+                            {location}
+                        </span>
+                    )}
+
+                </div>
 
             </div>
 
