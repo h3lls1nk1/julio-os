@@ -8,7 +8,7 @@ import {
 import { useExplorerNavigation } from './hooks/useExplorerNavigation'
 import { useExplorerView } from './hooks/useExplorerView'
 import { useExplorerSearch } from './hooks/useExplorerSearch'
-import { useFileOpener } from '../../hooks/usefileOpener'
+import { useFileOpener } from '../../hooks/useFileOpener'
 
 import ExplorerToolbar from './components/ExplorerToolbar'
 import ExplorerSidebar from './components/ExplorerSidebar'
