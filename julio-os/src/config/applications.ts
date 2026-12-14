@@ -22,7 +22,7 @@ export const applications: Application[] = [
     component: Welcome,
     defaultSize: {
       width: 760,
-      height: 460,
+      height: 500,
     },
     defaultPosition: {
       x: 100,

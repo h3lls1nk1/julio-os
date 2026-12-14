@@ -10,7 +10,7 @@ body,
 
 body {
     margin: 0;
-    font-family: system-ui, sans-serif;
+    font-family: 'Manrope Variable', system-ui, sans-serif;
     color: var(--color-text);
     background-color: var(--color-background);
 }
