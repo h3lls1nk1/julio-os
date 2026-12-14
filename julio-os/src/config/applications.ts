@@ -13,6 +13,7 @@ import type { Application } from "../types/application";
 
 import Welcome from "../apps/welcome/Welcome";
 import Placeholder from "../apps/placeholder/Placeholder";
+import Explorer from "../apps/explorer/Explorer";
 
 export const applications: Application[] = [
   {
@@ -35,7 +36,7 @@ export const applications: Application[] = [
     id: "explorer",
     name: "Explorador de archivos",
     icon: Folder,
-    component: Placeholder,
+    component: Explorer,
     defaultSize: {
       width: 900,
       height: 550,
