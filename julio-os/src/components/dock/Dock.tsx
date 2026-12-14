@@ -2,14 +2,11 @@ import { applications } from '../../config/applications'
 import { useWindowStore } from '../../stores/windowStore'
 import DockItem from './DockItem'
 import './Dock.css'
+import { selectHasExpandedWindow } from '../../stores/windowSelectors'
 
 export default function Dock() {
-    const hasExpandedWindow = useWindowStore((state) =>
-        state.windows.some(
-            (window) =>
-                (window.isMaximized || window.snapped !== null)
-                && !window.isMinimized
-        )
+    const hasExpandedWindow = useWindowStore(
+        selectHasExpandedWindow
     )
 
     return (

@@ -8,7 +8,7 @@ import { applications } from '../../config/applications'
 import './Window.css'
 import { detectSnapZone } from '../../utils/windowSnap'
 import type { WorkspaceSize } from '../../hooks/useWorkspaceSize'
-import { getWindowBounds } from '../../utils/windowBounds'
+import { getWindowGeometry } from '../../utils/windowGeometry'
 
 interface WindowProps {
     windowData: WindowState
@@ -165,40 +165,10 @@ export default function Window({
         setSnapZone(zone)
     }
 
-    const bounds = getWindowBounds(windowData, workspace)
-
-    const getWindowSize = () => {
-        if (isMaximized) {
-            return {
-                width: workspace.width,
-                height: workspace.height,
-            }
-        }
-
-        if (snapped) {
-            return {
-                width: workspace.width / 2,
-                height: workspace.height,
-            }
-        }
-
-        return bounds.size
-    }
-
-    const getWindowPosition = () => {
-        if (isMaximized || snapped === 'left') {
-            return { x: 0, y: 0 }
-        }
-
-        if (snapped === 'right') {
-            return {
-                x: workspace.width / 2,
-                y: 0,
-            }
-        }
-
-        return bounds.position
-    }
+    const { size, position } = getWindowGeometry(
+        windowData,
+        workspace
+    )
 
     const applySnap = (): boolean => {
         const zone = useWindowStore.getState().snapZone
@@ -216,8 +186,8 @@ export default function Window({
 
     return (
         <Rnd          
-            size={getWindowSize()}
-            position={getWindowPosition()}
+            size={size}
+            position={position}
 
             minWidth={isAdjusted ? 0 : Math.min(350, workspace.width)}
             minHeight={isAdjusted ? 0 : Math.min(200, workspace.height)}

@@ -3,13 +3,12 @@ import Window from './Window'
 import './WindowManager.css'
 import SnapPreview from './SnapPreview'
 import { useWorkspaceSize } from '../../hooks/useWorkspaceSize'
+import { selectHasExpandedWindow } from '../../stores/windowSelectors'
 
 export default function WindowManager() {
     const windows = useWindowStore((state) => state.windows)
-    const hasExpandedWindow = windows.some(
-        (window) =>
-            (window.isMaximized || window.snapped !== null)
-            && !window.isMinimized
+    const hasExpandedWindow = useWindowStore(
+        selectHasExpandedWindow
     )
     const { workspaceRef, size } = useWorkspaceSize()
 
