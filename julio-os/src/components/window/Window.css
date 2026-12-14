@@ -35,6 +35,8 @@
     border-bottom: 1px solid var(--color-border);
 
     user-select: none;
+
+    touch-action: none;
 }
 
 .window-header:active {
@@ -120,9 +122,9 @@
 }
 
 .window-maximized .window-header {
-    cursor: default;
+    cursor: grab;
 }
 
 .window-maximized .window-header:active {
-    cursor: default;
+    cursor: grabbing;
 }

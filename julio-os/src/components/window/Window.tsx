@@ -1,6 +1,7 @@
 import { Minus, Square, Copy, X } from 'lucide-react'
 import { Rnd } from 'react-rnd'
-import type { ReactNode } from 'react'
+import { useRef } from 'react'
+import type { ReactNode, PointerEvent } from 'react'
 import type { WindowState } from '../../types/window'
 import { useWindowStore } from '../../stores/windowStore'
 import { applications } from '../../config/applications'
@@ -36,6 +37,92 @@ export default function Window({ windowData, children }: WindowProps) {
     const { isMaximized, isMinimized } = windowData
 
     const Icon = app?.icon
+
+    const dragStart = useRef<{
+        startX: number
+        startY: number
+        ratioX: number
+        offsetY: number
+        dragging: boolean
+    } | null>(null)
+
+    const handlePointerDown = (
+        event: PointerEvent<HTMLElement>
+    ) => {
+        if (!isMaximized || event.button !== 0) return
+
+        if (
+            (event.target as HTMLElement).closest('.window-controls')
+        ) return
+
+        const rect = event.currentTarget.getBoundingClientRect()
+
+        dragStart.current = {
+            startX: event.clientX,
+            startY: event.clientY,
+            ratioX: (event.clientX - rect.left) / rect.width,
+            offsetY: event.clientY - rect.top,
+            dragging: false,
+        }
+
+        event.currentTarget.setPointerCapture(event.pointerId)
+    }
+
+    const handlePointerMove = (
+        event: PointerEvent<HTMLElement>
+    ) => {
+        const drag = dragStart.current
+
+        if (!drag) return
+
+        const deltaX = event.clientX - drag.startX
+        const deltaY = event.clientY - drag.startY
+
+        if (!drag.dragging) {
+            if (Math.hypot(deltaX, deltaY) < 6) return
+
+            drag.dragging = true
+
+            toggleMaximize(windowData.id)
+        }
+
+        const workspace = event.currentTarget.closest('.window-manager')
+
+        if (!workspace) return
+
+        const bounds = workspace.getBoundingClientRect()
+
+        const { width, height } = windowData.size
+
+        const x = event.clientX - bounds.left - width * drag.ratioX
+        const y = event.clientY - bounds.top - drag.offsetY
+
+        const constrainedX = Math.max(
+            0,
+            Math.min(x, bounds.width - width)
+        )
+
+        const constrainedY = Math.max(
+            0,
+            Math.min(y, bounds.height - height)
+        )
+
+        moveWindow(
+            windowData.id,
+            constrainedX,
+            constrainedY
+        )
+    }
+
+    const handlePointerUp = (
+        event: PointerEvent<HTMLElement>
+    ) => {
+        dragStart.current = null
+
+        if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+            event.currentTarget.releasePointerCapture(event.pointerId)
+        }
+    }
 
     return (
         <Rnd
@@ -97,6 +184,13 @@ export default function Window({ windowData, children }: WindowProps) {
                 <header
                     className="window-header"
                     onDoubleClick={() => toggleMaximize(windowData.id)}
+                    onPointerDown={handlePointerDown}
+                    onPointerMove={handlePointerMove}
+                    onPointerUp={handlePointerUp}
+                    onPointerCancel={handlePointerUp}
+                    onLostPointerCapture={() => {
+                        dragStart.current = null
+                    }}
                 >
 
                     <div className="flex items-center gap-3">
