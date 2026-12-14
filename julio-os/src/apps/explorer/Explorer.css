@@ -289,3 +289,59 @@
         display: none;
     }
 }
+
+.explorer-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.breadcrumb-segment {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+    flex-shrink: 0;
+}
+
+.explorer-toolbar .breadcrumb-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    width: auto;
+    height: 26px;
+
+    padding: 3px 8px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition: background-color 0.15s ease;
+}
+
+.explorer-toolbar .breadcrumb-item:hover {
+    background-color: rgb(41 79 19 / 10%);
+}
+
+.breadcrumb-separator {
+    color: var(--color-text-secondary);
+    opacity: 0.65;
+}
+
+.breadcrumb-item.breadcrumb-current {
+    font-weight: 700;
+    color: var(--color-primary);
+
+    background-color: rgb(41 79 19 / 7%);
+}

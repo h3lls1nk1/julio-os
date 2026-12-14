@@ -1,14 +1,11 @@
-import { useState } from 'react'
-
 import type { FileSystemNode } from '../../types/filesystem'
 
 import {
-    HOME_PATH,
-    getDirectoryByPath,
-    getParentPath,
     joinPath,
     listDirectory,
 } from '../../utils/filesystem'
+
+import { useExplorerNavigation } from './hooks/useExplorerNavigation'
 
 import ExplorerToolbar from './components/ExplorerToolbar'
 import ExplorerSidebar from './components/ExplorerSidebar'
@@ -18,21 +15,18 @@ import ExplorerStatusBar from './components/ExplorerStatusBar'
 import './Explorer.css'
 
 export default function Explorer() {
-    const [currentPath, setCurrentPath] = useState(HOME_PATH)
+    const {
+        currentPath,
+        navigate,
+        goBack,
+        goForward,
+        goUp,
+        canGoBack,
+        canGoForward,
+        canGoUp,
+    } = useExplorerNavigation()
 
     const items = listDirectory(currentPath)
-
-    const navigate = (path: string) => {
-        const directory = getDirectoryByPath(path)
-
-        if (!directory) return
-
-        setCurrentPath(path)
-    }
-
-    const goUp = () => {
-        navigate(getParentPath(currentPath))
-    }
 
     const openItem = (item: FileSystemNode) => {
         if (item.type === 'directory') {
@@ -48,7 +42,13 @@ export default function Explorer() {
 
             <ExplorerToolbar
                 currentPath={currentPath}
+                onNavigate={navigate}
+                onGoBack={goBack}
+                onGoForward={goForward}
                 onGoUp={goUp}
+                canGoBack={canGoBack}
+                canGoForward={canGoForward}
+                canGoUp={canGoUp}
             />
 
             <div className="explorer-body">

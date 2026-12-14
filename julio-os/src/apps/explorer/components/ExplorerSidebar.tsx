@@ -61,7 +61,12 @@ export default function ExplorerSidebar({
             {shortcuts.map((shortcut) => {
                 const Icon = shortcut.icon
 
-                const isActive = currentPath === shortcut.path
+                const isActive =
+                    currentPath === shortcut.path ||
+                    (
+                        shortcut.path !== HOME_PATH &&
+                        currentPath.startsWith(`${shortcut.path}/`)
+                    )
 
                 return (
                     <button
