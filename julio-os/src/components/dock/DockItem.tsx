@@ -1,4 +1,5 @@
 import type { Application } from '../../config/applications'
+import { useWindowStore } from '../../stores/windowStore'
 
 interface DockItemProps {
     app: Application
@@ -6,12 +7,13 @@ interface DockItemProps {
 
 export default function DockItem({ app }: DockItemProps) {
     const Icon = app.icon
+    const openWindow = useWindowStore((state) => state.openWindow)
 
     return (
         <button
             className="dock-item"
             aria-label={app.name}
-            onClick={() => console.log(`Abriendo ${app.name}`)}
+            onClick={() => openWindow(app)}
         >
             <Icon size={28} strokeWidth={1.8} />
 
