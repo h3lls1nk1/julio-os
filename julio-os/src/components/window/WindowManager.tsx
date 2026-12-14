@@ -1,6 +1,7 @@
 import { useWindowStore } from '../../stores/windowStore'
 import Window from './Window'
 import './WindowManager.css'
+import SnapPreview from './SnapPreview'
 
 export default function WindowManager() {
     const windows = useWindowStore((state) => state.windows)
@@ -13,6 +14,8 @@ export default function WindowManager() {
             className={`window-manager ${hasMaximizedWindow ? 'window-manager-expanded' : ''
                 }`}
         >
+            <SnapPreview />
+            
             {windows.map((windowData) => (
                 <Window
                     key={windowData.id}

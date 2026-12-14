@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import type { WindowState } from "../types/window";
 import type { Application } from "../config/applications";
+import type { SnapZone } from "../utils/windowSnap";
 
 interface WindowStore {
   windows: WindowState[];
@@ -24,12 +25,16 @@ interface WindowStore {
     x: number,
     y: number,
   ) => void;
+
+  snapZone: SnapZone;
+  setSnapZone: (zone: SnapZone) => void;
 }
 
 export const useWindowStore = create<WindowStore>((set) => ({
   windows: [],
   nextZIndex: 1,
   activeWindowId: null,
+  snapZone: null,
 
   openWindow: (app) => {
     const id = crypto.randomUUID();
@@ -168,5 +173,13 @@ export const useWindowStore = create<WindowStore>((set) => ({
           : window,
       ),
     }));
+  },
+
+  setSnapZone: (zone) => {
+    set((state) => {
+      if (state.snapZone === zone) return state;
+
+      return { snapZone: zone };
+    });
   },
 }));

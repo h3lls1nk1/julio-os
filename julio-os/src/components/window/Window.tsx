@@ -6,6 +6,7 @@ import type { WindowState } from '../../types/window'
 import { useWindowStore } from '../../stores/windowStore'
 import { applications } from '../../config/applications'
 import './Window.css'
+import { detectSnapZone } from '../../utils/windowSnap'
 
 interface WindowProps {
     windowData: WindowState
@@ -17,6 +18,9 @@ export default function Window({ windowData, children }: WindowProps) {
     const moveWindow = useWindowStore((state) => state.moveWindow)
     const resizeWindow = useWindowStore((state) => state.resizeWindow)
     const focusWindow = useWindowStore((state) => state.focusWindow)
+    const setSnapZone = useWindowStore(
+        (state) => state.setSnapZone
+    )
 
     const app = applications.find(
         (application) => application.id === windowData.appId
@@ -112,16 +116,31 @@ export default function Window({ windowData, children }: WindowProps) {
             constrainedX,
             constrainedY
         )
+
+        updateSnapPreview(event.clientX, event.clientY)
     }
 
     const handlePointerUp = (
         event: PointerEvent<HTMLElement>
     ) => {
+        setSnapZone(null)
         dragStart.current = null
 
         if (event.currentTarget.hasPointerCapture(event.pointerId)) {
             event.currentTarget.releasePointerCapture(event.pointerId)
         }
+    }
+
+    const updateSnapPreview = (x: number, y: number) => {
+        const workspace = document.querySelector('.window-manager')
+
+        if (!workspace) return
+
+        const bounds = workspace.getBoundingClientRect()
+
+        const zone = detectSnapZone(x, y, bounds)
+
+        setSnapZone(zone)
     }
 
     return (
@@ -155,6 +174,7 @@ export default function Window({ windowData, children }: WindowProps) {
 
             onDragStop={(_, data) => {
                 moveWindow(windowData.id, data.x, data.y)
+                setSnapZone(null)
             }}
 
             onResizeStart={() => {
@@ -169,6 +189,12 @@ export default function Window({ windowData, children }: WindowProps) {
                     position.x,
                     position.y
                 )
+            }}
+
+            onDrag={(event) => {
+                if ('clientX' in event) {
+                    updateSnapPreview(event.clientX, event.clientY)
+                }
             }}
         >
             <section
