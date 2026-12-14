@@ -8,6 +8,16 @@ interface WindowStore {
 
   openWindow: (app: Application) => void;
   closeWindow: (id: string) => void;
+
+  moveWindow: (id: string, x: number, y: number) => void;
+
+  resizeWindow: (
+    id: string,
+    width: number,
+    height: number,
+    x: number,
+    y: number,
+  ) => void;
 }
 
 export const useWindowStore = create<WindowStore>((set) => ({
@@ -46,6 +56,33 @@ export const useWindowStore = create<WindowStore>((set) => ({
   closeWindow: (id) => {
     set((state) => ({
       windows: state.windows.filter((window) => window.id !== id),
+    }));
+  },
+
+  moveWindow: (id, x, y) => {
+    set((state) => ({
+      windows: state.windows.map((window) =>
+        window.id === id
+          ? {
+              ...window,
+              position: { x, y },
+            }
+          : window,
+      ),
+    }));
+  },
+
+  resizeWindow: (id, width, height, x, y) => {
+    set((state) => ({
+      windows: state.windows.map((window) =>
+        window.id === id
+          ? {
+              ...window,
+              size: { width, height },
+              position: { x, y },
+            }
+          : window,
+      ),
     }));
   },
 }));

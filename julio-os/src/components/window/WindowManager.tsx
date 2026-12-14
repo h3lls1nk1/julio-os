@@ -1,11 +1,12 @@
 import { useWindowStore } from '../../stores/windowStore'
 import Window from './Window'
+import './WindowManager.css'
 
 export default function WindowManager() {
     const windows = useWindowStore((state) => state.windows)
 
     return (
-        <div className="absolute inset-0 z-10">
+        <div className="window-manager">
             {windows.map((windowData) => (
                 <Window
                     key={windowData.id}
