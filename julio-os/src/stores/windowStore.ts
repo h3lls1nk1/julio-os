@@ -5,6 +5,9 @@ import type { Application } from "../config/applications";
 interface WindowStore {
   windows: WindowState[];
   nextZIndex: number;
+  activeWindowId: string | null;
+
+  focusWindow: (id: string) => void;
 
   openWindow: (app: Application) => void;
   closeWindow: (id: string) => void;
@@ -23,19 +26,22 @@ interface WindowStore {
 export const useWindowStore = create<WindowStore>((set) => ({
   windows: [],
   nextZIndex: 1,
+  activeWindowId: null,
 
   openWindow: (app) => {
+    const id = crypto.randomUUID();
+
     set((state) => ({
       windows: [
         ...state.windows,
         {
-          id: crypto.randomUUID(),
+          id,
           appId: app.id,
           title: app.name,
 
           position: {
-            x: 100,
-            y: 100,
+            x: 100 + (state.windows.length % 6) * 30,
+            y: 60 + (state.windows.length % 6) * 30,
           },
 
           size: {
@@ -49,14 +55,28 @@ export const useWindowStore = create<WindowStore>((set) => ({
         },
       ],
 
+      activeWindowId: id,
       nextZIndex: state.nextZIndex + 1,
     }));
   },
 
   closeWindow: (id) => {
-    set((state) => ({
-      windows: state.windows.filter((window) => window.id !== id),
-    }));
+    set((state) => {
+      const windows = state.windows.filter((window) => window.id !== id);
+
+      if (state.activeWindowId !== id) {
+        return { windows };
+      }
+
+      const nextWindow = windows
+        .filter((window) => !window.isMinimized)
+        .sort((a, b) => b.zIndex - a.zIndex)[0];
+
+      return {
+        windows,
+        activeWindowId: nextWindow?.id ?? null,
+      };
+    });
   },
 
   moveWindow: (id, x, y) => {
@@ -84,5 +104,19 @@ export const useWindowStore = create<WindowStore>((set) => ({
           : window,
       ),
     }));
+  },
+
+  focusWindow: (id) => {
+    set((state) => {
+      if (state.activeWindowId === id) return state;
+
+      return {
+        windows: state.windows.map((window) =>
+          window.id === id ? { ...window, zIndex: state.nextZIndex } : window,
+        ),
+        activeWindowId: id,
+        nextZIndex: state.nextZIndex + 1,
+      };
+    });
   },
 }));

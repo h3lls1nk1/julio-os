@@ -11,7 +11,11 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-window);
 
-    box-shadow: var(--shadow-window);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+
+    transition:
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
 
     overflow: hidden;
 }
@@ -91,4 +95,20 @@
     .window {
         animation: window-open 0.2s ease-out;
     }
+}
+
+.window-active {
+    box-shadow: var(--shadow-window);
+    border-color: var(--color-text-secondary);
+}
+
+.window-header {
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.window:not(.window-active) .window-header {
+    background-color: var(--color-background);
+    color: var(--color-text-secondary);
 }

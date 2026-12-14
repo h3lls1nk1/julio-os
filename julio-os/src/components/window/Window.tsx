@@ -15,9 +15,14 @@ export default function Window({ windowData, children }: WindowProps) {
     const closeWindow = useWindowStore((state) => state.closeWindow)
     const moveWindow = useWindowStore((state) => state.moveWindow)
     const resizeWindow = useWindowStore((state) => state.resizeWindow)
+    const focusWindow = useWindowStore((state) => state.focusWindow)
 
     const app = applications.find(
         (application) => application.id === windowData.appId
+    )
+
+    const isActive = useWindowStore(
+        (state) => state.activeWindowId === windowData.id
     )
 
     const Icon = app?.icon
@@ -51,10 +56,16 @@ export default function Window({ windowData, children }: WindowProps) {
                     position.y
                 )
             }}
+
+            onResizeStart={() => {
+                focusWindow(windowData.id)
+            }}
         >
             <section
-                className="window"
+                className={`window ${isActive ? 'window-active' : ''}`}
                 aria-label={windowData.title}
+                onPointerDownCapture={() => focusWindow(windowData.id)}
+                onFocusCapture={() => focusWindow(windowData.id)}
             >
                 <header className="window-header">
 
