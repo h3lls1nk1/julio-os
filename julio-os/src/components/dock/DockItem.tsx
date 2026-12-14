@@ -1,4 +1,4 @@
-import type { Application } from '../../config/applications'
+import type { Application } from '../../types/application'
 import { useWindowStore } from '../../stores/windowStore'
 
 interface DockItemProps {

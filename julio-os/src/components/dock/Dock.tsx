@@ -15,12 +15,14 @@ export default function Dock() {
                 }`}
         >
             <nav className="dock" aria-label="Aplicaciones">
-                {applications.map((app) => (
-                    <DockItem
-                        key={app.id}
-                        app={app}
-                    />
-                ))}
+                {applications
+                    .filter((app) => app.showInDock)
+                    .map((app) => (
+                        <DockItem
+                            key={app.id}
+                            app={app}
+                        />
+                    ))}
             </nav>
         </div>
     )

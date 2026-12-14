@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import type { WindowState } from "../types/window";
-import type { Application } from "../config/applications";
+import type { Application } from "../types/application";
 import type { SnapZone } from "../utils/windowSnap";
 
 interface WindowStore {
@@ -49,20 +49,19 @@ export const useWindowStore = create<WindowStore>((set) => ({
           appId: app.id,
           title: app.name,
 
-          position: {
+          position: app.defaultPosition ?? {
             x: 100 + (state.windows.length % 6) * 30,
             y: 60 + (state.windows.length % 6) * 30,
           },
 
           size: {
-            width: 700,
-            height: 450,
+            ...app.defaultSize,
           },
 
           isMinimized: false,
           isMaximized: false,
-          zIndex: state.nextZIndex,
           snapped: null,
+          zIndex: state.nextZIndex,
         },
       ],
 

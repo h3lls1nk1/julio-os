@@ -5,45 +5,114 @@ import {
   Shield,
   UserRound,
   Settings,
+  Shell,
+  Mail,
 } from "lucide-react";
 
-import type { LucideIcon } from "lucide-react";
+import type { Application } from "../types/application";
 
-export interface Application {
-  id: string;
-  name: string;
-  icon: LucideIcon;
-}
+import Welcome from "../apps/welcome/Welcome";
+import Placeholder from "../apps/placeholder/Placeholder";
 
 export const applications: Application[] = [
   {
-    id: "terminal",
-    name: "Terminal",
-    icon: Terminal,
+    id: "welcome",
+    name: "Bienvenida",
+    icon: Shell,
+    component: Welcome,
+    defaultSize: {
+      width: 760,
+      height: 460,
+    },
+    defaultPosition: {
+      x: 100,
+      y: 120,
+    },
+    showInDock: true,
+    autoStart: true,
   },
   {
     id: "explorer",
     name: "Explorador de archivos",
     icon: Folder,
+    component: Placeholder,
+    defaultSize: {
+      width: 900,
+      height: 550,
+    },
+    showInDock: true,
+    autoStart: false,
+  },
+  {
+    id: "terminal",
+    name: "Terminal",
+    icon: Terminal,
+    component: Placeholder,
+    defaultSize: {
+      width: 720,
+      height: 420,
+    },
+    showInDock: true,
+    autoStart: false,
   },
   {
     id: "projects",
     name: "Proyectos",
     icon: CodeXml,
+    component: Placeholder,
+    defaultSize: {
+      width: 950,
+      height: 600,
+    },
+    showInDock: true,
+    autoStart: false,
   },
   {
     id: "cybersecurity",
     name: "Ciberseguridad",
     icon: Shield,
+    component: Placeholder,
+    defaultSize: {
+      width: 850,
+      height: 550,
+    },
+    showInDock: true,
+    autoStart: false,
   },
   {
     id: "about",
     name: "Sobre mí",
     icon: UserRound,
+    component: Placeholder,
+    defaultSize: {
+      width: 800,
+      height: 550,
+    },
+    showInDock: true,
+    autoStart: false,
+  },
+  {
+    id: "contact",
+    name: "Contacto",
+    icon: Mail,
+    component: Placeholder,
+    defaultSize: {
+      width: 600,
+      height: 400,
+    },
+    showInDock: false,
+    autoStart: false,
   },
   {
     id: "settings",
     name: "Configuración",
     icon: Settings,
+    component: Placeholder,
+    defaultSize: {
+      width: 800,
+      height: 500,
+    },
+    showInDock: true,
+    autoStart: false,
   },
 ];

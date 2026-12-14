@@ -1,15 +1,20 @@
 import { useWindowStore } from '../../stores/windowStore'
-import Window from './Window'
-import './WindowManager.css'
-import SnapPreview from './SnapPreview'
-import { useWorkspaceSize } from '../../hooks/useWorkspaceSize'
 import { selectHasExpandedWindow } from '../../stores/windowSelectors'
+import { useWorkspaceSize } from '../../hooks/useWorkspaceSize'
+import { applications } from '../../config/applications'
+
+import Window from './Window'
+import SnapPreview from './SnapPreview'
+
+import './WindowManager.css'
 
 export default function WindowManager() {
     const windows = useWindowStore((state) => state.windows)
+
     const hasExpandedWindow = useWindowStore(
         selectHasExpandedWindow
     )
+
     const { workspaceRef, size } = useWorkspaceSize()
 
     return (
@@ -19,24 +24,29 @@ export default function WindowManager() {
                 }`}
         >
             <SnapPreview />
-            
-            {windows.map((windowData) => (
-                <Window
-                    key={windowData.id}
-                    windowData={windowData}
-                    workspace={size}
-                >
-                    <div className="p-6">
-                        <h2 className="text-2xl font-bold">
-                            {windowData.title}
-                        </h2>
 
-                        <p className="mt-2">
-                            Aplicación en desarrollo.
-                        </p>
-                    </div>
-                </Window>
-            ))}
+            {windows.map((windowData) => {
+                const app = applications.find(
+                    (application) => application.id === windowData.appId
+                )
+
+                if (!app) return null
+
+                const AppComponent = app.component
+
+                return (
+                    <Window
+                        key={windowData.id}
+                        windowData={windowData}
+                        workspace={size}
+                    >
+                        <AppComponent
+                            windowId={windowData.id}
+                            title={windowData.title}
+                        />
+                    </Window>
+                )
+            })}
         </div>
     )
 }
