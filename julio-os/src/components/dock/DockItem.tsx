@@ -7,32 +7,31 @@ interface DockItemProps {
 
 export default function DockItem({ app }: DockItemProps) {
     const Icon = app.icon
-    const openWindow = useWindowStore((state) => state.openWindow)
+
     const windows = useWindowStore((state) => state.windows)
+    const openWindow = useWindowStore((state) => state.openWindow)
+    const restoreWindow = useWindowStore((state) => state.restoreWindow)
+    const focusWindow = useWindowStore((state) => state.focusWindow)
+    const minimizeWindow = useWindowStore((state) => state.minimizeWindow)
+    const activeWindowId = useWindowStore((state) => state.activeWindowId)
 
-    const restoreWindow = useWindowStore(
-        (state) => state.restoreWindow
+    const appWindows = windows
+        .filter((window) => window.appId === app.id)
+        .sort((a, b) => b.zIndex - a.zIndex)
+
+    const currentWindow = appWindows[0]
+
+    const isOpen = appWindows.length > 0
+
+    const isActive = appWindows.some(
+        (window) => window.id === activeWindowId
     )
 
-    const focusWindow = useWindowStore(
-        (state) => state.focusWindow
-    )
-
-    const minimizeWindow = useWindowStore(
-        (state) => state.minimizeWindow
-    )
-
-    const activeWindowId = useWindowStore(
-        (state) => state.activeWindowId
+    const isMinimized = isOpen && appWindows.every(
+        (window) => window.isMinimized
     )
 
     const handleClick = () => {
-        const appWindows = windows
-            .filter((window) => window.appId === app.id)
-            .sort((a, b) => b.zIndex - a.zIndex)
-
-        const currentWindow = appWindows[0]
-
         if (!currentWindow) {
             openWindow(app)
             return
@@ -43,7 +42,7 @@ export default function DockItem({ app }: DockItemProps) {
             return
         }
 
-        if (activeWindowId === currentWindow.id) {
+        if (isActive) {
             minimizeWindow(currentWindow.id)
             return
         }
@@ -62,6 +61,16 @@ export default function DockItem({ app }: DockItemProps) {
             <span className="dock-tooltip">
                 {app.name}
             </span>
+
+            {isOpen && (
+                <span
+                    className={`
+            dock-indicator
+            ${isActive ? 'indicator-active' : ''}
+            ${isMinimized ? 'indicator-minimized' : ''}
+          `}
+                />
+            )}
         </button>
     )
 }

@@ -135,3 +135,60 @@
     opacity: 1;
     pointer-events: auto;
 }
+
+/* Indicador de aplicación abierta */
+
+.dock-indicator {
+    position: absolute;
+
+    bottom: 1px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 5px;
+    height: 5px;
+
+    background-color: var(--color-primary);
+
+    border: 1px solid var(--color-primary);
+    border-radius: 999px;
+
+    pointer-events: none;
+
+    transition:
+        width 0.2s ease,
+        background-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+/* Aplicación activa */
+
+.dock-indicator.indicator-active {
+    width: 18px;
+}
+
+/* Aplicación minimizada */
+
+.dock-indicator.indicator-minimized {
+    background-color: transparent;
+    opacity: 0.75;
+}
+
+@keyframes indicator-appear {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dock-indicator {
+        animation: indicator-appear 0.2s ease-out;
+    }
+}
