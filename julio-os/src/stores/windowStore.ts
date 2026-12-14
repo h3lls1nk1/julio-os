@@ -2,6 +2,7 @@ import { create } from "zustand";
 import type { WindowState } from "../types/window";
 import type { Application } from "../types/application";
 import type { SnapZone } from "../utils/windowSnap";
+import type { FileNode } from "../types/filesystem";
 
 interface WindowStore {
   windows: WindowState[];
@@ -13,7 +14,7 @@ interface WindowStore {
 
   focusWindow: (id: string) => void;
 
-  openWindow: (app: Application) => void;
+  openWindow: (app: Application, file?: FileNode) => void;
   closeWindow: (id: string) => void;
 
   moveWindow: (id: string, x: number, y: number) => void;
@@ -38,7 +39,7 @@ export const useWindowStore = create<WindowStore>((set) => ({
   activeWindowId: null,
   snapZone: null,
 
-  openWindow: (app) => {
+  openWindow: (app, file) => {
     const id = crypto.randomUUID();
 
     set((state) => ({
@@ -47,7 +48,8 @@ export const useWindowStore = create<WindowStore>((set) => ({
         {
           id,
           appId: app.id,
-          title: app.name,
+
+          title: file?.name ?? app.name,
 
           position: app.defaultPosition ?? {
             x: 100 + (state.windows.length % 6) * 30,
@@ -62,6 +64,8 @@ export const useWindowStore = create<WindowStore>((set) => ({
           isMaximized: false,
           snapped: null,
           zIndex: state.nextZIndex,
+
+          ...(file ? { file } : {}),
         },
       ],
 

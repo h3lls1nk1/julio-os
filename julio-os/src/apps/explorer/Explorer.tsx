@@ -8,6 +8,7 @@ import {
 import { useExplorerNavigation } from './hooks/useExplorerNavigation'
 import { useExplorerView } from './hooks/useExplorerView'
 import { useExplorerSearch } from './hooks/useExplorerSearch'
+import { useFileOpener } from '../../hooks/usefileOpener'
 
 import ExplorerToolbar from './components/ExplorerToolbar'
 import ExplorerSidebar from './components/ExplorerSidebar'
@@ -67,6 +68,8 @@ export default function Explorer() {
         return joinPath(currentPath, item.name)
     }
 
+    const { openFile } = useFileOpener()
+
     const openItem = (item: FileSystemNode) => {
         const path = getItemPath(item)
 
@@ -75,7 +78,7 @@ export default function Explorer() {
             return
         }
 
-        console.log('Abriendo archivo:', item)
+        openFile(item)
     }
 
     return (

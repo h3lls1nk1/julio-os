@@ -1,9 +1,11 @@
 import type { ComponentType } from "react";
 import type { LucideIcon } from "lucide-react";
+import type { FileNode } from "./filesystem";
 
 export interface ApplicationProps {
   windowId: string;
   title: string;
+  file?: FileNode;
 }
 
 export interface Application {

@@ -43,6 +43,7 @@ export default function WindowManager() {
                         <AppComponent
                             windowId={windowData.id}
                             title={windowData.title}
+                            {...(windowData.file ? { file: windowData.file } : {})}
                         />
                     </Window>
                 )

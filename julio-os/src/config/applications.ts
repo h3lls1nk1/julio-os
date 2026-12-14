@@ -7,6 +7,7 @@ import {
   Settings,
   Shell,
   Mail,
+  FileText,
 } from "lucide-react";
 
 import type { Application } from "../types/application";
@@ -14,6 +15,7 @@ import type { Application } from "../types/application";
 import Welcome from "../apps/welcome/Welcome";
 import Placeholder from "../apps/placeholder/Placeholder";
 import Explorer from "../apps/explorer/Explorer";
+import MarkdownViewer from "../apps/markdown/MarkdownViewer";
 
 export const applications: Application[] = [
   {
@@ -114,6 +116,20 @@ export const applications: Application[] = [
       height: 500,
     },
     showInDock: true,
+    autoStart: false,
+  },
+  {
+    id: "markdown-viewer",
+    name: "Visor Markdown",
+    icon: FileText,
+    component: MarkdownViewer,
+
+    defaultSize: {
+      width: 850,
+      height: 650,
+    },
+
+    showInDock: false,
     autoStart: false,
   },
 ];

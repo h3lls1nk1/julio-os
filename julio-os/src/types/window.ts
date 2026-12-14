@@ -1,3 +1,5 @@
+import type { FileNode } from "./filesystem";
+
 export interface WindowState {
   id: string;
   appId: string;
@@ -18,4 +20,6 @@ export interface WindowState {
   zIndex: number;
 
   snapped: "left" | "right" | null;
+
+  file?: FileNode;
 }

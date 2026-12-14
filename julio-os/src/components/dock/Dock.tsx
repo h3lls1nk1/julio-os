@@ -9,20 +9,25 @@ export default function Dock() {
         selectHasExpandedWindow
     )
 
+    const windows = useWindowStore((state) => state.windows)
+
+    const visibleApplications = applications.filter((app) =>
+        app.showInDock ||
+        windows.some((window) => window.appId === app.id)
+    )
+
     return (
         <div
             className={`dock-container ${hasExpandedWindow ? 'dock-autohide' : ''
                 }`}
         >
             <nav className="dock" aria-label="Aplicaciones">
-                {applications
-                    .filter((app) => app.showInDock)
-                    .map((app) => (
-                        <DockItem
-                            key={app.id}
-                            app={app}
-                        />
-                    ))}
+                {visibleApplications.map((app) => (
+                    <DockItem
+                        key={app.id}
+                        app={app}
+                    />
+                ))}
             </nav>
         </div>
     )
