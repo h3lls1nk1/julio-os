@@ -9,6 +9,7 @@ import {
   Mail,
   FileText,
   File,
+  Image
 } from "lucide-react";
 
 import { lazy } from "react";
@@ -21,6 +22,7 @@ import Explorer from "../apps/explorer/Explorer";
 import MarkdownViewer from "../apps/markdown/MarkdownViewer";
 
 const PDFViewer = lazy(() => import("../apps/pdf/PDFViewer"));
+const ImageViewer = lazy(() => import("../apps/imageViewer/ImageViewer"));
 
 export const applications: Application[] = [
   {
@@ -146,6 +148,20 @@ export const applications: Application[] = [
     defaultSize: {
       width: 820,
       height: 780,
+    },
+
+    showInDock: false,
+    autoStart: false,
+  },
+  {
+    id: "image-viewer",
+    name: "Visor de imágenes",
+    icon: Image,
+    component: ImageViewer,
+
+    defaultSize: {
+      width: 900,
+      height: 600,
     },
 
     showInDock: false,

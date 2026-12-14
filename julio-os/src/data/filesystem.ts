@@ -101,7 +101,24 @@ export const filesystem: DirectoryNode = {
       id: "images",
       name: "Imágenes",
       type: "directory",
-      children: [],
+
+      children: [
+        {
+          id: "wallpapers",
+          name: "Fondos de pantalla",
+          type: "directory",
+
+          children: [
+            {
+              id: "galicia-day",
+              name: "Costa gallega.png",
+              type: "file",
+              fileType: "image",
+              url: "/wallpapers/galicia-day.png",
+            },
+          ],
+        },
+      ],
     },
 
     {
