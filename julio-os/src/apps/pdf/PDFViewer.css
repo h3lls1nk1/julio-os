@@ -1,0 +1,164 @@
+.pdf-viewer {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    container-type: inline-size;
+}
+
+/* Barra de herramientas */
+
+.pdf-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    gap: 12px;
+    padding: 10px 18px;
+
+    background-color: var(--color-surface);
+
+    border-bottom: 1px solid var(--color-border);
+
+    user-select: none;
+}
+
+.pdf-toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pdf-toolbar button,
+.pdf-toolbar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 8px;
+
+    color: var(--color-text);
+
+    transition:
+        background-color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.pdf-toolbar button:not(:disabled):hover,
+.pdf-toolbar a:hover {
+    background-color: rgb(41 79 19 / 10%);
+}
+
+.pdf-toolbar button:not(:disabled):active,
+.pdf-toolbar a:active {
+    transform: scale(0.92);
+}
+
+.pdf-toolbar button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.pdf-page-counter,
+.pdf-zoom {
+    min-width: 58px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Contenedor del documento */
+
+.pdf-content {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+
+    overflow: auto;
+
+    background-color: #deddd5;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-text-secondary) transparent;
+}
+
+.pdf-content .react-pdf__Document {
+    display: flex;
+    justify-content: center;
+
+    width: max-content;
+    min-width: 100%;
+
+    padding: 24px;
+}
+
+.pdf-content .react-pdf__Page {
+    flex-shrink: 0;
+
+    box-shadow: 0 4px 20px rgb(0 0 0 / 15%);
+}
+
+.pdf-content .react-pdf__Page canvas {
+    display: block;
+    max-width: none;
+}
+
+/* Mensajes */
+
+.pdf-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 180px;
+
+    gap: 16px;
+    padding: 24px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Ventanas pequeñas */
+
+@container (max-width: 500px) {
+    .pdf-toolbar {
+        justify-content: center;
+        flex-wrap: wrap;
+
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .pdf-toolbar-group {
+        gap: 2px;
+    }
+
+    .pdf-toolbar button,
+    .pdf-toolbar a {
+        width: 28px;
+        height: 28px;
+    }
+
+    .pdf-page-counter,
+    .pdf-zoom {
+        min-width: 44px;
+        font-size: 12px;
+    }
+}

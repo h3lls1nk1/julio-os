@@ -8,7 +8,10 @@ import {
   Shell,
   Mail,
   FileText,
+  File,
 } from "lucide-react";
+
+import { lazy } from "react";
 
 import type { Application } from "../types/application";
 
@@ -16,6 +19,8 @@ import Welcome from "../apps/welcome/Welcome";
 import Placeholder from "../apps/placeholder/Placeholder";
 import Explorer from "../apps/explorer/Explorer";
 import MarkdownViewer from "../apps/markdown/MarkdownViewer";
+
+const PDFViewer = lazy(() => import("../apps/pdf/PDFViewer"));
 
 export const applications: Application[] = [
   {
@@ -127,6 +132,20 @@ export const applications: Application[] = [
     defaultSize: {
       width: 850,
       height: 650,
+    },
+
+    showInDock: false,
+    autoStart: false,
+  },
+  {
+    id: "pdf-viewer",
+    name: "Visor PDF",
+    icon: File,
+    component: PDFViewer,
+
+    defaultSize: {
+      width: 820,
+      height: 780,
     },
 
     showInDock: false,

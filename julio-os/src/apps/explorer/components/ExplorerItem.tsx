@@ -3,7 +3,7 @@ import type { ViewMode } from '../types'
 import type { MouseEvent } from 'react'
 
 import {
-    getFileIcon,
+    fileIcons,
     getFileType,
 } from '../../../utils/fileDisplay'
 
@@ -26,7 +26,9 @@ export default function ExplorerItem({
     onContextMenu,
     location,
 }: ExplorerItemProps) {
-    const Icon = getFileIcon(item)
+    const Icon = fileIcons[
+        item.type === 'directory' ? 'directory' : item.fileType
+    ]
 
     const isGrid = viewMode === 'grid'
 

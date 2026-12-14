@@ -1,12 +1,14 @@
 import {
     CodeXml,
-    Download,
     Mail,
     ExternalLink,
     MapPin,
     GitBranch,
     BriefcaseBusiness,
+    FileText,
 } from 'lucide-react'
+
+import { useFileOpener } from '../../hooks/useFileOpener'
 
 import { profile } from '../../data/profile'
 import { useAppLauncher } from '../../hooks/useAppLauncher'
@@ -15,6 +17,7 @@ import './Welcome.css'
 
 export default function Welcome() {
     const { launchApp } = useAppLauncher()
+    const { openFile } = useFileOpener()
 
     return (
         <div className="welcome">
@@ -49,14 +52,20 @@ export default function Welcome() {
                     Ver proyectos
                 </button>
 
-                <a
+                <button
+                    type="button"
                     className="welcome-button welcome-secondary"
-                    href={profile.cv}
-                    download
+                    onClick={() => openFile({
+                        id: 'cv',
+                        name: 'Curriculum.pdf',
+                        type: 'file',
+                        fileType: 'pdf',
+                        url: profile.cv,
+                    })}
                 >
-                    <Download size={20} />
-                    Descargar CV
-                </a>
+                    <FileText size={20} />
+                    Ver CV
+                </button>
 
                 <button
                     type="button"

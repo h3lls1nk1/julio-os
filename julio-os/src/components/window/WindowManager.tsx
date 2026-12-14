@@ -3,6 +3,8 @@ import { selectHasExpandedWindow } from '../../stores/windowSelectors'
 import { useWorkspaceSize } from '../../hooks/useWorkspaceSize'
 import { applications } from '../../config/applications'
 
+import { Suspense } from 'react'
+
 import Window from './Window'
 import SnapPreview from './SnapPreview'
 
@@ -40,11 +42,21 @@ export default function WindowManager() {
                         windowData={windowData}
                         workspace={size}
                     >
-                        <AppComponent
-                            windowId={windowData.id}
-                            title={windowData.title}
-                            {...(windowData.file ? { file: windowData.file } : {})}
-                        />
+                        <Suspense
+                            fallback={
+                                <div className="flex h-full items-center justify-center">
+                                    <span className="text-sm opacity-70">
+                                        Cargando aplicación...
+                                    </span>
+                                </div>
+                            }
+                        >
+                            <AppComponent
+                                windowId={windowData.id}
+                                title={windowData.title}
+                                {...(windowData.file ? { file: windowData.file } : {})}
+                            />
+                        </Suspense>
                     </Window>
                 )
             })}
