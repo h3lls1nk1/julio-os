@@ -3,13 +3,19 @@ import {
     FileText,
     Mail,
     ExternalLink,
+    Download
 } from "lucide-react";
 
 import { profile } from "../../../data/profile";
 
+import { useFileOpener } from "../../../hooks/useFileOpener";
+import { cvFile } from "../../../data/documents";
+
 import "./ProfileSection.css";
 
 export default function ProfileSection() {
+    const { openFile } = useFileOpener();
+
     return (
         <section className="profile-section">
             <div className="profile-information">
@@ -38,15 +44,14 @@ export default function ProfileSection() {
                 </p>
 
                 <div className="profile-actions">
-                    <a
-                        href={profile.cv}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    <button
+                        type="button"
                         className="profile-button profile-button-primary"
+                        onClick={() => openFile(cvFile)}
                     >
                         <FileText size={18} />
                         Ver CV
-                    </a>
+                    </button>
 
                     <a
                         href={`mailto:${profile.email}`}
@@ -76,6 +81,16 @@ export default function ProfileSection() {
                     >
                         LinkedIn
                         <ExternalLink size={14} />
+                    </a>
+
+                    <span className="profile-social-separator">·</span>
+
+                    <a
+                        href={profile.cv}
+                        download="CV_Julio_Aller.pdf"
+                    >
+                        Descargar CV
+                        <Download size={14} />
                     </a>
                 </div>
 

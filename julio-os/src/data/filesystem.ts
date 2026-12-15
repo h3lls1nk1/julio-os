@@ -1,7 +1,7 @@
 import readme from "../content/README.md?raw";
 
 import type { DirectoryNode } from "../types/filesystem";
-import { profile } from "./profile";
+import { cvFile } from "./documents";
 import { createProjectsFilesystem } from "../utils/projectFilesystem";
 
 import about from "../content/personal/about.md?raw";
@@ -21,13 +21,7 @@ export const filesystem: DirectoryNode = {
       type: "directory",
 
       children: [
-        {
-          id: "cv",
-          name: "Curriculum.pdf",
-          type: "file",
-          fileType: "pdf",
-          url: profile.cv,
-        },
+        cvFile,
         {
           id: "about-me",
           name: "Sobre_mi.md",

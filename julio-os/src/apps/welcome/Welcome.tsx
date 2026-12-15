@@ -8,6 +8,8 @@ import {
     FileText,
 } from 'lucide-react'
 
+import { cvFile } from '../../data/documents'
+
 import { useFileOpener } from '../../hooks/useFileOpener'
 
 import { profile } from '../../data/profile'
@@ -55,13 +57,7 @@ export default function Welcome() {
                 <button
                     type="button"
                     className="welcome-button welcome-secondary"
-                    onClick={() => openFile({
-                        id: 'cv',
-                        name: 'Curriculum.pdf',
-                        type: 'file',
-                        fileType: 'pdf',
-                        url: profile.cv,
-                    })}
+                    onClick={() => openFile(cvFile)}
                 >
                     <FileText size={20} />
                     Ver CV
