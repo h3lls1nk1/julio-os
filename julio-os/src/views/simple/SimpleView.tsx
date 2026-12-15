@@ -1,43 +1,68 @@
-import { Monitor } from "lucide-react";
+import SimpleNavbar from "./components/SimpleNavbar";
 
-import { useViewStore } from "../../stores/viewStore";
+import HeroSection from "./sections/HeroSection";
 
 import { profile } from "../../data/profile";
 
 import "./SimpleView.css";
 
 export default function SimpleView() {
-    const setView = useViewStore(
-        (state) => state.setView,
-    );
-
     return (
         <div className="simple-view">
-            <div className="simple-container">
-                <header className="simple-preview-header">
-                    <span className="simple-preview-logo">
-                        JA
-                    </span>
+            <SimpleNavbar />
 
-                    <button
-                        type="button"
-                        className="simple-desktop-button"
-                        onClick={() => setView("desktop")}
-                    >
-                        <Monitor size={20} />
+            <main className="simple-container">
+                <HeroSection />
 
-                        Modo escritorio
-                    </button>
-                </header>
+                <section
+                    id="projects"
+                    className="simple-section"
+                >
+                    <h2 className="simple-section-title">
+                        Proyectos destacados
+                    </h2>
+                </section>
 
-                <main className="simple-preview-content">
-                    <h1>{profile.fullName}</h1>
+                <section
+                    id="experience"
+                    className="simple-section"
+                >
+                    <h2 className="simple-section-title">
+                        Experiencia y formación
+                    </h2>
+                </section>
 
-                    <h2>{profile.role}</h2>
+                <section
+                    id="technologies"
+                    className="simple-section"
+                >
+                    <h2 className="simple-section-title">
+                        Tecnologías
+                    </h2>
+                </section>
 
-                    <p>{profile.description}</p>
-                </main>
-            </div>
+                <section
+                    id="security"
+                    className="simple-section"
+                >
+                    <h2 className="simple-section-title">
+                        Ciberseguridad
+                    </h2>
+                </section>
+
+                <section
+                    id="contact"
+                    className="simple-section"
+                >
+                    <h2 className="simple-section-title">
+                        Contacto
+                    </h2>
+
+                    <a href={`mailto:${profile.email}`}>
+                        {profile.email}
+                    </a>
+                </section>
+            </main>
         </div>
     );
 }

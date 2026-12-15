@@ -1,4 +1,6 @@
 .simple-view {
+  /* Colores */
+
   --simple-background: #fff9eb;
   --simple-text: #142f20;
   --simple-primary: #294d15;
@@ -6,7 +8,9 @@
   --simple-muted: #687363;
   --simple-border: rgba(42, 65, 27, 0.22);
 
-  --simple-max-width: 1240px;
+  /* Dimensiones */
+
+  --simple-max-width: 1320px;
   --simple-padding: clamp(24px, 5vw, 72px);
 
   position: fixed;
@@ -34,107 +38,116 @@
   width: 100%;
   max-width: var(--simple-max-width);
 
-  margin: 0 auto;
+  margin-inline: auto;
 
   padding-inline: var(--simple-padding);
 
   box-sizing: border-box;
 }
 
-/* Cabecera provisional */
+/* Botones */
 
-.simple-preview-header {
-  display: flex;
+.simple-button {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
 
-  gap: 20px;
+  gap: 11px;
 
-  min-height: 82px;
+  min-height: 52px;
+
+  padding: 13px 30px;
+
+  box-sizing: border-box;
+
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.simple-button:hover {
+  transform: translateY(-2px);
+}
+
+.simple-button:active {
+  transform: translateY(0);
+}
+
+.simple-button-primary {
+  background-color: var(--simple-primary);
+
+  color: #fff9eb;
+}
+
+.simple-button-primary:hover {
+  background-color: #37651e;
+}
+
+.simple-button-secondary {
+  background-color: var(--simple-background);
+
+  border-color: var(--simple-primary);
+
+  color: var(--simple-primary);
+}
+
+.simple-button-secondary:hover {
+  background-color: rgba(81, 115, 49, 0.09);
+}
+
+/* Títulos de secciones */
+
+.simple-section {
+  padding-block: 48px;
 
   border-bottom: 1px solid var(--simple-border);
 }
 
-.simple-preview-logo {
-  color: var(--simple-text);
-
-  font-family: Georgia, serif;
-  font-size: 34px;
-  font-weight: 500;
-  letter-spacing: -2px;
-}
-
-/* Botón de escritorio */
-
-.simple-desktop-button {
-  display: inline-flex;
-  align-items: center;
-
-  gap: 10px;
-
-  padding: 10px 14px;
-
-  border: none;
-  border-radius: 9px;
-
-  background-color: transparent;
+.simple-section-title {
+  margin: 0 0 32px;
 
   color: var(--simple-text);
 
-  font-size: 15px;
-  font-weight: 500;
-
-  cursor: pointer;
-
-  transition: background-color 180ms ease;
-}
-
-.simple-desktop-button:hover {
-  background-color: rgba(81, 115, 49, 0.09);
-}
-
-.simple-desktop-button:focus-visible {
-  outline: 2px solid var(--simple-secondary);
-  outline-offset: 3px;
-}
-
-/* Contenido provisional */
-
-.simple-preview-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
-  gap: 20px;
-
-  padding-block: 100px;
-}
-
-.simple-preview-content h1 {
-  margin: 0;
-
-  font-size: clamp(42px, 6vw, 76px);
+  font-size: clamp(28px, 3vw, 38px);
   font-weight: 800;
-  letter-spacing: -2.5px;
-  line-height: 1.1;
+  line-height: 1.25;
+  letter-spacing: -1.2px;
 }
 
-.simple-preview-content h2 {
-  margin: 0;
+.simple-section-title::after {
+  content: "";
 
-  font-size: clamp(20px, 2.5vw, 30px);
-  font-weight: 500;
+  display: block;
+
+  width: 48px;
+  height: 4px;
+
+  margin-top: 12px;
+
+  background-color: var(--simple-secondary);
+
+  border-radius: 4px;
 }
 
-.simple-preview-content p {
-  max-width: 580px;
+/* Accesibilidad */
 
-  margin: 0;
-
-  color: var(--simple-muted);
-
-  font-size: 18px;
-  line-height: 1.8;
+.simple-view a:focus-visible,
+.simple-view button:focus-visible {
+  outline: 2px solid var(--simple-secondary);
+  outline-offset: 4px;
 }
 
 /* Animaciones */
@@ -149,9 +162,47 @@
   }
 }
 
+/* Responsive */
+
+@media (max-width: 600px) {
+  .simple-view {
+    --simple-padding: 22px;
+
+    scroll-padding-top: 80px;
+  }
+
+  .simple-section {
+    padding-block: 34px;
+  }
+
+  .simple-section-title {
+    margin-bottom: 24px;
+  }
+
+  .simple-button {
+    min-height: 48px;
+
+    padding: 12px 20px;
+
+    font-size: 14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .simple-view {
     animation: none;
+
     scroll-behavior: auto;
+  }
+
+  .simple-view *,
+  .simple-view *::before,
+  .simple-view *::after {
+    transition: none;
+    animation: none;
+  }
+
+  .simple-button:hover {
+    transform: none;
   }
 }
