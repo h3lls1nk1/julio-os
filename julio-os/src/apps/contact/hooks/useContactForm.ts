@@ -6,6 +6,12 @@ import type {
   ContactFormStatus,
 } from "../types";
 
+import {
+  loadContactDraft,
+  saveContactDraft,
+  removeContactDraft,
+} from "../contactDraft";
+
 import { profile } from "../../../data/profile";
 
 const initialForm: ContactFormData = {
@@ -18,21 +24,44 @@ const initialForm: ContactFormData = {
 export const MESSAGE_MAX_LENGTH = 2000;
 
 export function useContactForm() {
-  const [form, setForm] = useState<ContactFormData>(initialForm);
+  const [form, setForm] = useState<ContactFormData>(
+    () => loadContactDraft() ?? initialForm,
+  );
 
   const [errors, setErrors] = useState<ContactFormErrors>({});
 
   const [status, setStatus] = useState<ContactFormStatus>("idle");
+
+  const [draftStatus, setDraftStatus] = useState<"empty" | "saved" | "error">(
+    () =>
+      Object.values(form).some((value) => value.trim()) ? "saved" : "empty",
+  );
 
   const hasContent = Object.values(form).some(
     (value) => value.trim().length > 0,
   );
 
   const updateField = (field: keyof ContactFormData, value: string) => {
-    setForm((previous) => ({
-      ...previous,
+    const updatedForm = {
+      ...form,
       [field]: value,
-    }));
+    };
+
+    setForm(updatedForm);
+
+    const containsData = Object.values(updatedForm).some(
+      (content) => content.trim().length > 0,
+    );
+
+    if (containsData) {
+      const saved = saveContactDraft(updatedForm);
+
+      setDraftStatus(saved ? "saved" : "error");
+    } else {
+      const removed = removeContactDraft();
+
+      setDraftStatus(removed ? "empty" : "error");
+    }
 
     setErrors((previous) => {
       const updated = { ...previous };
@@ -74,9 +103,12 @@ export function useContactForm() {
   };
 
   const resetForm = () => {
+    const removed = removeContactDraft();
+
     setForm(initialForm);
     setErrors({});
     setStatus("idle");
+    setDraftStatus(removed ? "empty" : "error");
   };
 
   const submitForm = () => {
@@ -97,6 +129,7 @@ export function useContactForm() {
     form,
     errors,
     status,
+    draftStatus,
     hasContent,
     updateField,
     resetForm,

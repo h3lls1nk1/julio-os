@@ -259,3 +259,20 @@
     transition: none;
   }
 }
+
+.contact-draft-status {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  min-height: 18px;
+
+  color: var(--color-text-muted, #687363);
+
+  font-size: 12px;
+}
+
+.contact-draft-status svg {
+  flex-shrink: 0;
+}

@@ -1,4 +1,9 @@
-import { Send, Trash2 } from "lucide-react";
+import {
+    Send,
+    Trash2,
+    CheckCheck,
+    CircleAlert,
+} from "lucide-react";
 
 import SectionHeading from "../../../components/ui/sectionHeading/SectionHeading";
 
@@ -14,6 +19,7 @@ export default function ContactForm() {
         form,
         errors,
         status,
+        draftStatus,
         hasContent,
         updateField,
         resetForm,
@@ -142,10 +148,29 @@ export default function ContactForm() {
                     />
 
                     <div className="contact-message-footer">
-                        {errors.message && (
+                        {errors.message ? (
                             <small className="contact-field-error" role="alert">
                                 {errors.message}
                             </small>
+                        ) : (
+                            <div
+                                className="contact-draft-status"
+                                aria-live="polite"
+                            >
+                                {draftStatus === "saved" && (
+                                    <>
+                                        <CheckCheck size={15} />
+                                        <span>Borrador guardado</span>
+                                    </>
+                                )}
+
+                                {draftStatus === "error" && (
+                                    <>
+                                        <CircleAlert size={15} />
+                                        <span>No se pudo guardar el borrador</span>
+                                    </>
+                                )}
+                            </div>
                         )}
 
                         <span className="contact-character-count">
