@@ -1,0 +1,152 @@
+.security-sidebar {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 24px 12px;
+
+  overflow-y: auto;
+
+  background-color: var(
+    --color-sidebar,
+    rgba(110, 125, 70, 0.045)
+  );
+
+  border-right: 1px solid
+    var(--color-border, rgba(42, 65, 27, 0.18));
+}
+
+/* Cabecera */
+
+.security-sidebar-heading {
+  padding: 0 12px;
+
+  color: var(--color-text-muted, #687363);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
+
+/* Navegación */
+
+.security-navigation {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.security-nav-item {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  width: 100%;
+
+  padding: 13px 15px;
+
+  border: none;
+  border-radius: 9px;
+
+  background-color: transparent;
+
+  color: var(--color-text, #193521);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  text-align: left;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.security-nav-item svg {
+  flex-shrink: 0;
+}
+
+.security-nav-item:hover {
+  background-color: rgba(81, 115, 49, 0.09);
+}
+
+.security-nav-item.security-nav-active {
+  background-color: var(--color-primary, #294d15);
+
+  color: #fff9eb;
+
+  font-weight: 600;
+}
+
+.security-nav-item:focus-visible {
+  outline: 2px solid #638847;
+  outline-offset: 2px;
+}
+
+/* Responsive */
+
+@container security (max-width: 800px) {
+  .security-sidebar {
+    padding: 20px 10px;
+  }
+
+  .security-nav-item {
+    gap: 10px;
+
+    padding: 12px;
+
+    font-size: 13px;
+  }
+}
+
+@container security (max-width: 650px) {
+  .security-sidebar {
+    padding: 10px 12px;
+
+    overflow: hidden;
+
+    border-right: none;
+
+    border-bottom: 1px solid
+      var(--color-border, rgba(42, 65, 27, 0.18));
+  }
+
+  .security-sidebar-heading {
+    display: none;
+  }
+
+  .security-navigation {
+    flex-direction: row;
+
+    gap: 6px;
+
+    overflow-x: auto;
+
+    scrollbar-width: thin;
+  }
+
+  .security-nav-item {
+    flex-shrink: 0;
+
+    width: auto;
+
+    padding: 10px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .security-nav-item {
+    transition: none;
+  }
+}

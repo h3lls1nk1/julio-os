@@ -27,6 +27,7 @@ const Projects = lazy(() => import("../apps/projects/Projects"));
 const TerminalApp = lazy(() => import("../apps/terminal/Terminal"));
 const About = lazy(() => import("../apps/about/About"));
 const Contact = lazy(() => import("../apps/contact/Contact"));
+const Cybersecurity = lazy(() => import("../apps/cybersecurity/Cybersecurity"));
 
 export const applications: Application[] = [
   {
@@ -90,11 +91,13 @@ export const applications: Application[] = [
     id: "cybersecurity",
     name: "Ciberseguridad",
     icon: Shield,
-    component: Placeholder,
+    component: Cybersecurity,
+
     defaultSize: {
-      width: 850,
-      height: 550,
+      width: 1000,
+      height: 680,
     },
+
     showInDock: true,
     autoStart: false,
   },

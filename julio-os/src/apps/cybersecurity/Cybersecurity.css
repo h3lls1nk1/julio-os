@@ -1,0 +1,77 @@
+.security-app {
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  container-type: inline-size;
+  container-name: security;
+}
+
+.security-layout {
+  display: grid;
+
+  grid-template-columns: 220px minmax(0, 1fr);
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 0;
+}
+
+.security-main {
+  width: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 32px;
+
+  box-sizing: border-box;
+
+  overflow-y: auto;
+
+  animation: security-section-enter 200ms ease;
+}
+
+@keyframes security-section-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@container security (max-width: 800px) {
+  .security-layout {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .security-main {
+    padding: 24px;
+  }
+}
+
+@container security (max-width: 650px) {
+  .security-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .security-main {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .security-main {
+    animation: none;
+  }
+}
