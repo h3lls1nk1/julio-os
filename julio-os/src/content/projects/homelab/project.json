@@ -1,0 +1,16 @@
+{
+  "name": "Homelab",
+  "description": "Laboratorio personal de servicios autoalojados, autenticación centralizada y monitorización.",
+  "category": "systems",
+  "icon": "server",
+  "technologies": [
+    "Linux",
+    "Docker",
+    "Authentik",
+    "Nginx",
+    "Loki",
+    "Gitea"
+  ],
+  "featured": false,
+  "visible": true
+}

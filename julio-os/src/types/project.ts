@@ -42,4 +42,13 @@ export interface Project {
   images: ProjectImage[];
 
   year?: number;
+
+  visible?: boolean;
 }
+
+export type ProjectMetadata = Omit<
+  Project,
+  "id" | "icon" | "readme" | "images"
+> & {
+  icon: string;
+};

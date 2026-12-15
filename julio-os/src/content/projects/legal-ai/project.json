@@ -1,0 +1,15 @@
+{
+  "name": "Legal AI",
+  "description": "Asistente de inteligencia artificial local para consultar legislación y documentación jurídica.",
+  "category": "ai",
+  "icon": "brain",
+  "technologies": [
+    "Python",
+    "Qdrant",
+    "Ollama",
+    "Qwen",
+    "RAG"
+  ],
+  "featured": true,
+  "visible": true
+}

@@ -1,0 +1,17 @@
+{
+  "name": "JulioOS",
+  "description": "Portfolio interactivo inspirado en Linux con un gestor de ventanas y un sistema de archivos virtual.",
+  "category": "development",
+  "status": "in-progress",
+  "icon": "monitor",
+  "technologies": [
+    "React",
+    "TypeScript",
+    "Zustand",
+    "Tailwind CSS",
+    "Vite"
+  ],
+  "featured": true,
+  "visible": true,
+  "year": 2026
+}

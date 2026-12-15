@@ -1,0 +1,15 @@
+{
+  "name": "QR CiberGal",
+  "description": "Plataforma de concienciación en ciberseguridad mediante campañas educativas con códigos QR.",
+  "category": "cybersecurity",
+  "icon": "qr-code",
+  "technologies": [
+    "FastAPI",
+    "React",
+    "SQLAlchemy",
+    "Alembic",
+    "Jinja2"
+  ],
+  "featured": false,
+  "visible": true
+}

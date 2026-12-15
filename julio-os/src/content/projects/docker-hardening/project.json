@@ -1,0 +1,15 @@
+{
+  "name": "Docker Hardening",
+  "description": "Bastionado y auditoría de seguridad de infraestructuras Docker siguiendo recomendaciones CIS.",
+  "category": "cybersecurity",
+  "icon": "shield",
+  "technologies": [
+    "Docker",
+    "Ubuntu",
+    "Lynis",
+    "Trivy",
+    "Nginx"
+  ],
+  "featured": true,
+  "visible": true
+}

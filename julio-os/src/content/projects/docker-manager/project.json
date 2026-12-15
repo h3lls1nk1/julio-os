@@ -1,0 +1,13 @@
+{
+  "name": "Docker Manager",
+  "description": "Panel web para gestionar contenedores Docker, consultar registros y administrar servicios.",
+  "category": "development",
+  "icon": "container",
+  "technologies": [
+    "React",
+    "Python",
+    "Docker SDK"
+  ],
+  "featured": true,
+  "visible": true
+}
