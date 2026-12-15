@@ -26,6 +26,7 @@ const ImageViewer = lazy(() => import("../apps/imageViewer/ImageViewer"));
 const Projects = lazy(() => import("../apps/projects/Projects"));
 const TerminalApp = lazy(() => import("../apps/terminal/Terminal"));
 const About = lazy(() => import("../apps/about/About"));
+const Contact = lazy(() => import("../apps/contact/Contact"));
 
 export const applications: Application[] = [
   {
@@ -115,12 +116,14 @@ export const applications: Application[] = [
     id: "contact",
     name: "Contacto",
     icon: Mail,
-    component: Placeholder,
+    component: Contact,
+
     defaultSize: {
-      width: 600,
-      height: 400,
+      width: 920,
+      height: 620,
     },
-    showInDock: false,
+
+    showInDock: true,
     autoStart: false,
   },
   {
