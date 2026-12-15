@@ -39,3 +39,17 @@ export interface HomelabData {
   objectives: string[];
   services: HomelabService[];
 }
+
+export interface ArchitectureGroup {
+  id: string;
+  name: string;
+  description: string;
+  services: string[];
+}
+
+export interface SecurityMeasure {
+  id: string;
+  title: string;
+  description: string;
+  status: "implemented" | "planned";
+}

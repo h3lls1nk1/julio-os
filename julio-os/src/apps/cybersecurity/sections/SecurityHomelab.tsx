@@ -7,6 +7,9 @@ import {
     ShieldCheck,
 } from "lucide-react";
 
+import HomelabArchitecture from "../homelab/HomelabArchitecture";
+import HomelabSecurity from "../homelab/HomelabSecurity";
+
 import type { HomelabSection } from "../../../types/homelab";
 
 import SectionHeading from "../../../components/ui/sectionHeading/SectionHeading";
@@ -55,10 +58,10 @@ export default function SecurityHomelab() {
                 return <HomelabServices />;
 
             case "architecture":
-                return <p>Arquitectura en preparación.</p>;
+                return <HomelabArchitecture />;
 
             case "security":
-                return <p>Documentación de seguridad en preparación.</p>;
+                return <HomelabSecurity />;
         }
     };
 

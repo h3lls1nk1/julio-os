@@ -7,7 +7,13 @@ import {
     SiGrafana,
 } from "react-icons/si";
 
-import { FaFingerprint, FaFileLines } from "react-icons/fa6";
+import {
+    FaFingerprint, 
+    FaFileLines, 
+    FaTerminal,
+    FaFolderOpen,
+    FaGlobe, 
+} from "react-icons/fa6";
 
 import type { IconType } from "react-icons";
 
@@ -65,6 +71,21 @@ const serviceIcons: Record<
     loki: {
         icon: SiGrafana,
         color: "#E68421",
+    },
+
+    ssh: {
+        icon: FaTerminal,
+        color: "#354A32",
+    },
+
+    ftp: {
+        icon: FaFolderOpen,
+        color: "#B58A36",
+    },
+
+    "web-hosting": {
+        icon: FaGlobe,
+        color: "#3378AC",
     },
 };
 

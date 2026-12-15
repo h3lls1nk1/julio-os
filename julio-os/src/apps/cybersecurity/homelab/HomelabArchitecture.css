@@ -1,0 +1,192 @@
+.homelab-architecture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+}
+
+/* Red y servidor */
+
+.architecture-network,
+.architecture-server {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  padding: 18px 24px;
+
+  border: 1px solid rgba(42, 65, 27, 0.2);
+  border-radius: 14px;
+
+  color: var(--color-primary, #294d15);
+}
+
+.architecture-network {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.architecture-server {
+  background-color: rgba(81, 115, 49, 0.08);
+}
+
+.architecture-network > div,
+.architecture-server > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.architecture-network strong,
+.architecture-server strong {
+  color: var(--color-text, #193521);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.architecture-network > div > span,
+.architecture-server > div > span {
+  color: var(--color-text-muted, #687363);
+
+  font-size: 12px;
+}
+
+.architecture-connector {
+  width: 2px;
+  height: 24px;
+
+  background-color: rgba(81, 115, 49, 0.35);
+}
+
+.architecture-caption {
+  margin: 0 0 18px;
+
+  color: var(--color-text-muted, #687363);
+
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Componentes */
+
+.architecture-groups {
+  display: grid;
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(180px, 100%), 1fr)
+  );
+
+  gap: 12px;
+
+  width: 100%;
+}
+
+.architecture-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 18px 12px;
+
+  background-color: rgba(255, 255, 255, 0.3);
+
+  border: 1px solid rgba(42, 65, 27, 0.16);
+  border-radius: 12px;
+
+  color: var(--color-primary, #41652d);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.architecture-group:hover {
+  background-color: rgba(81, 115, 49, 0.08);
+}
+
+.architecture-group-active {
+  background-color: rgba(81, 115, 49, 0.13);
+
+  border-color: #638847;
+}
+
+.architecture-group-active svg:last-child {
+  transform: rotate(180deg);
+}
+
+.architecture-group:focus-visible {
+  outline: 2px solid #638847;
+  outline-offset: 3px;
+}
+
+/* Detalle */
+
+.architecture-detail {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  width: 100%;
+
+  margin-top: 20px;
+  padding: 20px;
+
+  box-sizing: border-box;
+
+  background-color: rgba(81, 115, 49, 0.055);
+
+  border: 1px solid rgba(81, 115, 49, 0.17);
+  border-radius: 12px;
+}
+
+.architecture-detail h3 {
+  margin: 0;
+
+  color: var(--color-text, #193521);
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.architecture-detail p {
+  margin: 0;
+
+  color: #475344;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.architecture-services {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+@container security (max-width: 500px) {
+  .architecture-server {
+    padding: 16px;
+  }
+
+  .architecture-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

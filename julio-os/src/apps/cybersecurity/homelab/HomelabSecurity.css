@@ -1,0 +1,97 @@
+.homelab-security {
+  display: flex;
+  flex-direction: column;
+}
+
+.homelab-security-description {
+  margin: 0 0 12px;
+
+  color: var(--color-text-muted, #687363);
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.homelab-security-item {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 16px;
+
+  padding: 22px 0;
+}
+
+.homelab-security-item:not(:last-child) {
+  border-bottom: 1px solid rgba(42, 65, 27, 0.15);
+}
+
+.homelab-security-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  border-radius: 13px;
+}
+
+.security-implemented {
+  background-color: rgba(81, 115, 49, 0.1);
+
+  color: #41652d;
+}
+
+.security-planned {
+  background-color: rgba(190, 132, 32, 0.12);
+
+  color: #96671c;
+}
+
+.homelab-security-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.homelab-security-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.homelab-security-title h3 {
+  margin: 0;
+
+  color: var(--color-text, #193521);
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.homelab-security-content p {
+  margin: 0;
+
+  color: #475344;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@container security (max-width: 500px) {
+  .homelab-security-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .homelab-security-item {
+    gap: 12px;
+  }
+}
