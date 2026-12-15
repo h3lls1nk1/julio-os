@@ -1,12 +1,13 @@
+import { Suspense } from 'react'
+
 import { useWindowStore } from '../../stores/windowStore'
 import { selectHasExpandedWindow } from '../../stores/windowSelectors'
 import { useWorkspaceSize } from '../../hooks/useWorkspaceSize'
 import { applications } from '../../config/applications'
 
-import { Suspense } from 'react'
-
 import Window from './Window'
 import SnapPreview from './SnapPreview'
+import WindowErrorBoundary from './WindowErrorBoundary'
 
 import './WindowManager.css'
 
@@ -22,14 +23,17 @@ export default function WindowManager() {
     return (
         <div
             ref={workspaceRef}
-            className={`window-manager ${hasExpandedWindow ? 'window-manager-expanded' : ''
+            className={`window-manager ${hasExpandedWindow
+                    ? 'window-manager-expanded'
+                    : ''
                 }`}
         >
             <SnapPreview />
 
             {windows.map((windowData) => {
                 const app = applications.find(
-                    (application) => application.id === windowData.appId
+                    (application) =>
+                        application.id === windowData.appId
                 )
 
                 if (!app) return null
@@ -42,21 +46,27 @@ export default function WindowManager() {
                         windowData={windowData}
                         workspace={size}
                     >
-                        <Suspense
-                            fallback={
-                                <div className="flex h-full items-center justify-center">
-                                    <span className="text-sm opacity-70">
-                                        Cargando aplicación...
-                                    </span>
-                                </div>
-                            }
-                        >
-                            <AppComponent
-                                windowId={windowData.id}
-                                title={windowData.title}
-                                {...(windowData.file ? { file: windowData.file } : {})}
-                            />
-                        </Suspense>
+                        <WindowErrorBoundary>
+                            <Suspense
+                                fallback={
+                                    <div className="flex h-full items-center justify-center">
+                                        <span className="text-sm opacity-70">
+                                            Cargando aplicación...
+                                        </span>
+                                    </div>
+                                }
+                            >
+                                <AppComponent
+                                    windowId={windowData.id}
+                                    title={windowData.title}
+                                    {...(
+                                        windowData.file
+                                            ? { file: windowData.file }
+                                            : {}
+                                    )}
+                                />
+                            </Suspense>
+                        </WindowErrorBoundary>
                     </Window>
                 )
             })}
