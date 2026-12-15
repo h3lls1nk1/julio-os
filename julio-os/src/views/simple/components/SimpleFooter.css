@@ -1,0 +1,212 @@
+.simple-footer {
+  color: var(--simple-text);
+}
+
+.simple-footer-main {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 0.9fr;
+  align-items: center;
+  gap: 40px;
+
+  padding: 64px 0;
+}
+
+/* Título */
+
+.simple-footer-heading .simple-section-title {
+  margin-bottom: 20px;
+}
+
+.simple-footer-heading .simple-section-title::after {
+  margin-bottom: 0;
+}
+
+.simple-footer-heading p {
+  max-width: 290px;
+
+  font-size: 15px;
+  line-height: 1.7;
+
+  color: var(--simple-muted);
+}
+
+/* Contacto */
+
+.simple-footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.simple-footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.simple-footer-links a,
+.simple-footer-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--simple-text);
+  text-decoration: none;
+
+  font-weight: 600;
+
+  transition: color 0.2s ease;
+}
+
+.simple-footer-links a:hover,
+.simple-footer-actions a:hover {
+  color: var(--simple-secondary);
+}
+
+.simple-footer-links a {
+  font-size: 16px;
+}
+
+.simple-footer-divider {
+  width: 1px;
+  height: 22px;
+
+  background: var(--simple-border);
+}
+
+/* Correo electrónico */
+
+.simple-footer-email {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 15px;
+
+  color: var(--simple-muted);
+}
+
+.simple-footer-email span {
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.simple-footer-email button {
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 6px;
+
+  background: transparent;
+  color: var(--simple-primary);
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.simple-footer-email button:hover {
+  background: rgba(41, 77, 21, 0.08);
+}
+
+.simple-footer-feedback {
+  min-height: 18px;
+  margin-top: -12px;
+
+  font-size: 13px;
+  color: var(--simple-secondary);
+}
+
+/* Ilustración */
+
+.simple-footer-illustration {
+  display: block;
+
+  width: 100%;
+  max-width: 300px;
+  max-height: 160px;
+
+  justify-self: end;
+
+  object-fit: contain;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Parte inferior */
+
+.simple-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding: 24px 0 32px;
+
+  border-top: 1px solid var(--simple-border);
+
+  font-size: 14px;
+  color: var(--simple-muted);
+}
+
+.simple-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.simple-footer-actions a {
+  font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+  .simple-footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .simple-footer-illustration {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .simple-footer-main {
+    grid-template-columns: 1fr;
+
+    padding: 48px 0;
+    gap: 32px;
+  }
+
+  .simple-footer-contact {
+    align-items: flex-start;
+  }
+
+  .simple-footer-links {
+    justify-content: flex-start;
+    gap: 16px;
+  }
+
+  .simple-footer-bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .simple-footer-actions {
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+}
