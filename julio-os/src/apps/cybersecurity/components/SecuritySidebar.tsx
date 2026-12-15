@@ -4,6 +4,8 @@ import type {
     SecuritySectionId,
 } from "../../../types/security";
 
+import { securityReports } from "../../../data/security";
+
 import "./SecuritySidebar.css";
 
 interface SecuritySidebarProps {
@@ -15,6 +17,11 @@ export default function SecuritySidebar({
     activeSection,
     onSelect,
 }: SecuritySidebarProps) {
+    const visibleSections = securitySections.filter(
+        (section) =>
+            section.id !== "reports" || securityReports.length > 0,
+    );
+
     return (
         <aside className="security-sidebar">
             <div className="security-sidebar-heading">
@@ -25,7 +32,7 @@ export default function SecuritySidebar({
                 className="security-navigation"
                 aria-label="Secciones de ciberseguridad"
             >
-                {securitySections.map((section) => {
+                {visibleSections.map((section) => {
                     const Icon = section.icon;
 
                     const isActive = activeSection === section.id;

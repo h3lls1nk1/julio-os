@@ -3,9 +3,8 @@ import type { LucideIcon } from "lucide-react";
 export type SecuritySectionId =
   | "overview"
   | "labs"
-  | "blue-team"
-  | "forensics"
-  | "hardening"
+  | "homelab"
+  | "writeups"
   | "reports";
 
 export type SecurityCategory = "blue-team" | "forensics" | "hardening";
@@ -15,6 +14,7 @@ export interface SecuritySection {
   name: string;
   description: string;
   icon: LucideIcon;
+  comingSoon?: boolean;
 }
 
 export type SecurityLabStatus = "completed" | "in-progress" | "archived";

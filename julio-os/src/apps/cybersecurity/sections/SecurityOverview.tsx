@@ -1,15 +1,16 @@
 import {
-    Activity,
-    Shield,
-    Fingerprint,
+    FlaskConical,
+    Server,
+    NotebookPen,
     ChevronRight,
 } from "lucide-react";
+
+import Badge from "../../../components/ui/badge/Badge";
 
 import type { LucideIcon } from "lucide-react";
 
 import type {
     SecuritySectionId,
-    SecurityCategory,
 } from "../../../types/security";
 
 import "./SecurityOverview.css";
@@ -19,35 +20,37 @@ interface SecurityOverviewProps {
 }
 
 interface SecurityArea {
-    id: SecurityCategory;
+    id: SecuritySectionId;
     title: string;
     description: string;
     icon: LucideIcon;
+    comingSoon?: boolean;
 }
 
 const securityAreas: SecurityArea[] = [
     {
-        id: "blue-team",
-        title: "Monitorización y detección",
+        id: "labs",
+        title: "Laboratorios de seguridad",
         description:
-            "Análisis de registros, eventos de seguridad y detección de amenazas.",
-        icon: Activity,
+            "Prácticas, auditorías y bastionado de sistemas.",
+        icon: FlaskConical,
     },
 
     {
-        id: "hardening",
-        title: "Bastionado de sistemas",
+        id: "homelab",
+        title: "Mi Homelab",
         description:
-            "Configuración segura de servidores, servicios y contenedores.",
-        icon: Shield,
+            "Infraestructura personal, servicios y experimentación.",
+        icon: Server,
     },
 
     {
-        id: "forensics",
-        title: "Análisis forense",
+        id: "writeups",
+        title: "Writeups",
         description:
-            "Investigación de incidentes y análisis de evidencias digitales.",
-        icon: Fingerprint,
+            "Documentación y resolución de retos de ciberseguridad.",
+        icon: NotebookPen,
+        comingSoon: true,
     },
 ];
 
@@ -61,8 +64,9 @@ export default function SecurityOverview({
                     <h1>Centro de seguridad</h1>
 
                     <p>
-                        Explora mis laboratorios, investigaciones y
-                        prácticas de ciberseguridad defensiva.
+                        Me interesa especialmente la seguridad defensiva,
+                        la monitorización de sistemas y el análisis forense.
+                        Aquí comparto mis proyectos y experiencias de aprendizaje.
                     </p>
                 </div>
 
@@ -95,7 +99,15 @@ export default function SecurityOverview({
                                 </div>
 
                                 <div className="security-area-content">
-                                    <h3>{area.title}</h3>
+                                    <div className="security-area-title">
+                                        <h3>{area.title}</h3>
+
+                                        {area.comingSoon && (
+                                            <Badge variant="warning" size="small" rounded>
+                                                Próximamente
+                                            </Badge>
+                                        )}
+                                    </div>
                                     <p>{area.description}</p>
                                 </div>
 

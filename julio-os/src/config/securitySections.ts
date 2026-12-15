@@ -1,11 +1,4 @@
-import {
-  House,
-  FlaskConical,
-  ShieldCheck,
-  Fingerprint,
-  Shield,
-  Files,
-} from "lucide-react";
+import { House, FlaskConical, Server, NotebookPen, Files } from "lucide-react";
 
 import type { SecuritySection } from "../types/security";
 
@@ -13,38 +6,30 @@ export const securitySections: SecuritySection[] = [
   {
     id: "overview",
     name: "Resumen",
-    description: "Presentación y áreas de trabajo en ciberseguridad.",
+    description: "Presentación y áreas de interés en ciberseguridad.",
     icon: House,
   },
 
   {
     id: "labs",
     name: "Laboratorios",
-    description: "Entornos de pruebas, investigaciones y casos prácticos.",
+    description: "Prácticas, investigaciones y proyectos de seguridad.",
     icon: FlaskConical,
   },
 
   {
-    id: "blue-team",
-    name: "Blue Team",
-    description:
-      "Monitorización, detección y análisis de eventos de seguridad.",
-    icon: ShieldCheck,
+    id: "homelab",
+    name: "Homelab",
+    description: "Mi infraestructura personal y entorno de experimentación.",
+    icon: Server,
   },
 
   {
-    id: "forensics",
-    name: "Análisis forense",
-    description:
-      "Investigación de incidentes y análisis de evidencias digitales.",
-    icon: Fingerprint,
-  },
-
-  {
-    id: "hardening",
-    name: "Hardening",
-    description: "Bastionado de sistemas, servicios y contenedores.",
-    icon: Shield,
+    id: "writeups",
+    name: "Writeups",
+    description: "Resolución documentada de retos de ciberseguridad.",
+    icon: NotebookPen,
+    comingSoon: true,
   },
 
   {
