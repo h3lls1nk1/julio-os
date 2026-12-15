@@ -24,6 +24,7 @@ import MarkdownViewer from "../apps/markdown/MarkdownViewer";
 const PDFViewer = lazy(() => import("../apps/pdf/PDFViewer"));
 const ImageViewer = lazy(() => import("../apps/imageViewer/ImageViewer"));
 const Projects = lazy(() => import("../apps/projects/Projects"));
+const TerminalApp = lazy(() => import("../apps/terminal/Terminal"));
 
 export const applications: Application[] = [
   {
@@ -58,11 +59,13 @@ export const applications: Application[] = [
     id: "terminal",
     name: "Terminal",
     icon: Terminal,
-    component: Placeholder,
+    component: TerminalApp,
+
     defaultSize: {
-      width: 720,
-      height: 420,
+      width: 760,
+      height: 460,
     },
+
     showInDock: true,
     autoStart: false,
   },

@@ -107,6 +107,7 @@ export default function Window({
           ${isMaximized ? 'window-maximized' : ''}
           ${snapped ? 'window-snapped' : ''}
         `}
+                data-app={windowData.appId}
                 aria-label={windowData.title}
                 onPointerDownCapture={() => focusWindow(id)}
                 onFocusCapture={() => focusWindow(id)}
