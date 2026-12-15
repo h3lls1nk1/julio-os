@@ -6,6 +6,8 @@ import {
     ExternalLink,
 } from "lucide-react";
 
+import SectionHeading from "../../../components/ui/sectionHeading/SectionHeading";
+
 import { certifications } from "../../../data/certifications";
 
 import { certificationFiles } from "../../../data/documents";
@@ -23,14 +25,10 @@ export default function CertificationsSection() {
 
     return (
         <section className="certifications-section">
-            <header className="certifications-heading">
-                <h1>Certificaciones</h1>
-
-                <p>
-                    Acreditaciones y formación complementaria en tecnología
-                    y ciberseguridad.
-                </p>
-            </header>
+            <SectionHeading
+                title="Certificaciones"
+                description="Acreditaciones y formación complementaria en tecnología y ciberseguridad."
+            />
 
             <div className="certifications-list">
                 {sortedCertifications.map((certificate) => {

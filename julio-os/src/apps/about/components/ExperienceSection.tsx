@@ -6,6 +6,10 @@ import {
 
 import { experience } from "../../../data/experience";
 
+import SectionHeading from "../../../components/ui/sectionHeading/SectionHeading";
+
+import Badge from "../../../components/ui/badge/Badge";
+
 import {
     formatMonthYear,
     calculateDuration,
@@ -20,13 +24,11 @@ const sortedExperience = [...experience].sort((a, b) =>
 export default function ExperienceSection() {
     return (
         <section className="experience-section">
-            <header className="experience-heading">
-                <h1>Experiencia profesional</h1>
-
-                <p>
-                    Mi trayectoria en desarrollo de software y ciberseguridad.
-                </p>
-            </header>
+            <SectionHeading
+                title="Experiencia profesional"
+                description="Mi trayectoria en desarrollo de software y ciberseguridad."
+                spacing="large"
+            />
 
             <div className="experience-timeline">
                 {sortedExperience.map((job) => (
@@ -44,9 +46,9 @@ export default function ExperienceSection() {
                                 <h2>{job.position}</h2>
 
                                 {!job.endDate && (
-                                    <span className="experience-current">
+                                    <Badge variant="success" rounded>
                                         Actualmente
-                                    </span>
+                                    </Badge>
                                 )}
                             </div>
 
@@ -69,9 +71,9 @@ export default function ExperienceSection() {
                                     </span>
                                 </div>
 
-                                <span className="experience-duration">
+                                <Badge size="small">
                                     {calculateDuration(job.startDate, job.endDate)}
-                                </span>
+                                </Badge>
 
                                 <div className="experience-meta-item">
                                     <MapPin size={15} />
@@ -88,12 +90,9 @@ export default function ExperienceSection() {
 
                             <div className="experience-technologies">
                                 {job.technologies.map((technology) => (
-                                    <span
-                                        key={technology}
-                                        className="experience-technology"
-                                    >
+                                    <Badge key={technology}>
                                         {technology}
-                                    </span>
+                                    </Badge>
                                 ))}
                             </div>
                         </div>

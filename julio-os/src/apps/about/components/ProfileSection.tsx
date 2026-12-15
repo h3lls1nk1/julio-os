@@ -8,6 +8,8 @@ import {
 
 import { profile } from "../../../data/profile";
 
+import Badge from "../../../components/ui/badge/Badge";
+
 import { useFileOpener } from "../../../hooks/useFileOpener";
 import { cvFile } from "../../../data/documents";
 
@@ -21,10 +23,9 @@ export default function ProfileSection() {
             <div className="profile-information">
 
                 {profile.availableForWork && (
-                    <div className="profile-availability">
-                        <span className="availability-dot" />
+                    <Badge variant="success" dot rounded>
                         Disponible para trabajar
-                    </div>
+                    </Badge>
                 )}
 
                 <div className="profile-heading">

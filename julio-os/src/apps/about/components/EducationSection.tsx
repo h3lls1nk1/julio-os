@@ -7,6 +7,9 @@ import {
     CalendarDays,
 } from "lucide-react";
 
+import Badge from "../../../components/ui/badge/Badge";
+import SectionHeading from "../../../components/ui/sectionHeading/SectionHeading";
+
 import type { LucideIcon } from "lucide-react";
 
 import { education } from "../../../data/education";
@@ -26,13 +29,11 @@ const sortedEducation = [...education].sort(
 export default function EducationSection() {
     return (
         <section className="education-section">
-            <header className="education-heading">
-                <h1>Formación académica</h1>
-
-                <p>
-                    Mi formación en desarrollo de software y ciberseguridad.
-                </p>
-            </header>
+            <SectionHeading
+                title="Formación académica"
+                description="Mi formación en desarrollo de software y ciberseguridad."
+                spacing="small"
+            />
 
             <div className="education-list">
                 {sortedEducation.map((item) => {
@@ -52,9 +53,9 @@ export default function EducationSection() {
                                     <h2>{item.title}</h2>
 
                                     {item.endYear === null && (
-                                        <span className="education-current">
+                                        <Badge variant="success" rounded>
                                             En curso
-                                        </span>
+                                        </Badge>
                                     )}
                                 </div>
 

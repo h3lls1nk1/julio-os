@@ -6,6 +6,8 @@ import {
     SearchX,
 } from "lucide-react";
 
+import SectionHeading from "../../../components/ui/sectionHeading/SectionHeading";
+
 import { FaCode } from "react-icons/fa6";
 
 import { technologies } from "../../../data/technologies";
@@ -51,14 +53,10 @@ export default function TechnologiesSection() {
     return (
         <section className="technologies-section">
 
-            <header className="technologies-heading">
-                <h1>Tecnologías</h1>
-
-                <p>
-                    Lenguajes, herramientas y tecnologías que utilizo
-                    en mis proyectos y entornos de aprendizaje.
-                </p>
-            </header>
+            <SectionHeading
+                title="Tecnologías"
+                description="Lenguajes, herramientas y tecnologías que utilizo en mis proyectos y entornos de aprendizaje."
+            />
 
             <div className="technologies-toolbar">
 

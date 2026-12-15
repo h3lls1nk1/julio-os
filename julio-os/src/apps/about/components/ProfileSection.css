@@ -22,37 +22,6 @@
   min-width: 0;
 }
 
-/* Disponibilidad */
-
-.profile-availability {
-  display: inline-flex;
-  align-items: center;
-
-  gap: 9px;
-
-  padding: 6px 12px;
-
-  background-color: rgba(91, 137, 53, 0.1);
-  border: 1px solid rgba(91, 137, 53, 0.2);
-  border-radius: 999px;
-
-  color: #42652a;
-
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.availability-dot {
-  width: 8px;
-  height: 8px;
-
-  border-radius: 50%;
-
-  background-color: #579638;
-
-  box-shadow: 0 0 0 3px rgba(87, 150, 56, 0.13);
-}
-
 /* Presentación */
 
 .profile-heading {
