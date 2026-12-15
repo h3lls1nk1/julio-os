@@ -99,5 +99,29 @@ export const filesystem: DirectoryNode = {
       fileType: "markdown",
       content: readme,
     },
+
+    {
+      id: "hidden-message",
+      name: ".secret",
+      type: "file",
+      fileType: "text",
+      hidden: true,
+
+      content: `Has encontrado un archivo oculto.
+
+      Parece que sabes moverte por Linux.
+
+      Algunos comandos no aparecen en la ayuda:
+
+        coffee
+        banner
+        secret
+        matrix
+        42
+
+      Gracias por explorar JulioOS.
+
+      - Julio`,
+    },
   ],
 };

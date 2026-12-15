@@ -19,6 +19,8 @@ import { neofetchCommand } from "./neofetch";
 import { skillsCommand } from "./skills";
 import { portfolioCommand } from "./portfolio";
 
+import { easterEggs } from "./easterEggs";
+
 import {
   experienceCommand,
   educationCommand,
@@ -27,7 +29,7 @@ import {
   linkedinCommand,
 } from "./personal";
 
-import { hostnameCommand, uptimeCommand, unameCommand } from "./system";
+import { hostnameCommand, uptimeCommand, unameCommand, rebootCommand } from "./system";
 
 export const commandGroups = [
   {
@@ -40,6 +42,7 @@ export const commandGroups = [
       uptimeCommand,
       unameCommand,
       neofetchCommand,
+      rebootCommand,
     ],
   },
 
@@ -80,5 +83,8 @@ export const commands: TerminalCommand[] = commandGroups.flatMap(
 );
 
 export const findCommand = (name: string) => {
-  return commands.find((command) => command.name === name);
+  return (
+    commands.find((command) => command.name === name) ??
+    easterEggs.find((command) => command.name === name)
+  );
 };

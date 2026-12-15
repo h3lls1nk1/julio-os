@@ -71,3 +71,31 @@ export const unameCommand: TerminalCommand = {
     }
   },
 };
+
+export const rebootCommand: TerminalCommand = {
+  name: "reboot",
+
+  description: "Reinicia el escritorio JulioOS.",
+
+  usage: "reboot",
+
+  execute: () => {
+    window.setTimeout(() => {
+      window.location.reload();
+    }, 1200);
+
+    return {
+      output: [
+        {
+          text: "Reiniciando JulioOS...\n",
+          type: "warning",
+          bold: true,
+        },
+        {
+          text: "Hasta pronto.",
+          type: "muted",
+        },
+      ],
+    };
+  },
+};
