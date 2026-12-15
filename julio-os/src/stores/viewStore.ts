@@ -2,6 +2,8 @@ import { create } from "zustand";
 
 import type { ViewMode } from "../types/view";
 
+import { shouldUseSimpleView } from "../utils/device";
+
 interface ViewStore {
   currentView: ViewMode;
 
@@ -21,7 +23,7 @@ function getInitialView(): ViewMode {
     return view;
   }
 
-  return window.matchMedia("(max-width: 768px)").matches ? "simple" : "desktop";
+  return shouldUseSimpleView() ? "simple" : "desktop";
 }
 
 export const useViewStore = create<ViewStore>((set, get) => ({
