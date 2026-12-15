@@ -1,3 +1,5 @@
+import type { FileNode } from "../../types/filesystem";
+
 export type OutputType = "normal" | "error" | "success" | "info";
 
 export interface TerminalEntry {
@@ -19,7 +21,12 @@ export interface CommandContext {
   history: string[];
 
   changeDirectory: (path: string) => void;
+
+  openFile: (file: FileNode) => void;
+  openDirectory: (path: string) => void;
+  launchApp: (appId: string) => void;
 }
+
 export interface TerminalCommand {
   name: string;
   description: string;
