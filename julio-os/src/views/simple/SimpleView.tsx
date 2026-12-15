@@ -2,6 +2,8 @@ import SimpleNavbar from "./components/SimpleNavbar";
 
 import HeroSection from "./sections/HeroSection";
 
+import ProjectsSection from "./sections/ProjectsSection";
+
 import { profile } from "../../data/profile";
 
 import "./SimpleView.css";
@@ -14,14 +16,7 @@ export default function SimpleView() {
             <main className="simple-container">
                 <HeroSection />
 
-                <section
-                    id="projects"
-                    className="simple-section"
-                >
-                    <h2 className="simple-section-title">
-                        Proyectos destacados
-                    </h2>
-                </section>
+                <ProjectsSection />
 
                 <section
                     id="experience"

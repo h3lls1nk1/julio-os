@@ -1,0 +1,56 @@
+.simple-projects-section {
+  padding-top: 24px;
+}
+
+.simple-projects-section .simple-section-title {
+  margin-bottom: 12px;
+}
+
+.simple-project-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.simple-projects-toggle {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 24px;
+  padding: 5px 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: var(--simple-primary);
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 650;
+
+  cursor: pointer;
+}
+
+.simple-projects-toggle svg {
+  transition: transform 180ms ease;
+}
+
+.simple-projects-toggle:hover {
+  color: var(--simple-secondary);
+}
+
+.simple-projects-toggle:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 600px) {
+  .simple-projects-section {
+    padding-top: 18px;
+  }
+
+  .simple-projects-toggle {
+    font-size: 14px;
+  }
+}
