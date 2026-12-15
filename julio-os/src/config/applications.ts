@@ -23,6 +23,7 @@ import MarkdownViewer from "../apps/markdown/MarkdownViewer";
 
 const PDFViewer = lazy(() => import("../apps/pdf/PDFViewer"));
 const ImageViewer = lazy(() => import("../apps/imageViewer/ImageViewer"));
+const Projects = lazy(() => import("../apps/projects/Projects"));
 
 export const applications: Application[] = [
   {
@@ -69,11 +70,13 @@ export const applications: Application[] = [
     id: "projects",
     name: "Proyectos",
     icon: CodeXml,
-    component: Placeholder,
+    component: Projects,
+
     defaultSize: {
-      width: 950,
-      height: 600,
+      width: 1000,
+      height: 720,
     },
+
     showInDock: true,
     autoStart: false,
   },
