@@ -344,3 +344,35 @@
     gap: 10px;
   }
 }
+
+/* Adaptación a pantallas pequeñas */
+
+.simple-career-title,
+.simple-career-company,
+.simple-education-description {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 500px) {
+  .simple-career-header {
+    min-height: 48px;
+    gap: 12px;
+  }
+
+  .simple-career-chevron {
+    flex-shrink: 0;
+  }
+
+  .simple-career-title {
+    line-height: 1.4;
+  }
+
+  .simple-career-company {
+    line-height: 1.5;
+  }
+
+  .simple-career-detail {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}

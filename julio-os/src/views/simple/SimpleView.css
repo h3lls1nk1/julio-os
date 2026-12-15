@@ -206,3 +206,65 @@
     transform: none;
   }
 }
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+.simple-skip-link {
+  position: fixed;
+
+  top: 16px;
+  left: 16px;
+
+  z-index: 9999;
+
+  padding: 14px 22px;
+
+  border-radius: 10px;
+
+  background: var(--simple-primary);
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transform: translateY(-160%);
+
+  transition: transform 180ms ease;
+}
+
+.simple-skip-link:focus {
+  transform: translateY(0);
+}
+
+.simple-view summary:focus-visible {
+  outline: 2px solid var(--simple-secondary);
+  outline-offset: 4px;
+
+  border-radius: 6px;
+}
+
+/* Botones y enlaces táctiles */
+
+@media (pointer: coarse) {
+  .simple-projects-toggle,
+  .simple-technologies-toggle {
+    min-height: 44px;
+  }
+
+  .simple-view summary {
+    min-height: 44px;
+
+    padding-block: 10px;
+  }
+}
+
+/* Selección de texto */
+
+.simple-view ::selection {
+  background: rgba(82, 118, 52, 0.24);
+  color: var(--simple-text);
+}

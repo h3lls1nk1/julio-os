@@ -567,3 +567,90 @@
     font-size: 14px;
   }
 }
+
+/* Protección frente a desbordamientos */
+
+.simple-security-panel,
+.simple-security-block,
+.simple-lab,
+.simple-homelab,
+.simple-lab-markdown {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.simple-lab-markdown {
+  overflow-wrap: anywhere;
+}
+
+.simple-lab-markdown pre {
+  max-width: 100%;
+
+  overflow-x: auto;
+
+  white-space: pre;
+
+  scrollbar-width: thin;
+}
+
+.simple-lab-markdown pre code {
+  white-space: inherit;
+  overflow-wrap: normal;
+}
+
+.simple-lab-markdown table {
+  display: block;
+
+  max-width: 100%;
+
+  overflow-x: auto;
+
+  scrollbar-width: thin;
+}
+
+.simple-lab-markdown img {
+  max-width: 100%;
+  height: auto;
+}
+
+.simple-security-links {
+  flex-wrap: wrap;
+}
+
+.simple-security-links a {
+  min-height: 44px;
+
+  overflow-wrap: anywhere;
+}
+
+/* Dispositivos móviles */
+
+@media (max-width: 500px) {
+  .simple-security-panel {
+    padding: 18px 14px;
+  }
+
+  .simple-security-card-description {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .simple-lab-markdown {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .simple-lab-markdown pre {
+    padding: 14px;
+    font-size: 13px;
+  }
+
+  .simple-lab-markdown th,
+  .simple-lab-markdown td {
+    padding: 10px 12px;
+  }
+
+  .simple-security-links {
+    gap: 12px 20px;
+  }
+}

@@ -12,10 +12,20 @@ import "./SimpleView.css";
 export default function SimpleView() {
     return (
         <div className="simple-view">
+            <a
+                href="#main-content"
+                className="simple-skip-link"
+            >
+                Saltar al contenido principal
+            </a>
 
             <SimpleNavbar />
 
-            <main className="simple-container">
+            <main
+                id="main-content"
+                className="simple-container"
+                tabIndex={-1}
+            >
                 <HeroSection />
                 <ProjectsSection />
                 <CareerSection />

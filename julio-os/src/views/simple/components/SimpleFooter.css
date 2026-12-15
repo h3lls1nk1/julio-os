@@ -210,3 +210,60 @@
     gap: 24px;
   }
 }
+
+@media (max-width: 700px) {
+  .simple-footer-contact {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .simple-footer-email {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .simple-footer-email span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .simple-footer-email button {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 9px;
+  }
+
+  .simple-footer-links a,
+  .simple-footer-actions a {
+    min-height: 44px;
+  }
+
+  .simple-footer-actions {
+    row-gap: 8px;
+    column-gap: 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .simple-footer-links {
+    gap: 8px 14px;
+  }
+
+  .simple-footer-links a {
+    font-size: 14px;
+  }
+
+  .simple-footer-divider {
+    display: none;
+  }
+
+  .simple-footer-email {
+    font-size: 14px;
+  }
+
+  .simple-footer-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

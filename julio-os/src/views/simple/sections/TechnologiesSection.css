@@ -236,10 +236,39 @@
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 500px) {
   .simple-technology-featured .simple-technology-logo {
     flex-direction: column;
 
     gap: 7px;
+  }
+}
+
+@media (max-width: 650px) {
+  .simple-technology-logo {
+    min-width: 0;
+    max-width: 100%;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    line-height: 1.4;
+  }
+
+  .simple-technology-featured {
+    padding: 8px;
+  }
+
+  .simple-technology-featured
+    .simple-technology-logo {
+    text-align: center;
+  }
+
+  .simple-technology-group-list {
+    gap: 18px 20px;
+  }
+
+  .simple-technologies-toggle {
+    min-height: 44px;
   }
 }
