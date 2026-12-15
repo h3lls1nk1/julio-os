@@ -176,45 +176,6 @@
   font-weight: 650;
 }
 
-/* Galería */
-
-.simple-project-gallery {
-  display: grid;
-
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(min(230px, 100%), 1fr)
-  );
-
-  gap: 14px;
-
-  margin-top: 24px;
-}
-
-.simple-project-gallery a {
-  display: block;
-
-  overflow: hidden;
-
-  border: 1px solid var(--simple-border);
-  border-radius: 12px;
-}
-
-.simple-project-gallery img {
-  display: block;
-
-  width: 100%;
-  aspect-ratio: 16 / 10;
-
-  object-fit: cover;
-
-  transition: transform 250ms ease;
-}
-
-.simple-project-gallery a:hover img {
-  transform: scale(1.035);
-}
-
 /* Enlaces */
 
 .simple-project-links {

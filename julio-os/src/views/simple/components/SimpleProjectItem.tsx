@@ -4,6 +4,8 @@ import {
     CalendarDays,
 } from "lucide-react";
 
+import SimpleImageViewer from "./SimpleImageViewer";
+
 import { FaGithub } from "react-icons/fa6";
 
 import type { Project } from "../../../types/project";
@@ -116,24 +118,10 @@ export default function SimpleProjectItem({
                     </div>
                 </div>
 
-                {project.images.length > 0 && (
-                    <div className="simple-project-gallery">
-                        {project.images.map((image) => (
-                            <a
-                                key={image.id}
-                                href={image.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <img
-                                    src={image.url}
-                                    alt={image.description ?? image.name}
-                                    loading="lazy"
-                                />
-                            </a>
-                        ))}
-                    </div>
-                )}
+                <SimpleImageViewer
+                    images={project.images}
+                    title={project.name}
+                />
 
                 {(project.github || project.demo) && (
                     <div className="simple-project-links">

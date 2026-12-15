@@ -1,0 +1,393 @@
+/* ========================================
+   GALERÍA DE MINIATURAS
+======================================== */
+
+.simple-image-gallery {
+  display: grid;
+
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(230px, 100%), 1fr)
+  );
+
+  gap: 14px;
+
+  margin-top: 24px;
+}
+
+.simple-image-thumbnail {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--simple-border);
+  border-radius: 12px;
+
+  background: transparent;
+
+  cursor: zoom-in;
+}
+
+.simple-image-thumbnail img {
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 16 / 10;
+
+  object-fit: cover;
+
+  transition: transform 250ms ease;
+}
+
+.simple-image-expand {
+  position: absolute;
+
+  right: 12px;
+  bottom: 12px;
+
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 9px;
+
+  background: rgba(15, 30, 20, 0.65);
+  backdrop-filter: blur(6px);
+
+  color: white;
+
+  opacity: 0;
+
+  transition: opacity 200ms ease;
+}
+
+.simple-image-thumbnail:focus-visible
+  .simple-image-expand {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .simple-image-thumbnail:hover img {
+    transform: scale(1.045);
+  }
+
+  .simple-image-thumbnail:hover
+    .simple-image-expand {
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   VISOR
+======================================== */
+
+.simple-image-viewer {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100dvh;
+
+  max-width: none;
+  max-height: none;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+
+  border: none;
+
+  background: rgba(10, 18, 14, 0.94);
+  color: #fff;
+}
+
+.simple-image-viewer::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+
+  backdrop-filter: blur(8px);
+}
+
+.simple-image-viewer[open] {
+  animation: simple-viewer-open 180ms ease;
+}
+
+.simple-viewer-layout {
+  display: grid;
+
+  grid-template-rows: auto minmax(0, 1fr) auto;
+
+  width: 100%;
+  height: 100%;
+}
+
+/* Bloqueo del scroll del portfolio */
+
+.simple-view:has(.simple-image-viewer[open]) {
+  overflow-y: hidden;
+}
+
+/* ========================================
+   CABECERA
+======================================== */
+
+.simple-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  padding: 20px 32px;
+}
+
+.simple-viewer-title {
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: rgba(255, 255, 255, 0.9);
+
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* ========================================
+   IMAGEN
+======================================== */
+
+.simple-viewer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 12px 5vw;
+
+  touch-action: pan-y pinch-zoom;
+}
+
+.simple-viewer-image {
+  display: block;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  width: auto;
+  height: auto;
+
+  object-fit: contain;
+
+  border-radius: 10px;
+
+  box-shadow: 0 16px 70px rgba(0, 0, 0, 0.35);
+
+  user-select: none;
+
+  animation: simple-image-enter 200ms ease;
+}
+
+/* ========================================
+   CONTROLES
+======================================== */
+
+.simple-viewer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 24px;
+
+  padding: 22px 24px 30px;
+}
+
+.simple-viewer-button {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.simple-viewer-button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.simple-viewer-button:active {
+  transform: scale(0.94);
+}
+
+.simple-image-viewer .simple-viewer-button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+.simple-viewer-counter {
+  min-width: 65px;
+
+  text-align: center;
+
+  font-size: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ========================================
+   ANIMACIONES
+======================================== */
+
+@keyframes simple-viewer-open {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes simple-image-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ========================================
+   MÓVILES
+======================================== */
+
+@media (max-width: 650px) {
+  .simple-image-gallery {
+    display: flex;
+
+    gap: 12px;
+
+    overflow-x: auto;
+
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+
+    padding-bottom: 12px;
+
+    scrollbar-width: thin;
+    scrollbar-color:
+      var(--simple-secondary)
+      transparent;
+  }
+
+  .simple-image-thumbnail {
+    flex: 0 0 88%;
+
+    scroll-snap-align: start;
+  }
+
+  .simple-image-thumbnail:only-child {
+    flex-basis: 100%;
+  }
+
+  .simple-image-expand {
+    opacity: 1;
+
+    width: 32px;
+    height: 32px;
+  }
+
+  .simple-viewer-header {
+    padding: 16px 18px;
+  }
+
+  .simple-viewer-title {
+    font-size: 15px;
+  }
+
+  .simple-viewer-content {
+    padding: 8px;
+  }
+
+  .simple-viewer-image {
+    border-radius: 6px;
+  }
+
+  .simple-viewer-controls {
+    padding: 20px 16px;
+
+    padding-bottom: max(
+      24px,
+      env(safe-area-inset-bottom)
+    );
+  }
+}
+
+/* Móviles en horizontal */
+
+@media (max-height: 500px) {
+  .simple-viewer-header {
+    padding: 6px 16px;
+  }
+
+  .simple-viewer-controls {
+    gap: 18px;
+
+    padding: 6px 16px;
+  }
+
+  .simple-viewer-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .simple-viewer-content {
+    padding: 4px 16px;
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .simple-image-viewer[open],
+  .simple-viewer-image {
+    animation: none;
+  }
+
+  .simple-image-thumbnail img,
+  .simple-image-expand,
+  .simple-viewer-button {
+    transition: none;
+  }
+}

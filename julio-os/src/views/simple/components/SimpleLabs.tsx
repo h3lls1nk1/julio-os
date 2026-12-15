@@ -6,6 +6,8 @@ import {
     ChevronDown,
 } from "lucide-react";
 
+import SimpleImageViewer from "./SimpleImageViewer";
+
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -91,22 +93,10 @@ export default function SimpleLabs() {
                         <div className="simple-security-block">
                             <h4>Evidencias</h4>
 
-                            <div className="simple-project-gallery">
-                                {lab.images.map((image) => (
-                                    <a
-                                        key={image.id}
-                                        href={image.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        <img
-                                            src={image.url}
-                                            alt={image.name}
-                                            loading="lazy"
-                                        />
-                                    </a>
-                                ))}
-                            </div>
+                            <SimpleImageViewer
+                                images={lab.images}
+                                title={lab.title}
+                            />
                         </div>
                     )}
 
