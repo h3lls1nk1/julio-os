@@ -1,0 +1,569 @@
+.simple-security .simple-section-title {
+  margin-bottom: 20px;
+}
+
+.simple-security-description {
+  max-width: 800px;
+
+  margin: 0 0 28px;
+
+  color: #475344;
+
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* Tarjetas principales */
+
+.simple-security-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 24px;
+}
+
+.simple-security-card {
+  display: flex;
+  align-items: center;
+
+  gap: 22px;
+
+  width: 100%;
+
+  padding: 26px;
+
+  border: 1.5px solid rgba(41, 77, 21, 0.55);
+  border-radius: 12px;
+
+  background-color: transparent;
+
+  color: var(--simple-text);
+
+  font-family: inherit;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+.simple-security-card:hover {
+  background-color: rgba(81, 115, 49, 0.055);
+
+  border-color: var(--simple-primary);
+
+  transform: translateY(-2px);
+}
+
+.simple-security-card-active {
+  background-color: rgba(81, 115, 49, 0.09);
+
+  border-color: var(--simple-primary);
+}
+
+.simple-security-card-icon {
+  flex-shrink: 0;
+
+  color: var(--simple-primary);
+}
+
+.simple-security-card-content {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.simple-security-card-title {
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.simple-security-card-description {
+  color: #475344;
+
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.simple-security-card-arrow {
+  flex-shrink: 0;
+
+  color: var(--simple-secondary);
+
+  transition: transform 200ms ease;
+}
+
+.simple-security-card:hover .simple-security-card-arrow {
+  transform: translateX(4px);
+}
+
+.simple-security-card-active .simple-security-card-arrow,
+.simple-security-card-active:hover .simple-security-card-arrow {
+  transform: rotate(90deg);
+}
+
+.simple-security-panel {
+  margin-top: 24px;
+  padding: 32px;
+
+  border: 1px solid var(--simple-border);
+  border-radius: 14px;
+
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.simple-security-panel[hidden] {
+  display: none;
+}
+
+.simple-labs,
+.simple-homelab {
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+
+  animation: simple-security-enter 220ms ease;
+}
+
+.simple-lab {
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+.simple-lab:not(:last-child) {
+  padding-bottom: 28px;
+
+  border-bottom: 1px solid var(--simple-border);
+}
+
+.simple-lab-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 14px;
+}
+
+.simple-lab h3,
+.simple-homelab h3 {
+  margin: 0;
+
+  color: var(--simple-text);
+
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+
+.simple-security-text {
+  max-width: 850px;
+
+  margin: 0;
+
+  color: #475344;
+
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.simple-security-metadata {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px 24px;
+
+  color: var(--simple-muted);
+
+  font-size: 14px;
+}
+
+.simple-security-metadata span {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+.simple-security-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 9px;
+}
+
+.simple-security-block {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.simple-security-block h4 {
+  margin: 0;
+
+  color: var(--simple-text);
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.simple-security-links {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 20px;
+}
+
+.simple-security-links a {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 9px;
+
+  color: var(--simple-primary);
+
+  font-size: 15px;
+  font-weight: 600;
+
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.simple-security-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@keyframes simple-security-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.simple-lab-documentation {
+  padding-top: 18px;
+
+  border-top: 1px solid var(--simple-border);
+}
+
+.simple-lab-documentation summary {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  color: var(--simple-primary);
+
+  font-size: 15px;
+  font-weight: 650;
+
+  list-style: none;
+
+  cursor: pointer;
+}
+
+.simple-lab-documentation summary::-webkit-details-marker {
+  display: none;
+}
+
+.simple-lab-chevron {
+  margin-left: auto;
+
+  transition: transform 180ms ease;
+}
+
+.simple-lab-documentation[open] .simple-lab-chevron {
+  transform: rotate(180deg);
+}
+
+.simple-lab-markdown {
+  margin-top: 24px;
+
+  overflow-x: auto;
+
+  color: #354638;
+
+  font-size: 15px;
+  line-height: 1.8;
+
+  overflow-wrap: anywhere;
+}
+
+.simple-lab-markdown h1,
+.simple-lab-markdown h2,
+.simple-lab-markdown h3,
+.simple-lab-markdown h4 {
+  margin: 24px 0 12px;
+
+  color: var(--simple-text);
+
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.simple-lab-markdown h1 {
+  font-size: 24px;
+}
+
+.simple-lab-markdown h2 {
+  font-size: 21px;
+}
+
+.simple-lab-markdown h3 {
+  font-size: 18px;
+}
+
+.simple-lab-markdown p {
+  margin: 12px 0;
+}
+
+.simple-lab-markdown ul,
+.simple-lab-markdown ol {
+  margin: 14px 0;
+  padding-left: 24px;
+}
+
+.simple-lab-markdown ul {
+  list-style: disc;
+}
+
+.simple-lab-markdown ol {
+  list-style: decimal;
+}
+
+.simple-lab-markdown li {
+  margin-bottom: 6px;
+}
+
+.simple-lab-markdown li::marker {
+  color: var(--simple-secondary);
+}
+
+.simple-lab-markdown table {
+  width: 100%;
+
+  margin: 20px 0;
+
+  border-collapse: collapse;
+
+  font-size: 14px;
+}
+
+.simple-lab-markdown th,
+.simple-lab-markdown td {
+  padding: 12px 14px;
+
+  border: 1px solid var(--simple-border);
+
+  text-align: left;
+}
+
+.simple-lab-markdown th {
+  background-color: rgba(81, 115, 49, 0.08);
+
+  font-weight: 650;
+}
+
+.simple-lab-markdown pre {
+  padding: 18px;
+
+  overflow-x: auto;
+
+  border-radius: 10px;
+
+  background-color: #193521;
+
+  color: #fff9eb;
+
+  font-size: 14px;
+}
+
+.simple-lab-markdown a {
+  color: var(--simple-primary);
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.simple-lab-markdown img {
+  max-width: 100%;
+  height: auto;
+
+  border-radius: 10px;
+}
+
+.simple-homelab-specifications {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 18px 32px;
+
+  padding-block: 24px;
+
+  border-top: 1px solid var(--simple-border);
+  border-bottom: 1px solid var(--simple-border);
+}
+
+.simple-homelab-spec {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+}
+
+.simple-homelab-spec svg {
+  flex-shrink: 0;
+
+  color: var(--simple-primary);
+}
+
+.simple-homelab-spec div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.simple-homelab-spec span {
+  color: var(--simple-muted);
+
+  font-size: 13px;
+}
+
+.simple-homelab-spec strong {
+  color: var(--simple-text);
+
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.simple-homelab-measures {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 14px 24px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.simple-homelab-measures li {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  color: #475344;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.simple-homelab-measures svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--simple-secondary);
+}
+
+@media (max-width: 950px) {
+  .simple-security-grid {
+    gap: 16px;
+  }
+
+  .simple-security-card {
+    gap: 16px;
+
+    padding: 20px;
+  }
+
+  .simple-security-card-title {
+    font-size: 19px;
+  }
+
+  .simple-security-card-icon {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 750px) {
+  .simple-security-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .simple-security-panel {
+    padding: 22px;
+  }
+
+  .simple-homelab-specifications,
+  .simple-homelab-measures {
+    grid-template-columns: 1fr;
+  }
+
+  .simple-security-description {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 500px) {
+  .simple-security-card {
+    gap: 12px;
+
+    padding: 18px 14px;
+  }
+
+  .simple-security-card-title {
+    font-size: 17px;
+  }
+
+  .simple-security-card-description {
+    font-size: 13px;
+  }
+
+  .simple-security-card-arrow {
+    width: 20px;
+  }
+
+  .simple-security-panel {
+    padding: 18px;
+  }
+
+  .simple-lab h3,
+  .simple-homelab h3 {
+    font-size: 20px;
+  }
+
+  .simple-lab-markdown {
+    font-size: 14px;
+  }
+
+  .simple-security-text {
+    font-size: 14px;
+  }
+}
