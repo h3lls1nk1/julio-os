@@ -16,3 +16,32 @@ export interface SecuritySection {
   description: string;
   icon: LucideIcon;
 }
+
+export type SecurityLabStatus = "completed" | "in-progress" | "archived";
+
+export type SecurityEnvironment = "personal" | "academic" | "training";
+
+export interface SecurityLabMetadata {
+  title: string;
+  description: string;
+  category: SecurityCategory;
+  environment: SecurityEnvironment;
+  status: SecurityLabStatus;
+  technologies: string[];
+  year: number;
+  featured?: boolean;
+  github?: string;
+}
+
+export interface SecurityResource {
+  id: string;
+  name: string;
+  url: string;
+}
+
+export interface SecurityLab extends SecurityLabMetadata {
+  id: string;
+  content: string;
+  images: SecurityResource[];
+  reports: SecurityResource[];
+}

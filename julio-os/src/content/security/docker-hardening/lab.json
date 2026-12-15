@@ -1,0 +1,20 @@
+{
+  "title": "Bastionado de Docker y Ubuntu Server",
+  "description": "Auditoría y bastionado de un entorno de contenedores Docker sobre Ubuntu Server, aplicando recomendaciones de seguridad y evaluando la configuración del sistema.",
+  "category": "hardening",
+  "environment": "academic",
+  "status": "completed",
+  "year": 2026,
+  "featured": true,
+  "technologies": [
+    "Ubuntu Server",
+    "Docker",
+    "Docker Compose",
+    "Lynis",
+    "Trivy",
+    "Docker Bench Security",
+    "Nginx",
+    "PostgreSQL",
+    "MariaDB"
+  ]
+}
