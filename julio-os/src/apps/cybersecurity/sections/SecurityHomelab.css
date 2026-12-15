@@ -1,0 +1,114 @@
+.homelab-section {
+  width: 100%;
+  max-width: 1000px;
+
+  margin: 0 auto;
+}
+
+.homelab-navigation {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  overflow-x: auto;
+
+  border-bottom: 1px solid
+    var(--color-border, rgba(42, 65, 27, 0.18));
+
+  scrollbar-width: thin;
+}
+
+.homelab-tab {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 8px;
+
+  padding: 14px 16px;
+
+  border: none;
+
+  background: transparent;
+
+  color: var(--color-text-muted, #687363);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: color 180ms ease;
+}
+
+.homelab-tab:hover {
+  color: var(--color-primary, #294d15);
+}
+
+.homelab-tab::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: 0;
+  left: 10px;
+  right: 10px;
+
+  height: 3px;
+
+  border-radius: 4px 4px 0 0;
+
+  background-color: var(--color-primary, #294d15);
+
+  transform: scaleX(0);
+
+  transition: transform 180ms ease;
+}
+
+.homelab-tab-active {
+  color: var(--color-primary, #294d15);
+
+  font-weight: 700;
+}
+
+.homelab-tab-active::after {
+  transform: scaleX(1);
+}
+
+.homelab-tab:focus-visible {
+  outline: 2px solid #638847;
+  outline-offset: -3px;
+}
+
+.homelab-content {
+  margin-top: 24px;
+
+  animation: security-section-enter 200ms ease;
+}
+
+@container security (max-width: 800px) {
+  .homelab-navigation {
+    gap: 4px;
+  }
+
+  .homelab-tab {
+    padding: 12px;
+
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homelab-content {
+    animation: none;
+  }
+
+  .homelab-tab::after {
+    transition: none;
+  }
+}

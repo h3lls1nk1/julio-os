@@ -4,6 +4,8 @@ import type {
     SecuritySectionId,
 } from "../../types/security";
 
+import SecurityHomelab from "./sections/SecurityHomelab";
+
 import { securitySections } from "../../config/securitySections";
 
 import SecuritySidebar from "./components/SecuritySidebar";
@@ -34,6 +36,9 @@ export default function Cybersecurity() {
 
             case "labs":
                 return <SecurityLabs />;
+
+            case "homelab":
+                return <SecurityHomelab />;
 
             default:
                 return currentSection ? (
