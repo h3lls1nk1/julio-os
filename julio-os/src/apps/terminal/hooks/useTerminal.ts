@@ -12,6 +12,8 @@ import { HOME_PATH } from "../../../utils/filesystem";
 
 import { useWindowStore } from "../../../stores/windowStore";
 
+import { autocomplete } from "../utils/autocomplete";
+
 export function useTerminal(windowId: string) {
   const [input, setInput] = useState("");
 
@@ -117,8 +119,40 @@ export function useTerminal(windowId: string) {
     setEntries((previous) => [...previous, entry]);
   };
 
+  const handleAutocomplete = () => {
+    const result = autocomplete(input, currentPath);
+
+    setInput(result.value);
+
+    if (result.suggestions.length > 0) {
+      const entry: TerminalEntry = {
+        id: crypto.randomUUID(),
+        command: input,
+        path: currentPath,
+
+        output: result.suggestions.join("    "),
+
+        type: "info",
+      };
+
+      setEntries((previous) => [...previous, entry]);
+    }
+  };
+
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.nativeEvent.isComposing) return;
+
+    if (event.key === "Tab" && !event.shiftKey) {
+      event.preventDefault();
+
+      const cursorPosition = event.currentTarget.selectionStart;
+
+      if (cursorPosition === input.length) {
+        handleAutocomplete();
+      }
+
+      return;
+    }
 
     if (event.key === "Enter") {
       event.preventDefault();
