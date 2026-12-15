@@ -1,12 +1,15 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import {
     Monitor,
     Menu,
     X,
+    ChevronRight,
 } from "lucide-react";
 
 import { useViewStore } from "../../../stores/viewStore";
+
+import DesktopModeDialog from "./DesktopModeDialog";
 
 import "./SimpleNavbar.css";
 
@@ -40,62 +43,52 @@ export default function SimpleNavbar() {
 
     const [menuOpen, setMenuOpen] = useState(false);
 
+    const dialogRef = useRef<HTMLDialogElement>(null);
+
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
+
     const closeMenu = () => {
         setMenuOpen(false);
     };
 
+    const openDesktopDialog = () => {
+        dialogRef.current?.showModal();
+    };
+
+    const enterDesktop = () => {
+        dialogRef.current?.close();
+
+        closeMenu();
+
+        setView("desktop");
+    };
+
     return (
-        <header
-            className="simple-navbar"
-            onKeyDown={(event) => {
-                if (event.key === "Escape") {
-                    closeMenu();
-                }
-            }}
-        >
-            <div className="simple-container">
-                <div className="simple-navbar-inner">
-                    <a
-                        href="#home"
-                        className="simple-logo"
-                        aria-label="Volver al inicio"
-                        onClick={closeMenu}
-                    >
-                        JA
-                    </a>
+        <>
+            <header
+                className="simple-navbar"
+                onKeyDown={(event) => {
+                    if (event.key === "Escape" && menuOpen) {
+                        closeMenu();
+                        menuButtonRef.current?.focus();
+                    }
+                }}
+            >
+                <div className="simple-container">
 
-                    <nav
-                        id="simple-navigation"
-                        className={`simple-navigation ${menuOpen ? "simple-navigation-open" : ""
-                            }`}
-                        aria-label="Navegación principal"
-                    >
-                        {navigationItems.map((item) => (
-                            <a
-                                key={item.id}
-                                href={`#${item.id}`}
-                                className="simple-nav-link"
-                                onClick={closeMenu}
-                            >
-                                {item.label}
-                            </a>
-                        ))}
-                    </nav>
+                    <div className="simple-navbar-inner">
 
-                    <div className="simple-navbar-actions">
-                        <button
-                            type="button"
-                            className="simple-desktop-button"
-                            onClick={() => setView("desktop")}
-                            aria-label="Cambiar al modo escritorio"
-                            title="Modo escritorio"
+                        <a
+                            href="#home"
+                            className="simple-logo"
+                            aria-label="Volver al inicio"
+                            onClick={closeMenu}
                         >
-                            <Monitor size={20} strokeWidth={1.7} />
-
-                            <span>Modo escritorio</span>
-                        </button>
+                            JA
+                        </a>
 
                         <button
+                            ref={menuButtonRef}
                             type="button"
                             className="simple-menu-toggle"
                             aria-expanded={menuOpen}
@@ -111,9 +104,73 @@ export default function SimpleNavbar() {
                                 <Menu size={25} />
                             )}
                         </button>
+
+                        <nav
+                            id="simple-navigation"
+                            className={`simple-navigation ${menuOpen ? "simple-navigation-open" : ""
+                                }`}
+                            aria-label="Navegación principal"
+                        >
+                            {navigationItems.map((item) => (
+                                <a
+                                    key={item.id}
+                                    href={`#${item.id}`}
+                                    className="simple-nav-link"
+                                    onClick={closeMenu}
+                                >
+                                    {item.label}
+                                </a>
+                            ))}
+
+                            <div className="simple-mobile-desktop">
+
+                                <button
+                                    type="button"
+                                    onClick={openDesktopDialog}
+                                    aria-haspopup="dialog"
+                                >
+                                    <Monitor
+                                        size={20}
+                                        strokeWidth={1.7}
+                                    />
+
+                                    <span>Modo escritorio</span>
+
+                                    <ChevronRight
+                                        size={18}
+                                        strokeWidth={1.7}
+                                    />
+                                </button>
+
+                            </div>
+
+                        </nav>
+
+                        <div className="simple-navbar-actions">
+
+                            <button
+                                type="button"
+                                className="simple-desktop-button"
+                                onClick={enterDesktop}
+                                aria-label="Cambiar al modo escritorio"
+                                title="Modo escritorio"
+                            >
+                                <Monitor size={20} strokeWidth={1.7} />
+
+                                <span>Modo escritorio</span>
+                            </button>
+
+                        </div>
+
                     </div>
+
                 </div>
-            </div>
-        </header>
+            </header>
+
+            <DesktopModeDialog
+                ref={dialogRef}
+                onConfirm={enterDesktop}
+            />
+        </>
     );
 }

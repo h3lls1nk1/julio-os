@@ -149,6 +149,12 @@
   display: none;
 }
 
+/* Acceso móvil al escritorio */
+
+.simple-mobile-desktop {
+  display: none;
+}
+
 /* Tablets y móviles */
 
 @media (max-width: 1000px) {
@@ -156,14 +162,17 @@
     min-height: 72px;
   }
 
-  .simple-menu-toggle {
-    display: inline-flex;
+  .simple-navbar-actions {
+    display: none;
   }
 
-  .simple-navbar-actions {
-    padding-left: 0;
+  .simple-menu-toggle {
+    display: inline-flex;
 
-    border-left: none;
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
   }
 
   .simple-navigation {
@@ -179,6 +188,11 @@
 
     gap: 4px;
 
+    max-height: calc(100dvh - 72px);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
     padding: 16px var(--simple-padding) 24px;
 
     background-color: var(--simple-background);
@@ -193,6 +207,8 @@
   }
 
   .simple-nav-link {
+    flex-shrink: 0;
+
     padding: 14px 12px;
 
     border-radius: 8px;
@@ -205,6 +221,53 @@
   .simple-nav-link::after {
     display: none;
   }
+
+  /* Separador y acceso al escritorio */
+
+  .simple-mobile-desktop {
+    display: block;
+
+    flex-shrink: 0;
+
+    margin-top: 10px;
+    padding-top: 12px;
+
+    border-top: 1px solid var(--simple-border);
+  }
+
+  .simple-mobile-desktop button {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 50px;
+
+    padding: 12px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: transparent;
+    color: var(--simple-primary);
+
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 180ms ease;
+  }
+
+  .simple-mobile-desktop button:hover {
+    background: rgba(81, 115, 49, 0.08);
+  }
+
+  .simple-mobile-desktop button svg:last-child {
+    margin-left: auto;
+  }
 }
 
 @media (max-width: 500px) {
@@ -216,11 +279,7 @@
     font-size: 32px;
   }
 
-  .simple-desktop-button span {
-    display: none;
-  }
-
-  .simple-navbar-actions {
-    gap: 6px;
+  .simple-navigation {
+    max-height: calc(100dvh - 65px);
   }
 }

@@ -1,0 +1,144 @@
+.desktop-mode-dialog {
+  position: fixed;
+  inset: 0;
+
+  width: min(420px, calc(100% - 40px));
+  max-height: 90dvh;
+
+  margin: auto;
+  padding: 28px;
+
+  overflow-y: auto;
+
+  border: 1px solid var(--simple-border);
+  border-radius: 20px;
+
+  background: var(--simple-background);
+  color: var(--simple-text);
+
+  box-shadow: 0 24px 80px rgba(20, 47, 32, 0.18);
+}
+
+.desktop-mode-dialog::backdrop {
+  background: rgba(15, 30, 20, 0.35);
+
+  backdrop-filter: blur(5px);
+}
+
+.desktop-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  margin-bottom: 22px;
+}
+
+.desktop-dialog-icon {
+  display: grid;
+  place-items: center;
+
+  width: 56px;
+  height: 56px;
+
+  border-radius: 16px;
+
+  background: rgba(41, 77, 21, 0.09);
+  color: var(--simple-primary);
+}
+
+.desktop-dialog-close {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--simple-text);
+
+  cursor: pointer;
+}
+
+.desktop-dialog-close:hover {
+  background: rgba(41, 77, 21, 0.08);
+}
+
+.desktop-mode-dialog h2 {
+  margin-bottom: 14px;
+
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.desktop-mode-dialog p {
+  margin-bottom: 12px;
+
+  font-size: 15px;
+  line-height: 1.7;
+
+  color: var(--simple-muted);
+}
+
+.desktop-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+
+  margin-top: 28px;
+}
+
+.desktop-dialog-actions button {
+  min-height: 46px;
+
+  padding: 10px 20px;
+
+  border-radius: 10px;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background-color 180ms ease;
+}
+
+.desktop-dialog-cancel {
+  border: 1px solid var(--simple-border);
+
+  background: transparent;
+  color: var(--simple-text);
+}
+
+.desktop-dialog-cancel:hover {
+  background: rgba(41, 77, 21, 0.07);
+}
+
+.desktop-dialog-confirm {
+  border: 1px solid var(--simple-primary);
+
+  background: var(--simple-primary);
+  color: white;
+}
+
+.desktop-dialog-confirm:hover {
+  background: var(--simple-secondary);
+}
+
+@media (max-width: 380px) {
+  .desktop-mode-dialog {
+    padding: 22px;
+  }
+
+  .desktop-dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .desktop-dialog-actions button {
+    width: 100%;
+  }
+}
