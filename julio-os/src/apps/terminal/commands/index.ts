@@ -15,22 +15,69 @@ import { cvCommand } from "./cv";
 
 import { applicationCommands } from "./applications";
 
-export const commands: TerminalCommand[] = [
-  whoamiCommand,
-  dateCommand,
-  echoCommand,
-  pwdCommand,
+import { neofetchCommand } from "./neofetch";
+import { skillsCommand } from "./skills";
+import { portfolioCommand } from "./portfolio";
 
-  lsCommand,
-  cdCommand,
-  catCommand,
-  treeCommand,
+import {
+  experienceCommand,
+  educationCommand,
+  socialsCommand,
+  githubCommand,
+  linkedinCommand,
+} from "./personal";
 
-  openCommand,
-  cvCommand,
+import { hostnameCommand, uptimeCommand, unameCommand } from "./system";
 
-  ...applicationCommands,
+export const commandGroups = [
+  {
+    name: "Sistema",
+    commands: [
+      whoamiCommand,
+      dateCommand,
+      echoCommand,
+      hostnameCommand,
+      uptimeCommand,
+      unameCommand,
+      neofetchCommand,
+    ],
+  },
+
+  {
+    name: "Sistema de archivos",
+    commands: [
+      pwdCommand,
+      lsCommand,
+      cdCommand,
+      catCommand,
+      treeCommand,
+      openCommand,
+    ],
+  },
+
+  {
+    name: "Perfil profesional",
+    commands: [
+      skillsCommand,
+      experienceCommand,
+      educationCommand,
+      portfolioCommand,
+      socialsCommand,
+      githubCommand,
+      linkedinCommand,
+      cvCommand,
+    ],
+  },
+
+  {
+    name: "Aplicaciones",
+    commands: applicationCommands,
+  },
 ];
+
+export const commands: TerminalCommand[] = commandGroups.flatMap(
+  (group) => group.commands,
+);
 
 export const findCommand = (name: string) => {
   return commands.find((command) => command.name === name);

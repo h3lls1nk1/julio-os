@@ -1,17 +1,32 @@
 import type { FileNode } from "../../types/filesystem";
 
-export type OutputType = "normal" | "error" | "success" | "info";
+export type OutputType =
+  | "normal"
+  | "error"
+  | "success"
+  | "info"
+  | "warning"
+  | "muted"
+  | "accent";
+
+export interface OutputSegment {
+  text: string;
+  type?: OutputType;
+  bold?: boolean;
+}
+
+export type TerminalOutput = string | OutputSegment[];
 
 export interface TerminalEntry {
   id: string;
   command: string;
   path: string;
-  output: string;
+  output: TerminalOutput;
   type: OutputType;
 }
 
 export interface CommandResult {
-  output: string;
+  output: TerminalOutput;
   type?: OutputType;
 }
 
@@ -25,6 +40,8 @@ export interface CommandContext {
   openFile: (file: FileNode) => void;
   openDirectory: (path: string) => void;
   launchApp: (appId: string) => void;
+
+  applicationCount: number;
 }
 
 export interface TerminalCommand {

@@ -14,9 +14,13 @@ import { useWindowStore } from "../../../stores/windowStore";
 
 import { autocomplete } from "../utils/autocomplete";
 
+import { applications } from "../../../config/applications";
+
 import { useFileOpener } from "../../../hooks/useFileOpener";
 import { useDirectoryOpener } from "../../../hooks/useDirectoryOpener";
 import { useAppLauncher } from "../../../hooks/useAppLauncher";
+
+import { generateHelp } from "../utils/generateHelp";
 
 export function useTerminal(windowId: string) {
   const [input, setInput] = useState("");
@@ -78,68 +82,7 @@ export function useTerminal(windowId: string) {
     let result: CommandResult;
 
     if (command === "help") {
-      if (args.length > 0) {
-        const selectedCommand = findCommand(args[0]);
-
-        if (selectedCommand) {
-          result = {
-            output: [
-              selectedCommand.name,
-              "",
-              selectedCommand.description,
-              "",
-              `Uso: ${selectedCommand.usage}`,
-            ].join("\n"),
-
-            type: "info",
-          };
-        } else {
-          result = {
-            output: `help: ${args[0]}: ayuda no disponible`,
-            type: "error",
-          };
-        }
-      } else {
-        result = {
-          output: [
-            "JulioOS — Comandos disponibles",
-            "",
-            "SISTEMA",
-            "  whoami      Información del usuario",
-            "  date        Fecha y hora",
-            "  echo        Mostrar texto",
-            "  history     Historial de comandos",
-            "  clear       Limpiar terminal",
-            "  exit        Cerrar terminal",
-            "",
-            "SISTEMA DE ARCHIVOS",
-            "  pwd         Directorio actual",
-            "  ls          Listar archivos",
-            "  cd          Cambiar directorio",
-            "  cat         Leer archivos",
-            "  tree        Árbol de directorios",
-            "  open        Abrir archivo o directorio",
-            "",
-            "APLICACIONES",
-            "  projects    Proyectos",
-            "  explorer    Explorador de archivos",
-            "  about       Sobre mí",
-            "  contact     Contacto",
-            "  security    Ciberseguridad",
-            "  settings    Configuración",
-            "  welcome     Bienvenida",
-            "  cv          Currículum",
-            "",
-            "AYUDA",
-            "  help        Mostrar esta ayuda",
-            "  help [cmd]  Consultar un comando registrado",
-            "",
-            "Utiliza TAB para autocompletar.",
-          ].join("\n"),
-
-          type: "info",
-        };
-      }
+      result = generateHelp(args[0]);
     } else if (command === "history") {
       result = {
         output: updatedHistory
@@ -163,6 +106,7 @@ export function useTerminal(windowId: string) {
           openFile,
           openDirectory,
           launchApp,
+          applicationCount: applications.length,
         });
       }
     }

@@ -176,3 +176,15 @@
     background-color: #dc4444;
     color: white;
 }
+
+.output-warning {
+    color: #e8d797;
+}
+
+.output-muted {
+    color: #a4bdac;
+}
+
+.output-accent {
+    color: #d3b5f5;
+}

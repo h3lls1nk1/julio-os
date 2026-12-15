@@ -8,6 +8,8 @@ import { useTerminal } from './hooks/useTerminal'
 
 import TerminalPrompt from './components/TerminalPrompt'
 
+import TerminalOutput from './components/TerminalOutput'
+
 import './Terminal.css'
 
 export default function TerminalApp({
@@ -69,8 +71,17 @@ export default function TerminalApp({
                     </p>
 
                     <p>
-                        Escribe <span>help</span> para consultar los
-                        comandos disponibles.
+                        Bienvenido al portfolio de Julio Aller Acuña.
+                    </p>
+
+                    <p>
+                        Escribe <span>help</span> para consultar los comandos
+                        disponibles.
+                    </p>
+
+                    <p>
+                        Prueba <span>neofetch</span>, <span>skills</span> o{' '}
+                        <span>portfolio</span> para empezar.
                     </p>
 
                 </div>
@@ -94,11 +105,7 @@ export default function TerminalApp({
                         </div>
 
                         {entry.output && (
-                            <pre
-                                className={`terminal-output output-${entry.type}`}
-                            >
-                                {entry.output}
-                            </pre>
+                            <TerminalOutput entry={entry} />
                         )}
 
                     </div>
