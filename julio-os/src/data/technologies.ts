@@ -1,0 +1,75 @@
+import type { TechnologyGroup } from "../types/profile";
+
+export const technologies: TechnologyGroup[] = [
+  {
+    id: "languages",
+    name: "Lenguajes de programación",
+    technologies: [
+      "Python",
+      "PHP",
+      "JavaScript",
+      "TypeScript",
+      "Java",
+      "C++",
+      "C#",
+    ],
+  },
+
+  {
+    id: "backend",
+    name: "Backend",
+    technologies: ["Django", "FastAPI", "SQLAlchemy", "REST API"],
+  },
+
+  {
+    id: "frontend",
+    name: "Frontend",
+    technologies: ["React", "HTML5", "CSS3", "Tailwind CSS", "Vite"],
+  },
+
+  {
+    id: "databases",
+    name: "Bases de datos",
+    technologies: ["PostgreSQL", "MySQL", "MariaDB", "SQLite"],
+  },
+
+  {
+    id: "infrastructure",
+    name: "Sistemas e infraestructura",
+    technologies: [
+      "Linux",
+      "Docker",
+      "Docker Compose",
+      "Nginx",
+      "Ansible",
+      "VMware",
+    ],
+  },
+
+  {
+    id: "security",
+    name: "Ciberseguridad y laboratorio",
+    technologies: [
+      "Wazuh",
+      "Suricata",
+      "Zeek",
+      "Elastic Stack",
+      "Wireshark",
+      "Lynis",
+      "Trivy",
+    ],
+  },
+
+  {
+    id: "tools",
+    name: "Herramientas",
+    technologies: [
+      "Git",
+      "GitHub",
+      "Bitbucket",
+      "VS Code",
+      "Postman",
+      "SonarQube",
+    ],
+  },
+];

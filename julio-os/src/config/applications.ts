@@ -25,6 +25,7 @@ const PDFViewer = lazy(() => import("../apps/pdf/PDFViewer"));
 const ImageViewer = lazy(() => import("../apps/imageViewer/ImageViewer"));
 const Projects = lazy(() => import("../apps/projects/Projects"));
 const TerminalApp = lazy(() => import("../apps/terminal/Terminal"));
+const About = lazy(() => import("../apps/about/About"));
 
 export const applications: Application[] = [
   {
@@ -100,11 +101,13 @@ export const applications: Application[] = [
     id: "about",
     name: "Sobre mí",
     icon: UserRound,
-    component: Placeholder,
+    component: About,
+
     defaultSize: {
-      width: 800,
-      height: 550,
+      width: 900,
+      height: 600,
     },
+
     showInDock: true,
     autoStart: false,
   },
