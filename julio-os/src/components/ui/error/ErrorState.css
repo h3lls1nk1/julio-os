@@ -1,0 +1,122 @@
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+
+  gap: 22px;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 32px;
+
+  box-sizing: border-box;
+  overflow: auto;
+
+  text-align: center;
+}
+
+.error-state-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 78px;
+  height: 78px;
+
+  border-radius: 24px;
+
+  background-color: rgba(183, 119, 43, 0.12);
+
+  color: #a56c26;
+}
+
+.error-state-information {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.error-state-information h2 {
+  margin: 0;
+
+  color: #193521;
+
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.error-state-information p {
+  max-width: 380px;
+
+  margin: 0;
+
+  color: #687363;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.error-state-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.error-state-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 10px 18px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.error-state-primary {
+  background-color: #294d15;
+
+  color: #fff9eb;
+}
+
+.error-state-primary:hover {
+  background-color: #37651e;
+}
+
+.error-state-secondary {
+  background-color: transparent;
+
+  border-color: rgba(41, 77, 21, 0.3);
+
+  color: #294d15;
+}
+
+.error-state-secondary:hover {
+  background-color: rgba(41, 77, 21, 0.07);
+}
+
+.error-state-button:focus-visible {
+  outline: 2px solid #638847;
+  outline-offset: 3px;
+}

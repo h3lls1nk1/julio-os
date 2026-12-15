@@ -2,6 +2,10 @@ import { useState } from 'react'
 import { Document, Page, pdfjs } from 'react-pdf'
 import { FileWarning } from 'lucide-react'
 
+import ErrorState from '../../components/ui/error/ErrorState'
+
+import { useWindowStore } from '../../stores/windowStore'
+
 import type { ApplicationProps } from '../../types/application'
 
 import { useWorkspaceSize } from '../../hooks/useWorkspaceSize'
@@ -20,6 +24,7 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 
 export default function PDFViewer({
     file,
+    windowId,
 }: ApplicationProps) {
     const [page, setPage] = useState(1)
 
@@ -27,14 +32,35 @@ export default function PDFViewer({
 
     const [zoom, setZoom] = useState(1)
 
+    const [retryCount, setRetryCount] = useState(0)
+
+    const [loadFailed, setLoadFailed] = useState(false)
+
+    const closeWindow = useWindowStore(
+        (state) => state.closeWindow
+    )
+
+    const retryDocument = () => {
+        setPage(1)
+        setTotalPages(0)
+        setLoadFailed(false)
+        setRetryCount((previous) => previous + 1)
+    }
+
+    const closeViewer = () => {
+        closeWindow(windowId)
+    }
+
     const { workspaceRef, size } = useWorkspaceSize()
 
     if (!file?.url) {
         return (
-            <div className="pdf-message">
-                <FileWarning size={48} />
-                <p>No se ha proporcionado ningún documento.</p>
-            </div>
+            <ErrorState
+                icon={FileWarning}
+                title="Documento no disponible"
+                description="No se ha encontrado una ruta válida para este documento."
+                onClose={closeViewer}
+            />
         )
     }
 
@@ -67,36 +93,50 @@ export default function PDFViewer({
     return (
         <div className="pdf-viewer">
 
-            <PDFToolbar
-                page={page}
-                totalPages={totalPages}
-                zoom={zoom}
-                url={file.url}
-                filename={file.name}
-                onPrevious={previousPage}
-                onNext={nextPage}
-                onZoomIn={zoomIn}
-                onZoomOut={zoomOut}
-                onResetZoom={resetZoom}
-            />
+            {!loadFailed && (
+                <PDFToolbar
+                    page={page}
+                    totalPages={totalPages}
+                    zoom={zoom}
+                    url={file.url}
+                    filename={file.name}
+                    onPrevious={previousPage}
+                    onNext={nextPage}
+                    onZoomIn={zoomIn}
+                    onZoomOut={zoomOut}
+                    onResetZoom={resetZoom}
+                />
+            )}
 
             <div
                 ref={workspaceRef}
                 className="pdf-content"
             >
                 <Document
+                    key={retryCount}
                     file={file.url}
 
                     onLoadError={(error) => {
-                        console.error("Error cargando el PDF:", error)
+                        console.error(
+                            '[JulioOS] Error cargando PDF:',
+                            error
+                        )
+
+                        setLoadFailed(true)
                     }}
 
                     onSourceError={(error) => {
-                        console.error("Error obteniendo el PDF:", error)
+                        console.error(
+                            '[JulioOS] Error obteniendo PDF:',
+                            error
+                        )
+
+                        setLoadFailed(true)
                     }}
 
                     onLoadSuccess={({ numPages }) => {
                         setTotalPages(numPages)
+                        setLoadFailed(false)
                     }}
 
                     loading={
@@ -106,10 +146,13 @@ export default function PDFViewer({
                     }
 
                     error={
-                        <div className="pdf-message">
-                            <FileWarning size={48} />
-                            <p>No se ha podido cargar el documento.</p>
-                        </div>
+                        <ErrorState
+                            icon={FileWarning}
+                            title="No se pudo abrir el documento"
+                            description="Comprueba que el archivo existe y que tiene un formato PDF válido."
+                            onRetry={retryDocument}
+                            onClose={closeViewer}
+                        />
                     }
                 >
                     {size.width > 0 && (
@@ -119,10 +162,21 @@ export default function PDFViewer({
                             scale={zoom}
                             renderTextLayer={true}
                             renderAnnotationLayer={true}
+
                             loading={
                                 <div className="pdf-message">
                                     Cargando página...
                                 </div>
+                            }
+
+                            error={
+                                <ErrorState
+                                    icon={FileWarning}
+                                    title="Error al mostrar la página"
+                                    description="No se ha podido representar esta página del documento."
+                                    onRetry={retryDocument}
+                                    onClose={closeViewer}
+                                />
                             }
                         />
                     )}

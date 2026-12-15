@@ -46,7 +46,10 @@ export default function WindowManager() {
                         windowData={windowData}
                         workspace={size}
                     >
-                        <WindowErrorBoundary>
+                        <WindowErrorBoundary
+                            windowId={windowData.id}
+                            isPdf={windowData.appId === 'pdf-viewer'}
+                        >
                             <Suspense
                                 fallback={
                                     <div className="flex h-full items-center justify-center">
