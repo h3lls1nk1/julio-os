@@ -1,11 +1,93 @@
+import {
+    MapPin,
+    FileText,
+    Mail,
+    ExternalLink,
+} from "lucide-react";
+
 import { profile } from "../../../data/profile";
+
+import "./ProfileSection.css";
 
 export default function ProfileSection() {
     return (
-        <div>
-            <h1>{profile.fullName}</h1>
-            <p>{profile.role}</p>
-            <p>{profile.description}</p>
-        </div>
+        <section className="profile-section">
+            <div className="profile-information">
+
+                {profile.availableForWork && (
+                    <div className="profile-availability">
+                        <span className="availability-dot" />
+                        Disponible para trabajar
+                    </div>
+                )}
+
+                <div className="profile-heading">
+                    <h1>{profile.fullName}</h1>
+
+                    <h2>{profile.role}</h2>
+
+                    <div className="profile-location">
+                        <MapPin size={16} />
+
+                        <span>{profile.location}</span>
+                    </div>
+                </div>
+
+                <p className="profile-description">
+                    {profile.description}
+                </p>
+
+                <div className="profile-actions">
+                    <a
+                        href={profile.cv}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="profile-button profile-button-primary"
+                    >
+                        <FileText size={18} />
+                        Ver CV
+                    </a>
+
+                    <a
+                        href={`mailto:${profile.email}`}
+                        className="profile-button profile-button-secondary"
+                    >
+                        <Mail size={18} />
+                        Contactar
+                    </a>
+                </div>
+
+                <div className="profile-socials">
+                    <a
+                        href={profile.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        GitHub
+                        <ExternalLink size={14} />
+                    </a>
+
+                    <span className="profile-social-separator">·</span>
+
+                    <a
+                        href={profile.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        LinkedIn
+                        <ExternalLink size={14} />
+                    </a>
+                </div>
+
+            </div>
+
+            <div className="profile-illustration">
+                <img
+                    src={`${import.meta.env.BASE_URL}images/about/lighthouse.png`}
+                    alt=""
+                    draggable={false}
+                />
+            </div>
+        </section>
     );
 }
