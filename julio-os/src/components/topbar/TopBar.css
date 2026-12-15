@@ -41,3 +41,35 @@
 .workspace-dot.active {
     background-color: var(--color-primary);
 }
+
+.topbar-view-button {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 5px 10px;
+
+  border: none;
+  border-radius: 7px;
+
+  background-color: transparent;
+
+  color: inherit;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition: background-color 180ms ease;
+}
+
+.topbar-view-button:hover {
+  background-color: rgba(42, 65, 27, 0.09);
+}
+
+.topbar-view-button:focus-visible {
+  outline: 2px solid #638847;
+  outline-offset: 2px;
+}

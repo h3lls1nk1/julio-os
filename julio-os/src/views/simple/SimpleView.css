@@ -1,0 +1,157 @@
+.simple-view {
+  --simple-background: #fff9eb;
+  --simple-text: #142f20;
+  --simple-primary: #294d15;
+  --simple-secondary: #527634;
+  --simple-muted: #687363;
+  --simple-border: rgba(42, 65, 27, 0.22);
+
+  --simple-max-width: 1240px;
+  --simple-padding: clamp(24px, 5vw, 72px);
+
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100dvh;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background-color: var(--simple-background);
+
+  color: var(--simple-text);
+
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+
+  animation: simple-view-enter 300ms ease;
+}
+
+/* Contenedor general */
+
+.simple-container {
+  width: 100%;
+  max-width: var(--simple-max-width);
+
+  margin: 0 auto;
+
+  padding-inline: var(--simple-padding);
+
+  box-sizing: border-box;
+}
+
+/* Cabecera provisional */
+
+.simple-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  min-height: 82px;
+
+  border-bottom: 1px solid var(--simple-border);
+}
+
+.simple-preview-logo {
+  color: var(--simple-text);
+
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -2px;
+}
+
+/* Botón de escritorio */
+
+.simple-desktop-button {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px 14px;
+
+  border: none;
+  border-radius: 9px;
+
+  background-color: transparent;
+
+  color: var(--simple-text);
+
+  font-size: 15px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: background-color 180ms ease;
+}
+
+.simple-desktop-button:hover {
+  background-color: rgba(81, 115, 49, 0.09);
+}
+
+.simple-desktop-button:focus-visible {
+  outline: 2px solid var(--simple-secondary);
+  outline-offset: 3px;
+}
+
+/* Contenido provisional */
+
+.simple-preview-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 20px;
+
+  padding-block: 100px;
+}
+
+.simple-preview-content h1 {
+  margin: 0;
+
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 800;
+  letter-spacing: -2.5px;
+  line-height: 1.1;
+}
+
+.simple-preview-content h2 {
+  margin: 0;
+
+  font-size: clamp(20px, 2.5vw, 30px);
+  font-weight: 500;
+}
+
+.simple-preview-content p {
+  max-width: 580px;
+
+  margin: 0;
+
+  color: var(--simple-muted);
+
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* Animaciones */
+
+@keyframes simple-view-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simple-view {
+    animation: none;
+    scroll-behavior: auto;
+  }
+}

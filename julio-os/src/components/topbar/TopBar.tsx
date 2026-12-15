@@ -1,8 +1,13 @@
-import { Monitor, ChevronDown, Wifi, Volume2 } from 'lucide-react'
+import { Monitor, Wifi, Volume2 } from 'lucide-react'
 import Clock from './Clock'
 import './TopBar.css'
+import { useViewStore } from "../../stores/viewStore";
 
 export default function TopBar() {
+    const setView = useViewStore(
+        (state) => state.setView,
+    );
+
     return (
         <header className="topbar">
 
@@ -15,10 +20,15 @@ export default function TopBar() {
 
                 <div className="topbar-divider" />
 
-                <button className="flex items-center gap-2">
+                <button
+                    type="button"
+                    className="topbar-view-button"
+                    onClick={() => setView("simple")}
+                    title="Cambiar a la vista sencilla"
+                >
                     <Monitor size={20} />
+
                     <span>Vista sencilla</span>
-                    <ChevronDown size={16} />
                 </button>
             </div>
 
