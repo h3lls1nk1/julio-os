@@ -1,7 +1,7 @@
 import readme from "../content/README.md?raw";
 
 import type { DirectoryNode } from "../types/filesystem";
-import { cvFile } from "./documents";
+import { certificationFiles, cvFile } from "./documents";
 import { createProjectsFilesystem } from "../utils/projectFilesystem";
 
 import about from "../content/personal/about.md?raw";
@@ -52,7 +52,7 @@ export const filesystem: DirectoryNode = {
       id: "certifications",
       name: "Certificaciones",
       type: "directory",
-      children: [],
+      children: [...certificationFiles],
     },
 
     {

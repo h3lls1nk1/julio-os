@@ -1,0 +1,242 @@
+.certifications-section {
+  width: 100%;
+  max-width: 850px;
+
+  margin: 0 auto;
+}
+
+/* Cabecera */
+
+.certifications-heading {
+  margin-bottom: 24px;
+}
+
+.certifications-heading h1 {
+  margin: 0 0 8px;
+
+  color: #193521;
+
+  font-size: clamp(24px, 3.5cqw, 32px);
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.certifications-heading p {
+  margin: 0;
+
+  color: #687363;
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Listado */
+
+.certifications-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.certification-item {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 20px;
+
+  padding: 22px;
+
+  border: 1px solid rgba(81, 115, 49, 0.16);
+  border-radius: 14px;
+
+  background-color: rgba(255, 255, 255, 0.25);
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.certification-item:hover {
+  background-color: rgba(255, 255, 255, 0.45);
+
+  border-color: rgba(81, 115, 49, 0.3);
+}
+
+/* Icono */
+
+.certification-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 60px;
+  height: 60px;
+
+  border-radius: 16px;
+
+  background-color: rgba(185, 143, 57, 0.12);
+
+  color: #a47c2b;
+}
+
+/* Información */
+
+.certification-information {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  min-width: 0;
+
+  gap: 12px;
+}
+
+.certification-information h2 {
+  margin: 0;
+
+  color: #193521;
+
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.certification-metadata {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px 24px;
+}
+
+.certification-issuer,
+.certification-year {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+.certification-issuer {
+  color: #41652d;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.certification-year {
+  color: #687363;
+
+  font-size: 13px;
+}
+
+/* Acciones */
+
+.certification-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  margin-top: 4px;
+}
+
+.certification-button,
+.certification-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.certification-button {
+  padding: 9px 16px;
+
+  border: 1px solid rgba(81, 115, 49, 0.24);
+  border-radius: 8px;
+
+  background-color: rgba(81, 115, 49, 0.08);
+
+  color: #294d15;
+
+  transition: background-color 180ms ease;
+}
+
+.certification-button:hover {
+  background-color: rgba(81, 115, 49, 0.16);
+}
+
+.certification-link {
+  color: #527634;
+}
+
+.certification-link:hover {
+  color: #294d15;
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@container (max-width: 600px) {
+  .certification-item {
+    gap: 16px;
+
+    padding: 18px;
+  }
+
+  .certification-icon {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 12px;
+  }
+
+  .certification-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .certification-information h2 {
+    font-size: 17px;
+  }
+
+  .certification-metadata {
+    gap: 8px 16px;
+  }
+}
+
+@container (max-width: 420px) {
+  .certification-item {
+    flex-direction: column;
+  }
+
+  .certification-metadata {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .certification-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certification-item,
+  .certification-button {
+    transition: none;
+  }
+}

@@ -87,6 +87,14 @@ export default function PDFViewer({
                 <Document
                     file={file.url}
 
+                    onLoadError={(error) => {
+                        console.error("Error cargando el PDF:", error)
+                    }}
+
+                    onSourceError={(error) => {
+                        console.error("Error obteniendo el PDF:", error)
+                    }}
+
                     onLoadSuccess={({ numPages }) => {
                         setTotalPages(numPages)
                     }}
