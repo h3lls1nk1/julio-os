@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { useNotificationStore } from "../../../stores/notificationStore";
+
 import {
     MapPin,
     Mail,
@@ -23,9 +25,9 @@ import "./ContactSidebar.css";
 export default function ContactSidebar() {
     const { openFile } = useFileOpener();
 
-    const [copyStatus, setCopyStatus] = useState<
-        "idle" | "success" | "error"
-    >("idle");
+    const notify = useNotificationStore(
+        (state) => state.notify,
+    );
 
     const initials = (
         profile.firstName.charAt(0) +
@@ -36,9 +38,20 @@ export default function ContactSidebar() {
         try {
             await navigator.clipboard.writeText(profile.email);
 
-            setCopyStatus("success");
+            notify({
+                type: "success",
+                application: "Contacto",
+                title: "Correo copiado",
+                message: "La dirección se ha copiado al portapapeles.",
+            });
+
         } catch {
-            setCopyStatus("error");
+            notify({
+                type: "error",
+                application: "Contacto",
+                title: "No se pudo copiar el correo",
+                message: "Puedes seleccionar la dirección manualmente.",
+            });
         }
     };
 
@@ -86,19 +99,8 @@ export default function ContactSidebar() {
                     className="contact-copy-button"
                     onClick={copyEmail}
                 >
-                    {copyStatus === "success" ? (
-                        <Check size={16} />
-                    ) : (
-                        <Copy size={16} />
-                    )}
-
-                    <span aria-live="polite">
-                        {copyStatus === "success"
-                            ? "Correo copiado"
-                            : copyStatus === "error"
-                                ? "No se pudo copiar"
-                                : "Copiar correo"}
-                    </span>
+                    <Copy size={16} />
+                    Copiar correo
                 </button>
             </div>
 
