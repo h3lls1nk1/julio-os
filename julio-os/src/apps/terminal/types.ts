@@ -15,9 +15,11 @@ export interface CommandResult {
 
 export interface CommandContext {
   currentPath: string;
+  previousPath: string;
   history: string[];
-}
 
+  changeDirectory: (path: string) => void;
+}
 export interface TerminalCommand {
   name: string;
   description: string;

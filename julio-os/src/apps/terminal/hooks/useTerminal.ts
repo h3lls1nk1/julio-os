@@ -23,7 +23,9 @@ export function useTerminal(windowId: string) {
 
   const [draft, setDraft] = useState("");
 
-  const [currentPath] = useState(HOME_PATH);
+  const [currentPath, setCurrentPath] = useState(HOME_PATH);
+
+  const [previousPath, setPreviousPath] = useState(HOME_PATH);
 
   const [showWelcome, setShowWelcome] = useState(true);
 
@@ -32,6 +34,11 @@ export function useTerminal(windowId: string) {
   const clearTerminal = () => {
     setEntries([]);
     setShowWelcome(false);
+  };
+
+  const changeDirectory = (path: string) => {
+    setPreviousPath(currentPath);
+    setCurrentPath(path);
   };
 
   const executeCommand = () => {
@@ -92,7 +99,9 @@ export function useTerminal(windowId: string) {
       } else {
         result = selectedCommand.execute(args, {
           currentPath,
+          previousPath,
           history: updatedHistory,
+          changeDirectory,
         });
       }
     }

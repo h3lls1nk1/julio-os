@@ -26,4 +26,6 @@ export interface Application {
 
   showInDock: boolean;
   autoStart: boolean;
+
+  allowMultipleInstances?: boolean;
 }

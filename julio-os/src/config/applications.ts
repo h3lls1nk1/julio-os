@@ -68,6 +68,7 @@ export const applications: Application[] = [
 
     showInDock: true,
     autoStart: false,
+    allowMultipleInstances: true,
   },
   {
     id: "projects",

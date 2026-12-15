@@ -1,5 +1,6 @@
 import type { Application } from '../../types/application'
 import { useWindowStore } from '../../stores/windowStore'
+import type { MouseEvent } from 'react'
 
 interface DockItemProps {
     app: Application
@@ -31,7 +32,12 @@ export default function DockItem({ app }: DockItemProps) {
         (window) => window.isMinimized
     )
 
-    const handleClick = () => {
+    const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+        if (event.shiftKey && app.allowMultipleInstances) {
+            openWindow(app)
+            return
+        }
+
         if (!currentWindow) {
             openWindow(app)
             return
@@ -50,13 +56,37 @@ export default function DockItem({ app }: DockItemProps) {
         focusWindow(currentWindow.id)
     }
 
+    const handleAuxClick = (
+        event: MouseEvent<HTMLButtonElement>
+    ) => {
+        if (event.button !== 1) return
+
+        event.preventDefault()
+
+        if (app.allowMultipleInstances) {
+            openWindow(app)
+        }
+    }
+
     return (
         <button
             className="dock-item"
             aria-label={app.name}
             onClick={handleClick}
+            onAuxClick={handleAuxClick}
+            onMouseDown={(event) => {
+                if (event.button === 1) {
+                    event.preventDefault()
+                }
+            }}
         >
             <Icon size={28} strokeWidth={1.8} />
+
+            {appWindows.length > 1 && (
+                <span className="dock-instance-count">
+                    {appWindows.length}
+                </span>
+            )}
 
             <span className="dock-tooltip">
                 {app.name}
