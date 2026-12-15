@@ -1,0 +1,218 @@
+.education-section {
+  width: 100%;
+  max-width: 850px;
+
+  margin: 0 auto;
+}
+
+/* Cabecera */
+
+.education-heading {
+  margin-bottom: 16px;
+}
+
+.education-heading h1 {
+  margin: 0 0 8px;
+
+  color: #193521;
+
+  font-size: clamp(24px, 3.5cqw, 32px);
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.education-heading p {
+  margin: 0;
+
+  color: #687363;
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Listado */
+
+.education-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.education-item {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 20px;
+
+  padding: 26px 0;
+}
+
+.education-item:not(:last-child) {
+  border-bottom: 1px solid rgba(81, 115, 49, 0.16);
+}
+
+/* Iconos */
+
+.education-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 16px;
+
+  background-color: rgba(81, 115, 49, 0.09);
+
+  color: #527634;
+
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.education-item:hover .education-icon {
+  background-color: rgba(81, 115, 49, 0.15);
+  color: #294d15;
+}
+
+/* Información */
+
+.education-information {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.education-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.education-title h2 {
+  margin: 0;
+
+  color: #193521;
+
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+}
+
+.education-current {
+  padding: 4px 10px;
+
+  border-radius: 999px;
+
+  background-color: rgba(82, 125, 50, 0.12);
+
+  color: #42652a;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Centro educativo y fechas */
+
+.education-metadata {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px 24px;
+}
+
+.education-institution,
+.education-period {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+.education-institution {
+  color: #41652d;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.education-period {
+  color: #687363;
+
+  font-size: 13px;
+}
+
+/* Descripción */
+
+.education-description {
+  max-width: 680px;
+
+  margin: 0;
+
+  color: #475344;
+
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+@container (max-width: 600px) {
+  .education-item {
+    gap: 16px;
+
+    padding: 22px 0;
+  }
+
+  .education-icon {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 12px;
+  }
+
+  .education-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .education-title h2 {
+    font-size: 17px;
+  }
+
+  .education-metadata {
+    gap: 8px 16px;
+  }
+}
+
+@container (max-width: 420px) {
+  .education-item {
+    flex-direction: column;
+
+    gap: 14px;
+  }
+
+  .education-metadata {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .education-description {
+    line-height: 1.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .education-icon {
+    transition: none;
+  }
+}
