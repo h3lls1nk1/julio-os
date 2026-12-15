@@ -1,5 +1,7 @@
 import SimpleNavbar from "./components/SimpleNavbar";
 
+import CareerSection from "./sections/CareerSection";
+
 import HeroSection from "./sections/HeroSection";
 
 import ProjectsSection from "./sections/ProjectsSection";
@@ -18,14 +20,7 @@ export default function SimpleView() {
 
                 <ProjectsSection />
 
-                <section
-                    id="experience"
-                    className="simple-section"
-                >
-                    <h2 className="simple-section-title">
-                        Experiencia y formación
-                    </h2>
-                </section>
+                <CareerSection />
 
                 <section
                     id="technologies"
