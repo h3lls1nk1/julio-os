@@ -1,5 +1,7 @@
 
 import { SearchX } from 'lucide-react'
+import { useState } from 'react'
+import ProjectDetail from './components/ProjectDetail'
 
 import type { Project } from '../../types/project'
 
@@ -11,6 +13,9 @@ import ProjectFilters from './components/ProjectFilters'
 import './Projects.css'
 
 export default function Projects() {
+    const [selectedProject, setSelectedProject] =
+        useState<Project | null>(null)
+
     const {
         query,
         setQuery,
@@ -21,7 +26,19 @@ export default function Projects() {
     } = useProjectFilters()
 
     const openProject = (project: Project) => {
-        console.log('Abriendo proyecto:', project)
+        setSelectedProject(project)
+    }
+
+    if (selectedProject) {
+        return (
+            <div className="projects-app">
+                <ProjectDetail
+                    project={selectedProject}
+                    onSelect={setSelectedProject}
+                    onBack={() => setSelectedProject(null)}
+                />
+            </div>
+        )
     }
 
     return (
