@@ -1,0 +1,43 @@
+.security-labs {
+  width: 100%;
+  max-width: 950px;
+
+  margin: 0 auto;
+}
+
+.security-labs-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.security-labs-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  padding: 70px 20px;
+
+  color: var(--color-text-muted, #687363);
+
+  text-align: center;
+}
+
+.security-labs-empty h2 {
+  margin: 0;
+
+  color: var(--color-text, #193521);
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.security-labs-empty p {
+  margin: 0;
+
+  font-size: 14px;
+}

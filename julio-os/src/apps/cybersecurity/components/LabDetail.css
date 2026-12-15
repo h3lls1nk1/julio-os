@@ -1,0 +1,157 @@
+.lab-detail {
+  display: flex;
+  flex-direction: column;
+
+  gap: 28px;
+
+  width: 100%;
+  max-width: 900px;
+
+  margin: 0 auto;
+}
+
+.lab-back-button {
+  display: inline-flex;
+  align-items: center;
+
+  align-self: flex-start;
+
+  gap: 8px;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: var(--color-primary, #41652d);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.lab-back-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lab-detail-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 14px;
+}
+
+.lab-detail-header h1 {
+  margin: 0;
+
+  color: var(--color-text, #193521);
+
+  font-size: clamp(24px, 3.5cqw, 34px);
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.8px;
+}
+
+.lab-detail-header p {
+  margin: 0;
+
+  color: #475344;
+
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.lab-detail-metadata {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 18px;
+
+  color: var(--color-text-muted, #687363);
+
+  font-size: 13px;
+}
+
+.lab-detail-metadata span {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+.lab-detail-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(42, 65, 27, 0.16);
+}
+
+.lab-detail-section h2 {
+  margin: 0;
+
+  color: var(--color-text, #193521);
+
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.lab-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.lab-detail-resources {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.lab-resource {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  width: 100%;
+
+  padding: 15px 18px;
+
+  border: 1px solid rgba(42, 65, 27, 0.16);
+  border-radius: 10px;
+
+  background-color: rgba(255, 255, 255, 0.25);
+
+  color: var(--color-text, #193521);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  cursor: pointer;
+
+  transition: background-color 180ms ease;
+}
+
+.lab-resource:hover {
+  background-color: rgba(81, 115, 49, 0.09);
+}
+
+.lab-resource svg {
+  flex-shrink: 0;
+
+  color: var(--color-primary, #41652d);
+}
