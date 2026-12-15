@@ -1,6 +1,261 @@
 .contact-form-section {
+  display: flex;
+  flex-direction: column;
+
   width: 100%;
   max-width: 750px;
+  min-height: 100%;
 
   margin: 0 auto;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  gap: 20px;
+}
+
+/* Campos */
+
+.contact-form-row {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.contact-field > span {
+  color: var(--color-text, #193521);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.contact-field input,
+.contact-field textarea {
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  padding: 12px 14px;
+
+  border: 1px solid
+    var(--color-border, rgba(42, 65, 27, 0.24));
+
+  border-radius: 10px;
+
+  background-color: var(
+    --color-input,
+    rgba(255, 255, 255, 0.35)
+  );
+
+  color: var(--color-text, #193521);
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.contact-field input {
+  height: 44px;
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+  color: #818b79;
+}
+
+.contact-field input:hover,
+.contact-field textarea:hover {
+  border-color: rgba(67, 102, 39, 0.45);
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+  border-color: #638847;
+
+  background-color: rgba(255, 255, 255, 0.55);
+
+  box-shadow: 0 0 0 3px rgba(99, 136, 71, 0.1);
+}
+
+/* Mensaje */
+
+.contact-message-field {
+  flex: 1;
+}
+
+.contact-field textarea {
+  flex: 1;
+
+  min-height: 135px;
+
+  line-height: 1.65;
+
+  resize: vertical;
+}
+
+.contact-message-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.contact-character-count {
+  margin-left: auto;
+
+  color: var(--color-text-muted, #687363);
+
+  font-size: 12px;
+
+  white-space: nowrap;
+}
+
+/* Validación */
+
+.contact-field input[aria-invalid="true"],
+.contact-field textarea[aria-invalid="true"] {
+  border-color: #b94b40;
+}
+
+.contact-field-error {
+  color: #a63d34;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Botones */
+
+.contact-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding-top: 18px;
+
+  border-top: 1px solid
+    var(--color-border, rgba(42, 65, 27, 0.15));
+}
+
+.contact-send-button,
+.contact-discard-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  padding: 11px 20px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.contact-send-button {
+  background-color: var(--color-primary, #294d15);
+
+  color: #fff9eb;
+}
+
+.contact-send-button:hover:not(:disabled) {
+  background-color: #37651e;
+}
+
+.contact-discard-button {
+  background-color: transparent;
+
+  color: var(--color-text-muted, #687363);
+}
+
+.contact-discard-button:hover:not(:disabled) {
+  background-color: rgba(185, 54, 54, 0.08);
+
+  color: #aa3939;
+}
+
+.contact-form-actions button:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+}
+
+.contact-form-actions button:focus-visible {
+  outline: 2px solid #638847;
+  outline-offset: 3px;
+}
+
+@container contact (max-width: 800px) {
+  .contact-form {
+    gap: 16px;
+  }
+
+  .contact-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container contact (max-width: 650px) {
+  .contact-form-section {
+    min-height: auto;
+  }
+
+  .contact-field textarea {
+    min-height: 180px;
+  }
+}
+
+@container contact (max-width: 420px) {
+  .contact-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .contact-send-button,
+  .contact-discard-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-field input,
+  .contact-field textarea,
+  .contact-send-button,
+  .contact-discard-button {
+    transition: none;
+  }
 }

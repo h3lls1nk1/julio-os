@@ -120,7 +120,7 @@ export const applications: Application[] = [
 
     defaultSize: {
       width: 920,
-      height: 620,
+      height: 660,
     },
 
     showInDock: true,
