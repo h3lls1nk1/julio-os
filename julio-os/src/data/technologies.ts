@@ -12,6 +12,7 @@ export const technologies: TechnologyGroup[] = [
       "Java",
       "C++",
       "C#",
+      "SQL",
     ],
   },
 
@@ -53,11 +54,18 @@ export const technologies: TechnologyGroup[] = [
       "Wazuh",
       "Suricata",
       "Zeek",
-      "Elastic Stack",
+      "Elasticsearch",
+      "Kibana",
       "Wireshark",
       "Lynis",
       "Trivy",
     ],
+  },
+
+  {
+    id: "ai",
+    name: "Inteligencia artificial",
+    technologies: ["Ollama", "Qdrant", "YOLO", "RAG"],
   },
 
   {
@@ -70,6 +78,9 @@ export const technologies: TechnologyGroup[] = [
       "VS Code",
       "Postman",
       "SonarQube",
+      "GLPI",
+      "WordPress",
+      "Drupal",
     ],
   },
 ];

@@ -31,7 +31,14 @@ import {
   SiBitbucket,
   SiPostman,
   SiSonarqubecloud,
-  SiKubernetes
+  SiKubernetes,
+  SiElasticsearch,
+  SiKibana,
+  SiWordpress,
+  SiDrupal,
+  SiOllama,
+  SiQdrant,
+  SiYolo,
 } from "react-icons/si";
 
 import {
@@ -40,6 +47,9 @@ import {
   FaShieldHalved,
   FaBug,
   FaMagnifyingGlassChart,
+  FaDatabase,
+  FaTicket,
+  FaBrain,
 } from "react-icons/fa6";
 
 import { VscVscode } from "react-icons/vsc";
@@ -250,5 +260,55 @@ export const technologyIcons: Record<string, TechnologyIcon> = {
   Kubernetes: {
     icon: SiKubernetes,
     color: "#326CE5",
+  },
+
+  SQL: {
+    icon: FaDatabase,
+    color: "#4479A1",
+  },
+
+  Elasticsearch: {
+    icon: SiElasticsearch,
+    color: "#007E8A",
+  },
+
+  Kibana: {
+    icon: SiKibana,
+    color: "#D6468A",
+  },
+
+  WordPress: {
+    icon: SiWordpress,
+    color: "#21759B",
+  },
+
+  Drupal: {
+    icon: SiDrupal,
+    color: "#0678BE",
+  },
+
+  Ollama: {
+    icon: SiOllama,
+    color: "#252525",
+  },
+
+  Qdrant: {
+    icon: SiQdrant,
+    color: "#D9365C",
+  },
+
+  YOLO: {
+    icon: SiYolo,
+    color: "#326CE5",
+  },
+
+  RAG: {
+    icon: FaBrain,
+    color: "#8056B3",
+  },
+
+  GLPI: {
+    icon: FaTicket,
+    color: "#D98B25",
   },
 };

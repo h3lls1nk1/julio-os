@@ -1,6 +1,6 @@
 import type { TerminalCommand, OutputSegment } from "../types";
 
-import { skills } from "../../../data/skills";
+import { technologies } from "../../../data/technologies";
 
 export const skillsCommand: TerminalCommand = {
   name: "skills",
@@ -18,7 +18,7 @@ export const skillsCommand: TerminalCommand = {
       bold: true,
     });
 
-    skills.forEach((group) => {
+    technologies.forEach((group) => {
       output.push({
         text: `  ${group.name}\n`,
         type: "info",
