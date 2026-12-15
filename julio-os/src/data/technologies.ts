@@ -84,3 +84,14 @@ export const technologies: TechnologyGroup[] = [
     ],
   },
 ];
+
+export const featuredTechnologies = [
+  "Python",
+  "Django",
+  "FastAPI",
+  "React",
+  "PostgreSQL",
+  "Linux",
+  "Docker",
+  "Git",
+];

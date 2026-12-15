@@ -4,6 +4,8 @@ import CareerSection from "./sections/CareerSection";
 
 import HeroSection from "./sections/HeroSection";
 
+import TechnologiesSection from "./sections/TechnologiesSection";
+
 import ProjectsSection from "./sections/ProjectsSection";
 
 import { profile } from "../../data/profile";
@@ -22,14 +24,7 @@ export default function SimpleView() {
 
                 <CareerSection />
 
-                <section
-                    id="technologies"
-                    className="simple-section"
-                >
-                    <h2 className="simple-section-title">
-                        Tecnologías
-                    </h2>
-                </section>
+                <TechnologiesSection />
 
                 <section
                     id="security"
