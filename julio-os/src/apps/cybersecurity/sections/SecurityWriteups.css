@@ -1,0 +1,174 @@
+/* Próximamente */
+
+.writeups-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  min-height: 100%;
+
+  padding: 32px 16px;
+
+  box-sizing: border-box;
+
+  text-align: center;
+}
+
+.writeups-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100px;
+  height: 100px;
+
+  margin-bottom: 6px;
+
+  border-radius: 28px;
+
+  background-color: rgba(81, 115, 49, 0.09);
+
+  color: var(--color-primary, #41652d);
+}
+
+.writeups-empty h1 {
+  margin: 0;
+
+  color: var(--color-text, #193521);
+
+  font-size: clamp(24px, 3.5cqw, 32px);
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.writeups-empty p {
+  max-width: 460px;
+
+  margin: 0;
+
+  color: var(--color-text-muted, #687363);
+
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.writeups-empty-tags {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 10px;
+}
+
+/* Listado */
+
+.writeups-section {
+  max-width: 900px;
+
+  margin: 0 auto;
+}
+
+.writeups-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.writeup-item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+
+  padding: 22px;
+
+  background-color: rgba(255, 255, 255, 0.3);
+
+  border: 1px solid rgba(42, 65, 27, 0.16);
+  border-radius: 14px;
+}
+
+.writeup-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.writeup-heading h2 {
+  margin: 0;
+
+  color: var(--color-text, #193521);
+
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.writeup-metadata {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  color: var(--color-text-muted, #687363);
+
+  font-size: 13px;
+}
+
+.writeup-metadata span {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+.writeup-item p {
+  margin: 0;
+
+  color: #475344;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.writeup-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.writeup-open {
+  display: inline-flex;
+  align-items: center;
+
+  align-self: flex-start;
+
+  gap: 8px;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: var(--color-primary, #294d15);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.writeup-open:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

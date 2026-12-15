@@ -5,6 +5,8 @@ import {
     ChevronRight,
 } from "lucide-react";
 
+import { writeups } from "../../../data/writeups";
+
 import Badge from "../../../components/ui/badge/Badge";
 
 import type { LucideIcon } from "lucide-react";
@@ -50,7 +52,7 @@ const securityAreas: SecurityArea[] = [
         description:
             "Documentación y resolución de retos de ciberseguridad.",
         icon: NotebookPen,
-        comingSoon: true,
+        comingSoon: writeups.length === 0,
     },
 ];
 

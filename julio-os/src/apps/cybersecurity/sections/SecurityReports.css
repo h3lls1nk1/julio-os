@@ -1,0 +1,112 @@
+.security-reports {
+  width: 100%;
+  max-width: 900px;
+
+  margin: 0 auto;
+}
+
+.security-reports-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.security-report {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 20px 4px;
+}
+
+.security-report:not(:last-child) {
+  border-bottom: 1px solid rgba(42, 65, 27, 0.15);
+}
+
+.security-report-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 52px;
+  height: 52px;
+
+  border-radius: 13px;
+
+  background-color: rgba(178, 69, 54, 0.09);
+
+  color: #b04a3a;
+}
+
+.security-report-content {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  min-width: 0;
+
+  gap: 6px;
+}
+
+.security-report-content h2 {
+  margin: 0;
+
+  color: var(--color-text, #193521);
+
+  font-size: 16px;
+  font-weight: 650;
+
+  overflow-wrap: anywhere;
+}
+
+.security-report-content span {
+  color: var(--color-text-muted, #687363);
+
+  font-size: 13px;
+}
+
+.security-report-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+.security-report-actions button,
+.security-report-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  border: none;
+  border-radius: 9px;
+
+  background-color: transparent;
+
+  color: var(--color-primary, #41652d);
+
+  cursor: pointer;
+}
+
+.security-report-actions button:hover,
+.security-report-actions a:hover {
+  background-color: rgba(81, 115, 49, 0.1);
+}
+
+@container security (max-width: 500px) {
+  .security-report {
+    flex-wrap: wrap;
+
+    gap: 12px;
+  }
+
+  .security-report-actions {
+    margin-left: auto;
+  }
+}

@@ -4,26 +4,21 @@ import type {
     SecuritySectionId,
 } from "../../types/security";
 
-import SecurityHomelab from "./sections/SecurityHomelab";
+import SecurityWriteups from "./sections/SecurityWriteups";
+import SecurityReports from "./sections/SecurityReports";
 
-import { securitySections } from "../../config/securitySections";
+import SecurityHomelab from "./sections/SecurityHomelab";
 
 import SecuritySidebar from "./components/SecuritySidebar";
 
 import SecurityOverview from "./sections/SecurityOverview";
 import SecurityLabs from "./sections/SecurityLabs";
 
-import SectionHeading from "../../components/ui/sectionHeading/SectionHeading";
-
 import "./Cybersecurity.css";
 
 export default function Cybersecurity() {
     const [activeSection, setActiveSection] =
         useState<SecuritySectionId>("overview");
-
-    const currentSection = securitySections.find(
-        (section) => section.id === activeSection,
-    );
 
     const renderSection = () => {
         switch (activeSection) {
@@ -40,13 +35,11 @@ export default function Cybersecurity() {
             case "homelab":
                 return <SecurityHomelab />;
 
-            default:
-                return currentSection ? (
-                    <SectionHeading
-                        title={currentSection.name}
-                        description={currentSection.description}
-                    />
-                ) : null;
+            case "writeups":
+                return <SecurityWriteups />;
+
+            case "reports":
+                return <SecurityReports />;
         }
     };
 

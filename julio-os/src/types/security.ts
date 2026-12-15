@@ -45,3 +45,19 @@ export interface SecurityLab extends SecurityLabMetadata {
   images: SecurityResource[];
   reports: SecurityResource[];
 }
+
+export type WriteupDifficulty = "easy" | "medium" | "hard" | "insane";
+
+export interface WriteupMetadata {
+  title: string;
+  description: string;
+  platform: string;
+  difficulty: WriteupDifficulty;
+  date: string;
+  tags: string[];
+}
+
+export interface Writeup extends WriteupMetadata {
+  id: string;
+  content: string;
+}

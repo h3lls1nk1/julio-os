@@ -1,6 +1,7 @@
 import { House, FlaskConical, Server, NotebookPen, Files } from "lucide-react";
 
 import type { SecuritySection } from "../types/security";
+import { writeups } from "../data/writeups";
 
 export const securitySections: SecuritySection[] = [
   {
@@ -29,7 +30,7 @@ export const securitySections: SecuritySection[] = [
     name: "Writeups",
     description: "Resolución documentada de retos de ciberseguridad.",
     icon: NotebookPen,
-    comingSoon: true,
+    comingSoon: writeups.length === 0,
   },
 
   {
