@@ -2,7 +2,9 @@ import type { DirectoryNode, FileSystemNode, SearchResult } from "../types/files
 
 import { filesystem } from "../data/filesystem";
 
-export const HOME_PATH = "/home/julio";
+import { HOME_PATH } from "../config/filesystem";
+
+export { HOME_PATH };
 
 export function normalizePath(path: string): string {
   const segments = path.split("/");

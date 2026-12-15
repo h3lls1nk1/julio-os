@@ -14,7 +14,7 @@ interface WindowStore {
 
   focusWindow: (id: string) => void;
 
-  openWindow: (app: Application, file?: FileNode) => void;
+  openWindow: (app: Application, file?: FileNode) => string;
   closeWindow: (id: string) => void;
 
   moveWindow: (id: string, x: number, y: number) => void;
@@ -72,6 +72,8 @@ export const useWindowStore = create<WindowStore>((set) => ({
       activeWindowId: id,
       nextZIndex: state.nextZIndex + 1,
     }));
+
+    return id;
   },
 
   closeWindow: (id) => {

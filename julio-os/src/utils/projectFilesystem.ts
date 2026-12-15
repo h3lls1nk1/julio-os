@@ -4,6 +4,8 @@ import type {
   FileSystemNode,
 } from "../types/filesystem";
 
+import { HOME_PATH } from "../config/filesystem";
+
 import type { Project, ProjectCategory } from "../types/project";
 
 import { projects, projectCategories } from "../data/projects";
@@ -96,4 +98,10 @@ export function createProjectsFilesystem(): DirectoryNode {
     type: "directory",
     children: createProjectCategories(),
   };
+}
+
+export function getProjectPath(project: Project): string {
+  const category = projectCategories[project.category];
+
+  return `${HOME_PATH}/Proyectos/${category}/${project.name}`;
 }

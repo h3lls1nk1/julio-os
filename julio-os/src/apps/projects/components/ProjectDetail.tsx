@@ -4,9 +4,11 @@ import {
     GitBranch,
     CalendarDays,
     ArrowLeft,
+    FolderOpen
 } from 'lucide-react'
 
 import type { Project } from '../../../types/project'
+import { useDirectoryOpener } from '../../../hooks/useDirectoryOpener'
 
 import {
     projectCategories,
@@ -15,7 +17,10 @@ import {
 
 import { useFileOpener } from '../../../hooks/useFileOpener'
 
-import { createProjectReadme } from '../../../utils/projectFilesystem'
+import {
+    createProjectReadme,
+    getProjectPath,
+} from '../../../utils/projectFilesystem'
 
 import ProjectSidebar from './ProjectSidebar'
 import ProjectGallery from './ProjectGallery'
@@ -34,6 +39,7 @@ export default function ProjectDetail({
     onBack,
 }: ProjectDetailProps) {
     const { openFile } = useFileOpener()
+    const { openDirectory } = useDirectoryOpener()
 
     const Icon = project.icon
 
@@ -41,6 +47,10 @@ export default function ProjectDetail({
         const readme = createProjectReadme(project)
 
         openFile(readme)
+    }
+
+    const openProjectFolder = () => {
+        openDirectory(getProjectPath(project))
     }
 
     return (
@@ -144,6 +154,15 @@ export default function ProjectDetail({
                         >
                             <BookOpen size={19} />
                             Ver documentación
+                        </button>
+
+                        <button
+                            type="button"
+                            className="project-action"
+                            onClick={openProjectFolder}
+                        >
+                            <FolderOpen size={19} />
+                            Mostrar en el explorador
                         </button>
 
                         {project.github && (

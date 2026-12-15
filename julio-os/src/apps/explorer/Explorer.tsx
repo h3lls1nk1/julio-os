@@ -5,6 +5,10 @@ import {
     listDirectory,
 } from '../../utils/filesystem'
 
+import type { ApplicationProps } from '../../types/application'
+
+import { useExternalNavigation } from './hooks/useExternalNavigation'
+
 import { useExplorerNavigation } from './hooks/useExplorerNavigation'
 import { useExplorerView } from './hooks/useExplorerView'
 import { useExplorerSearch } from './hooks/useExplorerSearch'
@@ -17,7 +21,9 @@ import ExplorerStatusBar from './components/ExplorerStatusBar'
 
 import './Explorer.css'
 
-export default function Explorer() {
+export default function Explorer({
+    windowId,
+}: ApplicationProps) {
     const {
         currentPath,
         navigate,
@@ -55,6 +61,8 @@ export default function Explorer() {
         closeSearch()
         navigate(path)
     }
+
+    useExternalNavigation(windowId, handleNavigate)
 
     const getItemPath = (item: FileSystemNode) => {
         if (hasQuery) {
