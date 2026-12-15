@@ -309,3 +309,277 @@
     transform: none;
   }
 }
+
+.experience-section {
+  width: 100%;
+  max-width: 850px;
+
+  margin: 0 auto;
+}
+
+/* Cabecera */
+
+.experience-heading {
+  margin-bottom: 36px;
+}
+
+.experience-heading h1 {
+  margin: 0 0 8px;
+
+  color: #193521;
+
+  font-size: clamp(24px, 3.5cqw, 32px);
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.experience-heading p {
+  margin: 0;
+
+  color: #687363;
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Línea temporal */
+
+.experience-timeline {
+  position: relative;
+
+  margin-left: 8px;
+}
+
+.experience-item {
+  position: relative;
+
+  padding-left: 32px;
+  padding-bottom: 40px;
+}
+
+.experience-item:last-child {
+  padding-bottom: 8px;
+}
+
+.experience-item:not(:last-child)::before {
+  content: "";
+
+  position: absolute;
+
+  top: 12px;
+  bottom: -12px;
+  left: 0;
+
+  width: 2px;
+
+  background-color: rgba(81, 115, 49, 0.22);
+}
+
+/* Marcadores */
+
+.experience-marker {
+  position: absolute;
+
+  top: 7px;
+  left: -6px;
+
+  width: 14px;
+  height: 14px;
+
+  box-sizing: border-box;
+
+  border: 3px solid #608342;
+  border-radius: 50%;
+
+  background-color: #fff9eb;
+
+  z-index: 1;
+}
+
+.experience-marker-current {
+  background-color: #527d32;
+
+  box-shadow: 0 0 0 5px rgba(82, 125, 50, 0.13);
+}
+
+/* Puesto de trabajo */
+
+.experience-item-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.experience-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.experience-title h2 {
+  margin: 0;
+
+  color: #193521;
+
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.experience-current {
+  padding: 4px 10px;
+
+  border-radius: 999px;
+
+  background-color: rgba(82, 125, 50, 0.12);
+
+  color: #42652a;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Empresa */
+
+.experience-company {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: #41652d;
+
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Fechas y ubicación */
+
+.experience-metadata {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px 18px;
+
+  color: #687363;
+
+  font-size: 13px;
+}
+
+.experience-meta-item {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+.experience-duration {
+  padding: 3px 9px;
+
+  border-radius: 6px;
+
+  background-color: rgba(93, 116, 72, 0.09);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Responsabilidades */
+
+.experience-description {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  margin: 8px 0;
+  padding-left: 20px;
+
+  list-style: disc;
+
+  color: #475344;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.experience-description li::marker {
+  color: #759451;
+}
+
+/* Tecnologías */
+
+.experience-technologies {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.experience-technology {
+  padding: 5px 12px;
+
+  border: 1px solid rgba(81, 115, 49, 0.17);
+  border-radius: 7px;
+
+  background-color: rgba(81, 115, 49, 0.07);
+
+  color: #41652d;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+@container (max-width: 600px) {
+  .experience-heading {
+    margin-bottom: 28px;
+  }
+
+  .experience-item {
+    padding-left: 24px;
+    padding-bottom: 32px;
+  }
+
+  .experience-title h2 {
+    font-size: 19px;
+  }
+
+  .experience-company {
+    font-size: 15px;
+  }
+
+  .experience-metadata {
+    gap: 8px 12px;
+  }
+
+  .experience-description {
+    font-size: 14px;
+  }
+}
+
+@container (max-width: 400px) {
+  .experience-timeline {
+    margin-left: 6px;
+  }
+
+  .experience-item {
+    padding-left: 20px;
+  }
+
+  .experience-metadata {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .experience-technology {
+    padding: 4px 9px;
+  }
+
+  .experience-description {
+    padding-left: 16px;
+  }
+}
