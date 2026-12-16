@@ -24,9 +24,9 @@
 
   background: transparent;
 
-  color: var(--color-primary, #41652d);
+  color: var(--color-primary);
 
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   font-weight: 600;
 
   cursor: pointer;
@@ -48,9 +48,9 @@
 .lab-detail-header h1 {
   margin: 0;
 
-  color: var(--color-text, #193521);
+  color: var(--color-text);
 
-  font-size: clamp(24px, 3.5cqw, 34px);
+  font-size: calc(clamp(24px, 3.5cqw, 34px) * var(--text-scale, 1));
   font-weight: 750;
   line-height: 1.3;
   letter-spacing: -0.8px;
@@ -59,9 +59,9 @@
 .lab-detail-header p {
   margin: 0;
 
-  color: #475344;
+  color: var(--color-text-secondary);
 
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale, 1));
   line-height: 1.8;
 }
 
@@ -71,9 +71,9 @@
 
   gap: 18px;
 
-  color: var(--color-text-muted, #687363);
+  color: var(--color-text-muted);
 
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale, 1));
 }
 
 .lab-detail-metadata span {
@@ -91,15 +91,15 @@
 
   padding-top: 22px;
 
-  border-top: 1px solid rgba(42, 65, 27, 0.16);
+  border-top: 1px solid var(--color-border);
 }
 
 .lab-detail-section h2 {
   margin: 0;
 
-  color: var(--color-text, #193521);
+  color: var(--color-text);
 
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale, 1));
   font-weight: 700;
 }
 
@@ -127,14 +127,14 @@
 
   padding: 15px 18px;
 
-  border: 1px solid rgba(42, 65, 27, 0.16);
+  border: 1px solid var(--color-border);
   border-radius: 10px;
 
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: var(--color-surface-elevated);
 
-  color: var(--color-text, #193521);
+  color: var(--color-text);
 
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   font-weight: 500;
 
   text-align: left;
@@ -147,11 +147,11 @@
 }
 
 .lab-resource:hover {
-  background-color: rgba(81, 115, 49, 0.09);
+  background-color: var(--color-hover);
 }
 
 .lab-resource svg {
   flex-shrink: 0;
 
-  color: var(--color-primary, #41652d);
+  color: var(--color-primary);
 }

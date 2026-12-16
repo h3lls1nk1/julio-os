@@ -7,13 +7,13 @@
   padding: 24px;
 
   border: 1px solid
-    var(--color-border, rgba(42, 65, 27, 0.18));
+    var(--color-border);
 
   border-radius: 16px;
 
   background-color: var(
     --color-card,
-    rgba(255, 255, 255, 0.28)
+    var(--color-surface-elevated)
   );
 
   transition:
@@ -22,9 +22,9 @@
 }
 
 .lab-card:hover {
-  border-color: rgba(67, 102, 39, 0.35);
+  border-color: var(--color-accent-border);
 
-  background-color: rgba(255, 255, 255, 0.45);
+  background-color: var(--color-hover);
 }
 
 /* Cabecera */
@@ -49,9 +49,9 @@
 
   border-radius: 15px;
 
-  background-color: rgba(81, 115, 49, 0.1);
+  background-color: var(--color-hover);
 
-  color: var(--color-primary, #294d15);
+  color: var(--color-primary);
 }
 
 .lab-card-heading {
@@ -65,9 +65,9 @@
 }
 
 .lab-card-category {
-  color: var(--color-primary, #41652d);
+  color: var(--color-primary);
 
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale, 1));
   font-weight: 700;
   letter-spacing: 1px;
 
@@ -77,9 +77,9 @@
 .lab-card-heading h2 {
   margin: 0;
 
-  color: var(--color-text, #193521);
+  color: var(--color-text);
 
-  font-size: 19px;
+  font-size: calc(19px * var(--text-scale, 1));
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: -0.3px;
@@ -90,9 +90,9 @@
 .lab-card-description {
   margin: 0;
 
-  color: #475344;
+  color: var(--color-text-secondary);
 
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   line-height: 1.8;
 }
 
@@ -117,7 +117,7 @@
 
   padding-top: 18px;
 
-  border-top: 1px solid rgba(42, 65, 27, 0.14);
+  border-top: 1px solid var(--color-border);
 }
 
 .lab-card-metadata {
@@ -127,9 +127,9 @@
 
   gap: 16px;
 
-  color: var(--color-text-muted, #687363);
+  color: var(--color-text-muted);
 
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale, 1));
 }
 
 .lab-card-metadata span {
@@ -151,11 +151,11 @@
   border: none;
   border-radius: 9px;
 
-  background-color: var(--color-primary, #294d15);
+  background-color: var(--color-primary);
 
-  color: #fff9eb;
+  color: var(--color-on-primary);
 
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale, 1));
   font-weight: 600;
 
   cursor: pointer;
@@ -164,7 +164,7 @@
 }
 
 .lab-card-open:hover {
-  background-color: #37651e;
+  background-color: var(--color-primary-hover);
 }
 
 .lab-card-open svg {
@@ -176,7 +176,7 @@
 }
 
 .lab-card-open:focus-visible {
-  outline: 2px solid #638847;
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
@@ -190,7 +190,7 @@
   }
 
   .lab-card-heading h2 {
-    font-size: 17px;
+    font-size: calc(17px * var(--text-scale, 1));
   }
 
   .lab-card-icon {

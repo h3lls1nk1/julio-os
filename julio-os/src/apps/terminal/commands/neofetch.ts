@@ -1,3 +1,5 @@
+import { useSettingsStore } from "../../../stores/settingsStore";
+import { themeOptions, accentColors } from "../../../config/themes";
 import type { TerminalCommand, OutputSegment } from "../types";
 
 import { system } from "../../../config/system";
@@ -28,6 +30,8 @@ export const neofetchCommand: TerminalCommand = {
   execute: (_, context) => {
     const output: OutputSegment[] = [];
 
+    const { theme, accentColor } = useSettingsStore.getState().settings;
+    const mode = themeOptions.find((entry) => entry.id === theme)?.label;
     const information = [
       ["OS", `${system.name} ${system.version}`],
       ["Host", system.hostname],
@@ -36,7 +40,7 @@ export const neofetchCommand: TerminalCommand = {
       ["Shell", system.shell],
       ["Desktop", system.desktop],
       ["WM", system.windowManager],
-      ["Theme", system.theme],
+      ["Theme", `${mode} · ${accentColors[accentColor]?.label}`],
       ["Terminal", system.terminal],
       ["Usuario", profile.fullName],
       ["Ubicación", profile.location],

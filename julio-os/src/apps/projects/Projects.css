@@ -28,7 +28,7 @@
 }
 
 .projects-title h1 {
-    font-size: 28px;
+    font-size: calc(28px * var(--text-scale, 1));
     font-weight: 800;
     letter-spacing: -0.8px;
 }
@@ -45,11 +45,11 @@
 
     border-radius: 8px;
 
-    background-color: rgb(41 79 19 / 10%);
+    background-color: var(--color-hover);
 
     color: var(--color-primary);
 
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
     font-weight: 700;
 }
 
@@ -71,7 +71,7 @@
     border: 1px solid var(--color-border);
     border-radius: 12px;
 
-    background-color: rgb(255 255 255 / 35%);
+    background-color: var(--color-surface-elevated);
 
     color: var(--color-text-secondary);
 
@@ -83,7 +83,7 @@
 .projects-search:focus-within {
     border-color: var(--color-primary);
 
-    box-shadow: 0 0 0 3px rgb(41 79 19 / 8%);
+    box-shadow: 0 0 0 3px var(--color-hover);
 }
 
 .projects-search input {
@@ -95,7 +95,7 @@
 
     background-color: transparent;
 
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
     color: var(--color-text);
 }
 
@@ -117,7 +117,7 @@
 
     color: var(--color-text);
 
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
     font-weight: 600;
 
     transition:
@@ -127,7 +127,7 @@
 }
 
 .project-filter:hover {
-    background-color: rgb(41 79 19 / 7%);
+    background-color: var(--color-hover);
     border-color: var(--color-primary);
 }
 
@@ -135,7 +135,7 @@
     background-color: var(--color-primary);
     border-color: var(--color-primary);
 
-    color: white;
+    color: var(--color-on-primary);
 }
 
 .projects-content {
@@ -168,7 +168,7 @@
 
     padding: 22px;
 
-    background-color: rgb(255 255 255 / 25%);
+    background-color: var(--color-surface-elevated);
 
     border: 1px solid var(--color-border);
     border-radius: 18px;
@@ -185,11 +185,11 @@
 .project-card:hover {
     transform: translateY(-4px);
 
-    background-color: rgb(255 255 255 / 55%);
+    background-color: var(--color-hover);
 
-    border-color: #91a77a;
+    border-color: var(--color-primary);
 
-    box-shadow: 0 8px 22px rgb(41 79 19 / 10%);
+    box-shadow: 0 8px 22px var(--color-hover);
 }
 
 .project-card:active {
@@ -219,7 +219,7 @@
 }
 
 .project-card-heading h3 {
-    font-size: 19px;
+    font-size: calc(19px * var(--text-scale, 1));
     font-weight: 750;
 
     letter-spacing: -0.4px;
@@ -227,7 +227,7 @@
 }
 
 .project-category {
-    font-size: 11px;
+    font-size: calc(11px * var(--text-scale, 1));
     font-weight: 600;
 
     color: var(--color-text-secondary);
@@ -237,7 +237,7 @@
 }
 
 .project-description {
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
     line-height: 1.65;
 
     color: var(--color-text-secondary);
@@ -247,7 +247,7 @@
     align-self: flex-start;
     flex-shrink: 0;
 
-    color: #b68b31;
+    color: var(--color-warning);
     fill: #e8c66c;
 }
 
@@ -301,13 +301,13 @@
 .technology-tag {
     padding: 4px 10px;
 
-    background-color: rgb(41 79 19 / 8%);
+    background-color: var(--color-hover);
 
     border-radius: 7px;
 
     color: var(--color-primary);
 
-    font-size: 12px;
+    font-size: calc(12px * var(--text-scale, 1));
     font-weight: 600;
 }
 
@@ -320,7 +320,7 @@
 
     padding-top: 14px;
 
-    border-top: 1px solid rgb(41 79 19 / 10%);
+    border-top: 1px solid var(--color-hover);
 }
 
 .project-open {
@@ -328,7 +328,7 @@
     align-items: center;
     gap: 6px;
 
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
     font-weight: 700;
 
     color: var(--color-primary);
@@ -347,7 +347,7 @@
     align-items: center;
     gap: 6px;
 
-    font-size: 12px;
+    font-size: calc(12px * var(--text-scale, 1));
     font-weight: 600;
 }
 
@@ -363,19 +363,19 @@
 }
 
 .status-completed {
-    color: #39723a;
+    color: var(--color-success);
 }
 
 .status-in-progress {
-    color: #996515;
+    color: var(--color-warning);
 }
 
 .status-maintenance {
-    color: #32678e;
+    color: var(--color-info);
 }
 
 .status-archived {
-    color: #767676;
+    color: var(--color-text-muted);
 }
 
 .projects-empty {
@@ -395,12 +395,12 @@
 }
 
 .projects-empty h2 {
-    font-size: 20px;
+    font-size: calc(20px * var(--text-scale, 1));
     font-weight: 700;
 }
 
 .projects-empty p {
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
 }
 
 .projects-empty button {
@@ -411,9 +411,9 @@
 
     border-radius: 10px;
 
-    color: white;
+    color: var(--color-on-primary);
 
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
     font-weight: 600;
 }
 
@@ -457,12 +457,12 @@
     }
 
     .project-card-heading h3 {
-        font-size: 17px;
+        font-size: calc(17px * var(--text-scale, 1));
     }
 
     .project-filter {
         padding: 6px 12px;
-        font-size: 12px;
+        font-size: calc(12px * var(--text-scale, 1));
     }
 
     .projects-categories {
@@ -487,4 +487,23 @@
     .project-card:hover .project-open svg {
         transform: none;
     }
+}
+.desktop[data-theme="dark"] .project-icon-development {
+    background-color: #203d38;
+    color: #87ddca;
+}
+
+.desktop[data-theme="dark"] .project-icon-cybersecurity {
+    background-color: #2a4027;
+    color: #acdf88;
+}
+
+.desktop[data-theme="dark"] .project-icon-ai {
+    background-color: #3b2e49;
+    color: #d7bafa;
+}
+
+.desktop[data-theme="dark"] .project-icon-systems {
+    background-color: #493422;
+    color: #ffc184;
 }

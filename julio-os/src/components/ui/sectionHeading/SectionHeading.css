@@ -28,9 +28,9 @@
 .section-heading-content h1 {
   margin: 0;
 
-  color: var(--color-text, #193521);
+  color: var(--color-text);
 
-  font-size: clamp(24px, 3.5cqw, 32px);
+  font-size: calc(clamp(24px, 3.5cqw, 32px) * var(--text-scale, 1));
   font-weight: 750;
   letter-spacing: -0.8px;
   line-height: 1.3;
@@ -39,9 +39,9 @@
 .section-heading-content p {
   margin: 8px 0 0;
 
-  color: var(--color-text-muted, #687363);
+  color: var(--color-text-muted);
 
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale, 1));
   line-height: 1.6;
 }
 
@@ -63,6 +63,6 @@
   }
 
   .section-heading-content p {
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
   }
 }

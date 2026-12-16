@@ -8,7 +8,7 @@
     background-color: var(--color-surface);
     color: var(--color-text);
 
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
 
     container-type: inline-size;
 }
@@ -53,7 +53,7 @@
 }
 
 .explorer-toolbar button:not(:disabled):hover {
-    background-color: rgb(41 79 19 / 10%);
+    background-color: var(--color-hover);
 }
 
 .explorer-toolbar button:disabled {
@@ -72,7 +72,7 @@
     height: 36px;
     padding: 0 14px;
 
-    background-color: rgb(255 255 255 / 25%);
+    background-color: var(--color-surface-elevated);
 
     border: 1px solid var(--color-border);
     border-radius: 9px;
@@ -94,7 +94,7 @@
 
     border-right: 1px solid var(--color-border);
 
-    background-color: rgb(41 79 19 / 2%);
+    background-color: var(--color-hover);
 
     overflow-y: auto;
 }
@@ -103,7 +103,7 @@
     padding: 0 12px;
     margin-bottom: 10px;
 
-    font-size: 11px;
+    font-size: calc(11px * var(--text-scale, 1));
     font-weight: 700;
 
     text-transform: uppercase;
@@ -129,12 +129,12 @@
 }
 
 .sidebar-item:hover {
-    background-color: rgb(41 79 19 / 8%);
+    background-color: var(--color-hover);
 }
 
 .sidebar-item.sidebar-active {
     background-color: var(--color-primary);
-    color: white;
+    color: var(--color-on-primary);
 }
 
 .explorer-content {
@@ -163,7 +163,7 @@
 .explorer-list-header {
     padding: 10px 12px;
 
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
     font-weight: 600;
 
     color: var(--color-text-secondary);
@@ -174,7 +174,7 @@
 .explorer-row {
     padding: 14px 12px;
 
-    border-bottom: 1px solid rgb(41 79 19 / 10%);
+    border-bottom: 1px solid var(--color-hover);
 
     transition: background-color 0.15s ease;
 
@@ -182,7 +182,7 @@
 }
 
 .explorer-row:hover {
-    background-color: rgb(41 79 19 / 6%);
+    background-color: var(--color-hover);
 }
 
 .explorer-row:focus-visible {
@@ -205,8 +205,8 @@
 }
 
 .folder-icon {
-    color: #63863b;
-    fill: #63863b;
+    color: var(--color-primary);
+    fill: var(--color-primary);
 }
 
 .file-icon {
@@ -216,7 +216,7 @@
 .explorer-item-type,
 .explorer-item-date {
     color: var(--color-text-secondary);
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
 }
 
 .explorer-empty {
@@ -243,7 +243,7 @@
 
     border-top: 1px solid var(--color-border);
 
-    font-size: 12px;
+    font-size: calc(12px * var(--text-scale, 1));
     color: var(--color-text-secondary);
 }
 
@@ -322,7 +322,7 @@
 
     border-radius: 6px;
 
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
     font-weight: 500;
 
     white-space: nowrap;
@@ -331,7 +331,7 @@
 }
 
 .explorer-toolbar .breadcrumb-item:hover {
-    background-color: rgb(41 79 19 / 10%);
+    background-color: var(--color-hover);
 }
 
 .breadcrumb-separator {
@@ -343,7 +343,7 @@
     font-weight: 700;
     color: var(--color-primary);
 
-    background-color: rgb(41 79 19 / 7%);
+    background-color: var(--color-hover);
 }
 
 .explorer-view-switch {
@@ -356,7 +356,7 @@
     border: 1px solid var(--color-border);
     border-radius: 9px;
 
-    background-color: rgb(41 79 19 / 4%);
+    background-color: var(--color-hover);
 }
 
 .explorer-toolbar .explorer-view-switch button {
@@ -368,7 +368,7 @@
 
 .explorer-toolbar .explorer-view-switch .view-active {
     background-color: var(--color-primary);
-    color: white;
+    color: var(--color-on-primary);
 }
 
 .explorer-toolbar .explorer-view-switch .view-active:hover {
@@ -433,7 +433,7 @@
 }
 
 .grid-item-label {
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
     font-weight: 500;
     text-align: center;
 
@@ -441,16 +441,16 @@
 }
 
 .explorer-grid-item:hover {
-    background-color: rgb(41 79 19 / 7%);
+    background-color: var(--color-hover);
 }
 
 .explorer-row.explorer-selected,
 .explorer-grid-item.explorer-selected {
-    background-color: rgb(41 79 19 / 13%);
+    background-color: var(--color-selected);
 }
 
 .explorer-grid-item.explorer-selected {
-    border-color: rgb(41 79 19 / 35%);
+    border-color: var(--color-accent-border);
 }
 
 .explorer-row.explorer-selected {
@@ -510,7 +510,7 @@
     border: none;
     outline: none;
 
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
     color: var(--color-text);
 }
 
@@ -521,7 +521,7 @@
 .explorer-address:focus-within {
     border-color: var(--color-primary);
 
-    box-shadow: 0 0 0 3px rgb(41 79 19 / 8%);
+    box-shadow: 0 0 0 3px var(--color-hover);
 }
 
 .explorer-toolbar .explorer-search button {
@@ -540,7 +540,7 @@
     white-space: nowrap;
     text-overflow: ellipsis;
 
-    font-size: 11px;
+    font-size: calc(11px * var(--text-scale, 1));
     font-weight: 400;
 
     color: var(--color-text-secondary);
@@ -561,7 +561,7 @@
 
     padding: 6px;
 
-    background-color: rgb(255 248 233 / 96%);
+    background-color: var(--color-surface-elevated);
     backdrop-filter: blur(20px);
 
     color: var(--color-text);
@@ -587,7 +587,7 @@
 
     border-radius: 8px;
 
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
     font-weight: 500;
 
     text-align: left;
@@ -600,7 +600,7 @@
 .explorer-context-menu button:hover,
 .explorer-context-menu button:focus-visible {
     background-color: var(--color-primary);
-    color: white;
+    color: var(--color-on-primary);
 }
 
 .context-divider {

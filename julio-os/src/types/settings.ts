@@ -6,7 +6,6 @@ export type TextSize = "normal" | "large" | "extra-large";
 
 export type SettingsSection =
   | "appearance"
-  | "wallpaper"
   | "desktop"
   | "accessibility"
   | "about"

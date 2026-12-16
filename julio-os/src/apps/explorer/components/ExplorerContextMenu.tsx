@@ -98,6 +98,6 @@ export default function ExplorerContextMenu({
             )}
 
         </div>,
-        document.body
+        document.querySelector(".desktop") ?? document.body
     )
 }

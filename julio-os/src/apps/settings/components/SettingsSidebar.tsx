@@ -1,6 +1,5 @@
 import {
     Paintbrush,
-    Image,
     Monitor,
     Accessibility,
     Info,
@@ -27,11 +26,6 @@ const navigationItems: NavigationItem[] = [
         id: "appearance",
         label: "Apariencia",
         icon: Paintbrush,
-    },
-    {
-        id: "wallpaper",
-        label: "Fondo de escritorio",
-        icon: Image,
     },
     {
         id: "desktop",

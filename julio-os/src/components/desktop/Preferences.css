@@ -1,0 +1,51 @@
+.desktop[data-text-size="large"] { --text-scale: 1.12; }
+.desktop[data-text-size="extra-large"] { --text-scale: 1.25; }
+
+.desktop {
+  font-size: calc(1rem * var(--text-scale, 1));
+}
+
+.desktop[data-contrast="high"] {
+  --color-text: #07180d;
+  --color-text-muted: #283729;
+  --color-text-secondary: #172f1a;
+  --color-border: #58664f;
+  --color-glass: var(--color-surface);
+  --color-glass-border: var(--color-border);
+}
+
+.desktop[data-contrast="high"][data-theme="dark"] {
+  --color-text: #fff;
+  --color-text-secondary: #f0fff2;
+  --color-text-muted: #dfede2;
+  --color-border: #a7bba9;
+}
+
+.desktop[data-contrast="high"] :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.desktop[data-window-animation="off"] .window {
+  animation: none;
+}
+
+.desktop[data-motion="reduced"] *,
+.desktop[data-motion="reduced"] *::before,
+.desktop[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0s !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop *, .desktop *::before, .desktop *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

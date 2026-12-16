@@ -34,9 +34,9 @@
 .profile-heading h1 {
   margin: 0;
 
-  color: #193521;
+  color: var(--color-text);
 
-  font-size: clamp(30px, 4.5cqw, 48px);
+  font-size: calc(clamp(30px, 4.5cqw, 48px) * var(--text-scale, 1));
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -1.5px;
@@ -45,9 +45,9 @@
 .profile-heading h2 {
   margin: 0;
 
-  color: #41652d;
+  color: var(--color-primary);
 
-  font-size: clamp(16px, 2.2cqw, 22px);
+  font-size: calc(clamp(16px, 2.2cqw, 22px) * var(--text-scale, 1));
   font-weight: 600;
   line-height: 1.4;
 }
@@ -60,9 +60,9 @@
 
   margin-top: 4px;
 
-  color: #687363;
+  color: var(--color-text-muted);
 
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
 }
 
 /* Descripción */
@@ -72,9 +72,9 @@
 
   margin: 0;
 
-  color: #475344;
+  color: var(--color-text-secondary);
 
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale, 1));
   line-height: 1.85;
 }
 
@@ -99,7 +99,7 @@
   border: 1px solid transparent;
   border-radius: 10px;
 
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   font-weight: 600;
 
   text-decoration: none;
@@ -121,25 +121,25 @@
 }
 
 .profile-button-primary {
-  background-color: #294d15;
-  color: #fffcef;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .profile-button-primary:hover {
-  background-color: #37651e;
+  background-color: var(--color-primary-hover);
 }
 
 .profile-button-secondary {
   background-color: transparent;
 
-  border-color: rgba(41, 77, 21, 0.35);
+  border-color: var(--color-accent-border);
 
-  color: #294d15;
+  color: var(--color-primary);
 }
 
 .profile-button-secondary:hover {
-  background-color: rgba(41, 77, 21, 0.07);
-  border-color: #294d15;
+  background-color: var(--color-hover);
+  border-color: var(--color-primary);
 }
 
 /* Redes sociales */
@@ -157,9 +157,9 @@
 
   gap: 6px;
 
-  color: #526746;
+  color: var(--color-text-secondary);
 
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   font-weight: 500;
   text-decoration: none;
 
@@ -167,14 +167,14 @@
 }
 
 .profile-socials a:hover {
-  color: #294d15;
+  color: var(--color-primary);
 
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .profile-social-separator {
-  color: #849078;
+  color: var(--color-text-muted);
 }
 
 /* Ilustración */
@@ -211,7 +211,7 @@
   }
 
   .profile-description {
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
   }
 
   .profile-button {
@@ -247,11 +247,11 @@
 
 @container (max-width: 400px) {
   .profile-heading h1 {
-    font-size: 28px;
+    font-size: calc(28px * var(--text-scale, 1));
   }
 
   .profile-heading h2 {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .profile-actions {
@@ -295,9 +295,9 @@
 .experience-heading h1 {
   margin: 0 0 8px;
 
-  color: #193521;
+  color: var(--color-text);
 
-  font-size: clamp(24px, 3.5cqw, 32px);
+  font-size: calc(clamp(24px, 3.5cqw, 32px) * var(--text-scale, 1));
   font-weight: 750;
   letter-spacing: -0.8px;
 }
@@ -305,9 +305,9 @@
 .experience-heading p {
   margin: 0;
 
-  color: #687363;
+  color: var(--color-text-muted);
 
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale, 1));
   line-height: 1.6;
 }
 
@@ -341,7 +341,7 @@
 
   width: 2px;
 
-  background-color: rgba(81, 115, 49, 0.22);
+  background-color: var(--color-accent-border);
 }
 
 /* Marcadores */
@@ -357,16 +357,16 @@
 
   box-sizing: border-box;
 
-  border: 3px solid #608342;
+  border: 3px solid var(--color-primary);
   border-radius: 50%;
 
-  background-color: #fff9eb;
+  background-color: var(--color-surface-elevated);
 
   z-index: 1;
 }
 
 .experience-marker-current {
-  background-color: #527d32;
+  background-color: var(--color-primary);
 
   box-shadow: 0 0 0 5px rgba(82, 125, 50, 0.13);
 }
@@ -391,9 +391,9 @@
 .experience-title h2 {
   margin: 0;
 
-  color: #193521;
+  color: var(--color-text);
 
-  font-size: 21px;
+  font-size: calc(21px * var(--text-scale, 1));
   font-weight: 700;
   letter-spacing: -0.4px;
 }
@@ -405,9 +405,9 @@
 
   background-color: rgba(82, 125, 50, 0.12);
 
-  color: #42652a;
+  color: var(--color-success);
 
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
   font-weight: 600;
 }
 
@@ -419,9 +419,9 @@
 
   gap: 8px;
 
-  color: #41652d;
+  color: var(--color-primary);
 
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale, 1));
   font-weight: 600;
 }
 
@@ -434,9 +434,9 @@
 
   gap: 10px 18px;
 
-  color: #687363;
+  color: var(--color-text-muted);
 
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale, 1));
 }
 
 .experience-meta-item {
@@ -451,9 +451,9 @@
 
   border-radius: 6px;
 
-  background-color: rgba(93, 116, 72, 0.09);
+  background-color: var(--color-hover);
 
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
   font-weight: 500;
 }
 
@@ -470,14 +470,14 @@
 
   list-style: disc;
 
-  color: #475344;
+  color: var(--color-text-secondary);
 
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   line-height: 1.7;
 }
 
 .experience-description li::marker {
-  color: #759451;
+  color: var(--color-primary);
 }
 
 /* Tecnologías */
@@ -492,14 +492,14 @@
 .experience-technology {
   padding: 5px 12px;
 
-  border: 1px solid rgba(81, 115, 49, 0.17);
+  border: 1px solid var(--color-selected);
   border-radius: 7px;
 
-  background-color: rgba(81, 115, 49, 0.07);
+  background-color: var(--color-hover);
 
-  color: #41652d;
+  color: var(--color-primary);
 
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
   font-weight: 500;
 }
 
@@ -514,11 +514,11 @@
   }
 
   .experience-title h2 {
-    font-size: 19px;
+    font-size: calc(19px * var(--text-scale, 1));
   }
 
   .experience-company {
-    font-size: 15px;
+    font-size: calc(15px * var(--text-scale, 1));
   }
 
   .experience-metadata {
@@ -526,7 +526,7 @@
   }
 
   .experience-description {
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
   }
 }
 

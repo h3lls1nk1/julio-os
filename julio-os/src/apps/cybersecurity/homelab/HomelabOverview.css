@@ -8,9 +8,9 @@
 .homelab-description {
   margin: 0;
 
-  color: #475344;
+  color: var(--color-text-secondary);
 
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   line-height: 1.8;
 }
 
@@ -24,9 +24,9 @@
 .homelab-block h2 {
   margin: 0;
 
-  color: var(--color-text, #193521);
+  color: var(--color-text);
 
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale, 1));
   font-weight: 700;
   letter-spacing: -0.3px;
 }
@@ -52,10 +52,10 @@
 
   padding: 16px;
 
-  border: 1px solid rgba(42, 65, 27, 0.15);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
 
-  background-color: rgba(255, 255, 255, 0.28);
+  background-color: var(--color-surface-elevated);
 }
 
 .homelab-spec-icon {
@@ -70,9 +70,9 @@
 
   border-radius: 11px;
 
-  background-color: rgba(81, 115, 49, 0.09);
+  background-color: var(--color-hover);
 
-  color: var(--color-primary, #41652d);
+  color: var(--color-primary);
 }
 
 .homelab-spec-content {
@@ -85,15 +85,15 @@
 }
 
 .homelab-spec-content span {
-  color: var(--color-text-muted, #687363);
+  color: var(--color-text-muted);
 
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
 }
 
 .homelab-spec-content strong {
-  color: var(--color-text, #193521);
+  color: var(--color-text);
 
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   font-weight: 600;
 
   overflow-wrap: anywhere;
@@ -119,9 +119,9 @@
 
   gap: 12px;
 
-  color: #475344;
+  color: var(--color-text-secondary);
 
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   line-height: 1.6;
 }
 
@@ -130,7 +130,7 @@
 
   margin-top: 3px;
 
-  color: var(--color-primary, #527634);
+  color: var(--color-primary);
 }
 
 @container security (max-width: 650px) {

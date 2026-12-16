@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 
 import { useWindowStore } from '../../stores/windowStore'
-import { selectHasExpandedWindow } from '../../stores/windowSelectors'
+import { useDockAutoHide } from '../../hooks/useDockAutoHide'
 import { useWorkspaceSize } from '../../hooks/useWorkspaceSize'
 import { applications } from '../../config/applications'
 
@@ -14,16 +14,14 @@ import './WindowManager.css'
 export default function WindowManager() {
     const windows = useWindowStore((state) => state.windows)
 
-    const hasExpandedWindow = useWindowStore(
-        selectHasExpandedWindow
-    )
+    const hideDock = useDockAutoHide()
 
     const { workspaceRef, size } = useWorkspaceSize()
 
     return (
         <div
             ref={workspaceRef}
-            className={`window-manager ${hasExpandedWindow
+            className={`window-manager ${hideDock
                     ? 'window-manager-expanded'
                     : ''
                 }`}

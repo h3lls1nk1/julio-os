@@ -22,7 +22,7 @@
 }
 
 .education-item:not(:last-child) {
-  border-bottom: 1px solid rgba(81, 115, 49, 0.16);
+  border-bottom: 1px solid var(--color-selected);
 }
 
 /* Iconos */
@@ -39,9 +39,9 @@
 
   border-radius: 16px;
 
-  background-color: rgba(81, 115, 49, 0.09);
+  background-color: var(--color-hover);
 
-  color: #527634;
+  color: var(--color-primary);
 
   transition:
     background-color 200ms ease,
@@ -49,8 +49,8 @@
 }
 
 .education-item:hover .education-icon {
-  background-color: rgba(81, 115, 49, 0.15);
-  color: #294d15;
+  background-color: var(--color-selected);
+  color: var(--color-primary);
 }
 
 /* Información */
@@ -76,9 +76,9 @@
 .education-title h2 {
   margin: 0;
 
-  color: #193521;
+  color: var(--color-text);
 
-  font-size: 19px;
+  font-size: calc(19px * var(--text-scale, 1));
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: -0.3px;
@@ -103,16 +103,16 @@
 }
 
 .education-institution {
-  color: #41652d;
+  color: var(--color-primary);
 
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   font-weight: 600;
 }
 
 .education-period {
-  color: #687363;
+  color: var(--color-text-muted);
 
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale, 1));
 }
 
 /* Descripción */
@@ -122,9 +122,9 @@
 
   margin: 0;
 
-  color: #475344;
+  color: var(--color-text-secondary);
 
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   line-height: 1.75;
 }
 
@@ -148,7 +148,7 @@
   }
 
   .education-title h2 {
-    font-size: 17px;
+    font-size: calc(17px * var(--text-scale, 1));
   }
 
   .education-metadata {

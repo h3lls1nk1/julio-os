@@ -2,12 +2,10 @@ import { applications } from '../../config/applications'
 import { useWindowStore } from '../../stores/windowStore'
 import DockItem from './DockItem'
 import './Dock.css'
-import { selectHasExpandedWindow } from '../../stores/windowSelectors'
+import { useDockAutoHide } from '../../hooks/useDockAutoHide'
 
 export default function Dock() {
-    const hasExpandedWindow = useWindowStore(
-        selectHasExpandedWindow
-    )
+    const hideDock = useDockAutoHide()
 
     const windows = useWindowStore((state) => state.windows)
 
@@ -18,7 +16,7 @@ export default function Dock() {
 
     return (
         <div
-            className={`dock-container ${hasExpandedWindow ? 'dock-autohide' : ''
+            className={`dock-container ${hideDock ? 'dock-autohide' : ''
                 }`}
         >
             <nav className="dock" aria-label="Aplicaciones">

@@ -1,10 +1,14 @@
+import { useSettingsStore } from "../stores/settingsStore";
 import { useEffect } from "react";
 import { applications } from "../config/applications";
 import { useWindowStore } from "../stores/windowStore";
 
 export function useAutoStart() {
   useEffect(() => {
-    const startupApps = applications.filter((app) => app.autoStart);
+    const { showWelcomeOnStartup } = useSettingsStore.getState().settings;
+    const startupApps = applications.filter(
+      (app) => app.autoStart && (app.id !== "welcome" || showWelcomeOnStartup),
+    );
 
     startupApps.forEach((app) => {
       const { windows, openWindow } = useWindowStore.getState();

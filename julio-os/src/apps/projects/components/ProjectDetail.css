@@ -36,7 +36,7 @@
 
     border-right: 1px solid var(--color-border);
 
-    background-color: rgb(41 79 19 / 2%);
+    background-color: var(--color-hover);
 }
 
 .project-back {
@@ -48,14 +48,14 @@
 
     border-bottom: 1px solid var(--color-border);
 
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
     font-weight: 650;
 
     transition: background-color 0.2s ease;
 }
 
 .project-back:hover {
-    background-color: rgb(41 79 19 / 7%);
+    background-color: var(--color-hover);
 }
 
 .project-sidebar-list {
@@ -93,12 +93,12 @@
 }
 
 .project-sidebar-item:hover {
-    background-color: rgb(41 79 19 / 7%);
+    background-color: var(--color-hover);
 }
 
 .project-sidebar-item.project-sidebar-active {
     background-color: var(--color-primary);
-    color: white;
+    color: var(--color-on-primary);
 }
 
 .project-sidebar-info {
@@ -110,14 +110,14 @@
 }
 
 .project-sidebar-name {
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
     font-weight: 700;
 
     line-height: 1.35;
 }
 
 .project-sidebar-tech {
-    font-size: 12px;
+    font-size: calc(12px * var(--text-scale, 1));
     opacity: 0.75;
 }
 
@@ -132,7 +132,7 @@
 .project-detail-heading h1 {
     margin-top: 3px;
 
-    font-size: 30px;
+    font-size: calc(30px * var(--text-scale, 1));
     font-weight: 800;
 
     line-height: 1.2;
@@ -163,7 +163,7 @@
     align-items: center;
     gap: 6px;
 
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
 
     color: var(--color-text-secondary);
 }
@@ -171,7 +171,7 @@
 .project-detail-description {
     margin-bottom: 26px;
 
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
     line-height: 1.75;
 
     color: var(--color-text-secondary);
@@ -194,7 +194,7 @@
 
     overflow: hidden;
 
-    background-color: rgb(41 79 19 / 5%);
+    background-color: var(--color-hover);
 
     border: 1px solid var(--color-border);
     border-radius: 16px;
@@ -225,7 +225,7 @@
     width: 36px;
     height: 36px;
 
-    background-color: rgb(255 248 233 / 90%);
+    background-color: var(--color-glass);
     backdrop-filter: blur(10px);
 
     border: 1px solid var(--color-border);
@@ -274,7 +274,7 @@
     background-color: rgb(0 0 0 / 65%);
     color: white;
 
-    font-size: 12px;
+    font-size: calc(12px * var(--text-scale, 1));
 
     pointer-events: none;
 }
@@ -331,7 +331,7 @@
 .project-detail-section h2 {
     margin-bottom: 14px;
 
-    font-size: 19px;
+    font-size: calc(19px * var(--text-scale, 1));
     font-weight: 750;
 
     letter-spacing: -0.3px;
@@ -348,7 +348,7 @@
 
     border-radius: 9px;
 
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
 }
 
 .project-detail-actions {
@@ -368,7 +368,7 @@
     border: 1px solid var(--color-primary);
     border-radius: 11px;
 
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
     font-weight: 600;
 
     color: var(--color-primary);
@@ -381,13 +381,13 @@
 }
 
 .project-action:hover {
-    background-color: rgb(41 79 19 / 8%);
+    background-color: var(--color-hover);
     transform: translateY(-2px);
 }
 
 .project-action-primary {
     background-color: var(--color-primary);
-    color: white;
+    color: var(--color-on-primary);
 }
 
 .project-action-primary:hover {
@@ -422,7 +422,7 @@
     }
 
     .project-detail-heading h1 {
-        font-size: 25px;
+        font-size: calc(25px * var(--text-scale, 1));
     }
 }
 
@@ -438,7 +438,7 @@
 
         margin-bottom: 22px;
 
-        font-size: 14px;
+        font-size: calc(14px * var(--text-scale, 1));
         font-weight: 600;
 
         color: var(--color-primary);
@@ -455,7 +455,7 @@
     }
 
     .project-detail-heading h1 {
-        font-size: 21px;
+        font-size: calc(21px * var(--text-scale, 1));
     }
 
     .project-detail-heading .project-icon {
@@ -464,7 +464,7 @@
     }
 
     .project-detail-description {
-        font-size: 14px;
+        font-size: calc(14px * var(--text-scale, 1));
     }
 
     .project-action {

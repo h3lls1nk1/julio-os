@@ -16,7 +16,7 @@
 
   color: var(--settings-text);
 
-  font-size: 17px;
+  font-size: calc(17px * var(--text-scale, 1));
   font-weight: 750;
   letter-spacing: -0.3px;
 }
@@ -37,7 +37,7 @@
 
   color: var(--settings-muted);
 
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale, 1));
   line-height: 1.6;
 }
 
@@ -84,7 +84,7 @@
 .settings-row-title {
   color: var(--settings-text);
 
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale, 1));
   font-weight: 650;
   line-height: 1.4;
 
@@ -94,7 +94,7 @@
 .settings-row-description {
   color: var(--settings-muted);
 
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale, 1));
   line-height: 1.55;
 
   overflow-wrap: anywhere;
@@ -168,6 +168,7 @@
 }
 
 .settings-switch-active .settings-switch-thumb {
+  background: var(--settings-primary-text);
   transform: translateX(21px);
 }
 
@@ -204,7 +205,7 @@
   color: var(--settings-text);
 
   font: inherit;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   font-weight: 500;
 
   cursor: pointer;

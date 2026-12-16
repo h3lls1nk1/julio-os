@@ -23,7 +23,7 @@
 }
 
 .welcome h1 {
-    font-size: clamp(30px, 8cqw, 58px);
+    font-size: calc(clamp(30px, 8cqw, 58px) * var(--text-scale, 1));
     font-weight: 800;
 
     line-height: 1.15;
@@ -33,7 +33,7 @@
 }
 
 .welcome h2 {
-    font-size: clamp(17px, 3.6cqw, 25px);
+    font-size: calc(clamp(17px, 3.6cqw, 25px) * var(--text-scale, 1));
     font-weight: 550;
 
     color: var(--color-text-secondary);
@@ -44,7 +44,7 @@
 
     margin-top: 8px;
 
-    font-size: 15px;
+    font-size: calc(15px * var(--text-scale, 1));
     line-height: 1.7;
 
     color: var(--color-text-secondary);
@@ -58,13 +58,13 @@
     margin-bottom: 6px;
     padding: 5px 13px;
 
-    background-color: rgb(41 79 19 / 8%);
+    background-color: var(--color-hover);
     color: var(--color-primary);
 
-    border: 1px solid rgb(41 79 19 / 15%);
+    border: 1px solid var(--color-selected);
     border-radius: 999px;
 
-    font-size: 12px;
+    font-size: calc(12px * var(--text-scale, 1));
     font-weight: 600;
 }
 
@@ -72,7 +72,7 @@
     width: 7px;
     height: 7px;
 
-    background-color: #4b922b;
+    background-color: var(--color-success);
 
     border-radius: 50%;
 }
@@ -97,7 +97,7 @@
     border: 1px solid var(--color-primary);
     border-radius: 12px;
 
-    font-size: 15px;
+    font-size: calc(15px * var(--text-scale, 1));
     font-weight: 600;
 
     text-decoration: none;
@@ -111,13 +111,13 @@
 
 .welcome-primary {
     background-color: var(--color-primary);
-    color: white;
+    color: var(--color-on-primary);
 }
 
 .welcome-primary:hover {
     background-color: var(--color-primary-hover);
 
-    box-shadow: 0 4px 12px rgb(41 79 19 / 20%);
+    box-shadow: 0 4px 12px var(--color-accent-border);
 
     transform: translateY(-2px);
 }
@@ -128,7 +128,7 @@
 }
 
 .welcome-secondary:hover {
-    background-color: rgb(41 79 19 / 8%);
+    background-color: var(--color-hover);
 
     transform: translateY(-2px);
 }
@@ -150,7 +150,7 @@
 
     border-top: 1px solid var(--color-border);
 
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
 
     color: var(--color-text-secondary);
 }
@@ -223,6 +223,6 @@
     }
 
     .welcome-description {
-        font-size: 14px;
+        font-size: calc(14px * var(--text-scale, 1));
     }
 }

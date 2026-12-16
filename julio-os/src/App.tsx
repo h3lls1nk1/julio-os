@@ -51,7 +51,7 @@ export default function App() {
         )}
       </Suspense>
 
-      <NotificationContainer />
+      {currentView === "simple" && <NotificationContainer />}
     </>
   );
 }

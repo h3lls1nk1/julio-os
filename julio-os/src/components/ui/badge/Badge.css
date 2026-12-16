@@ -28,13 +28,13 @@
 .ui-badge-small {
   padding: 3px 9px;
 
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
 }
 
 .ui-badge-medium {
   padding: 5px 12px;
 
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
 }
 
 .ui-badge-rounded {
@@ -46,15 +46,15 @@
 .ui-badge-default {
   background-color: var(
     --badge-default-background,
-    rgba(81, 115, 49, 0.07)
+    var(--color-hover)
   );
 
   border-color: var(
     --badge-default-border,
-    rgba(81, 115, 49, 0.17)
+    var(--color-selected)
   );
 
-  color: var(--badge-default-text, #41652d);
+  color: var(--badge-default-text, var(--color-primary));
 }
 
 .ui-badge-success {
@@ -63,7 +63,7 @@
     rgba(82, 125, 50, 0.12)
   );
 
-  color: var(--badge-success-text, #42652a);
+  color: var(--badge-success-text, var(--color-success));
 
   font-weight: 600;
 }
@@ -74,7 +74,7 @@
     rgba(190, 132, 32, 0.13)
   );
 
-  color: var(--badge-warning-text, #855b16);
+  color: var(--badge-warning-text, var(--color-warning));
 }
 
 .ui-badge-danger {
@@ -83,7 +83,7 @@
     rgba(185, 54, 54, 0.1)
   );
 
-  color: var(--badge-danger-text, #a23434);
+  color: var(--badge-danger-text, var(--color-danger));
 }
 
 .ui-badge-info {
@@ -92,7 +92,7 @@
     rgba(48, 113, 163, 0.1)
   );
 
-  color: var(--badge-info-text, #32668e);
+  color: var(--badge-info-text, var(--color-info));
 }
 
 /* Indicador */

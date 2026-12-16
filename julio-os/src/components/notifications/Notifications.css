@@ -37,7 +37,7 @@
 
   backdrop-filter: blur(20px);
 
-  border: 1px solid rgba(42, 65, 27, 0.2);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
 
   box-shadow:
@@ -66,22 +66,22 @@
 
 .notification-success .notification-icon {
   background-color: rgba(82, 125, 50, 0.13);
-  color: #426d26;
+  color: var(--color-success);
 }
 
 .notification-info .notification-icon {
   background-color: rgba(48, 113, 163, 0.12);
-  color: #32668e;
+  color: var(--color-info);
 }
 
 .notification-warning .notification-icon {
   background-color: rgba(190, 132, 32, 0.14);
-  color: #96671c;
+  color: var(--color-warning);
 }
 
 .notification-error .notification-icon {
   background-color: rgba(185, 54, 54, 0.12);
-  color: #ad3939;
+  color: var(--color-danger);
 }
 
 /* Contenido */
@@ -100,9 +100,9 @@
 }
 
 .notification-application {
-  color: var(--color-text-muted, #687363);
+  color: var(--color-text-muted);
 
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale, 1));
   font-weight: 600;
   letter-spacing: 0.5px;
 }
@@ -110,9 +110,9 @@
 .notification-content h3 {
   margin: 0;
 
-  color: var(--color-text, #193521);
+  color: var(--color-text);
 
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   font-weight: 700;
   line-height: 1.4;
 }
@@ -120,9 +120,9 @@
 .notification-content p {
   margin: 0;
 
-  color: var(--color-text-muted, #687363);
+  color: var(--color-text-muted);
 
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale, 1));
   line-height: 1.5;
 }
 
@@ -145,7 +145,7 @@
   border: none;
   border-radius: 7px;
 
-  color: var(--color-text-muted, #687363);
+  color: var(--color-text-muted);
 
   cursor: pointer;
 
@@ -153,11 +153,11 @@
 }
 
 .notification-close:hover {
-  background-color: rgba(42, 65, 27, 0.1);
+  background-color: var(--color-border);
 }
 
 .notification-close:focus-visible {
-  outline: 2px solid #638847;
+  outline: 2px solid var(--color-primary);
 }
 
 /* Animaciones */

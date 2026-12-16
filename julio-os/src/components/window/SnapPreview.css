@@ -1,10 +1,10 @@
 .snap-preview {
     position: absolute;
 
-    background-color: rgb(255 248 233 / 35%);
+    background-color: color-mix(in srgb, var(--color-surface) 35%, transparent);
     backdrop-filter: blur(6px);
 
-    border: 2px solid rgb(255 255 255 / 70%);
+    border: 2px solid var(--color-primary);
     border-radius: var(--radius-window);
 
     box-shadow: inset 0 0 30px rgb(255 255 255 / 20%);

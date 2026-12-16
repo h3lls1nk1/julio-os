@@ -6,6 +6,9 @@ import AppearanceSettings from "./sections/AppearanceSettings";
 
 import SettingsSidebar from "./components/SettingsSidebar";
 
+import DesktopSettings from "./sections/DesktopSettings";
+import AboutSettings from "./sections/AboutSettings";
+import SystemSettings from "./sections/SystemSettings";
 import "./Settings.css";
 import "./components/SettingsControls.css";
 import AccessibilitySettings from "./sections/AccessibilitySettings";
@@ -22,11 +25,6 @@ const sections: Record<SettingsSection, SectionInformation> = {
             "Personaliza el aspecto y los colores de JulioOS.",
     },
 
-    wallpaper: {
-        title: "Fondo de escritorio",
-        description:
-            "Elige una imagen para personalizar tu escritorio.",
-    },
 
     desktop: {
         title: "Escritorio",
@@ -86,6 +84,10 @@ export default function Settings() {
                         {activeSection === "appearance" && (
                             <AppearanceSettings />
                         )}
+
+                        {activeSection === "desktop" && <DesktopSettings />}
+                        {activeSection === "about" && <AboutSettings />}
+                        {activeSection === "system" && <SystemSettings />}
 
                         {activeSection === "accessibility" && (
                             <AccessibilitySettings />

@@ -60,7 +60,7 @@
 .dock-item:hover,
 .dock-item:focus-visible {
     transform: translateY(-6px) scale(1.15);
-    background-color: rgb(41 79 19 / 10%);
+    background-color: var(--color-hover);
 }
 
 .dock-item:active {
@@ -81,7 +81,7 @@
 
     border-radius: 8px;
 
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
     font-weight: 500;
     white-space: nowrap;
 
@@ -209,12 +209,12 @@
     padding: 0 4px;
 
     background-color: var(--color-primary);
-    color: white;
+    color: var(--color-on-primary);
 
     border: 2px solid var(--color-surface);
     border-radius: 999px;
 
-    font-size: 10px;
+    font-size: calc(10px * var(--text-scale, 1));
     font-weight: 700;
 
     pointer-events: none;
