@@ -1,0 +1,89 @@
+import { useState } from "react";
+
+import type { SettingsSection } from "../../types/settings";
+
+import SettingsSidebar from "./components/SettingsSidebar";
+
+import "./Settings.css";
+
+interface SectionInformation {
+    title: string;
+    description: string;
+}
+
+const sections: Record<SettingsSection, SectionInformation> = {
+    appearance: {
+        title: "Apariencia",
+        description:
+            "Personaliza el aspecto y los colores de JulioOS.",
+    },
+
+    wallpaper: {
+        title: "Fondo de escritorio",
+        description:
+            "Elige una imagen para personalizar tu escritorio.",
+    },
+
+    desktop: {
+        title: "Escritorio",
+        description:
+            "Configura el comportamiento del escritorio y sus elementos.",
+    },
+
+    accessibility: {
+        title: "Accesibilidad",
+        description:
+            "Adapta la experiencia de JulioOS a tus necesidades.",
+    },
+
+    about: {
+        title: "Acerca del sistema",
+        description:
+            "Información sobre JulioOS y las tecnologías utilizadas.",
+    },
+
+    system: {
+        title: "Sistema",
+        description:
+            "Gestiona tus preferencias y el almacenamiento local.",
+    },
+};
+
+export default function Settings() {
+    const [activeSection, setActiveSection] =
+        useState<SettingsSection>("appearance");
+
+    const currentSection = sections[activeSection];
+
+    return (
+        <div className="settings-app">
+
+            <SettingsSidebar
+                activeSection={activeSection}
+                onSectionChange={setActiveSection}
+            />
+
+            <div
+                key={activeSection}
+                className="settings-content"
+            >
+                <div className="settings-content-inner">
+
+                    <header className="settings-heading">
+
+                        <h2>{currentSection.title}</h2>
+
+                        <p>{currentSection.description}</p>
+
+                    </header>
+
+                    <div className="settings-section-content">
+                        {/* Componentes de cada sección */}
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    );
+}

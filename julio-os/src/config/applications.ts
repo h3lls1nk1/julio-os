@@ -17,7 +17,6 @@ import { lazy } from "react";
 import type { Application } from "../types/application";
 
 import Welcome from "../apps/welcome/Welcome";
-import Placeholder from "../apps/placeholder/Placeholder";
 import Explorer from "../apps/explorer/Explorer";
 import MarkdownViewer from "../apps/markdown/MarkdownViewer";
 
@@ -28,6 +27,7 @@ const TerminalApp = lazy(() => import("../apps/terminal/Terminal"));
 const About = lazy(() => import("../apps/about/About"));
 const Contact = lazy(() => import("../apps/contact/Contact"));
 const Cybersecurity = lazy(() => import("../apps/cybersecurity/Cybersecurity"));
+const SettingsApp = lazy(() => import("../apps/settings/Settings"));
 
 export const applications: Application[] = [
   {
@@ -133,11 +133,13 @@ export const applications: Application[] = [
     id: "settings",
     name: "Configuración",
     icon: Settings,
-    component: Placeholder,
+    component: SettingsApp,
+
     defaultSize: {
-      width: 800,
-      height: 500,
+      width: 980,
+      height: 650,
     },
+
     showInDock: true,
     autoStart: false,
   },
