@@ -8,7 +8,7 @@ export const certifications: Certification[] = [
     year: 2025,
     type: "course",
     duration: 40,
-    logo: "images/certifications/cntg.svg",
+    logo: "images/certifications/cntg.webp",
   },
   {
     id: "toeic-b1-english",
@@ -23,7 +23,7 @@ export const certifications: Certification[] = [
     issuer: "Cisco Networking Academy",
     year: 2023,
     type: "certificate",
-    logo: "images/certifications/cisco.svg",
+    logo: "images/certifications/cisco.png",
   },
   {
     id: "google-inteligencia-productividad",

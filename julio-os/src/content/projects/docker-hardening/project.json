@@ -14,5 +14,6 @@
   "year": 2026,
   "status": "completed",
   "featured": true,
-  "visible": true
+  "visible": true,
+  "github": "https://github.com/h3lls1nk1/ansible"
 }

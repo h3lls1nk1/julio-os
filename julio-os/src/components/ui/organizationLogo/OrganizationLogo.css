@@ -51,3 +51,10 @@
     height: 40px;
   }
 }
+
+.experience-company .organization-logo,
+.simple-career-company .organization-logo {
+  width: 76px;
+  height: 44px;
+  padding: 4px;
+}

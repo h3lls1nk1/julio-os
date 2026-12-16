@@ -42,7 +42,7 @@ export default function ContactForm() {
         <section className="contact-form-section">
             <SectionHeading
                 title="Escríbeme"
-                description="¿Tienes una propuesta, una pregunta o un proyecto en mente? Estaré encantado de escucharte."
+                description="Tienes una propuesta, una pregunta o un proyecto en mente? Estaré encantado de que contactes conmigo."
             />
 
             <form
@@ -116,7 +116,7 @@ export default function ContactForm() {
 
                     <input
                         type="text"
-                        placeholder="¿Sobre qué quieres hablar?"
+                        placeholder="Sobre qué quieres hablar?"
                         maxLength={150}
                         required
                         value={form.subject}

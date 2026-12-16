@@ -31,7 +31,7 @@ export const experience: Experience[] = [
     startDate: "2024-04",
     endDate: "2024-11",
 
-    logo: "images/companies/dsg.svg",
+    logo: "images/companies/dsg.png",
 
     description: [
       "Desarrollo y mantenimiento de aplicaciones y herramientas internas con Python.",

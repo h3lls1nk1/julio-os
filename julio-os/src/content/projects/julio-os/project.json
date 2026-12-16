@@ -2,7 +2,7 @@
   "name": "JulioOS",
   "description": "Un escritorio Linux en el navegador para explorar mi portfolio, con ventanas ajustables, terminal interactiva y un sistema de archivos virtual.",
   "category": "development",
-  "status": "in-progress",
+  "status": "completed",
   "icon": "monitor",
   "technologies": [
     "React",
