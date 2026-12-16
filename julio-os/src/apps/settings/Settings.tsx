@@ -5,6 +5,8 @@ import type { SettingsSection } from "../../types/settings";
 import SettingsSidebar from "./components/SettingsSidebar";
 
 import "./Settings.css";
+import "./components/SettingsControls.css";
+import AccessibilitySettings from "./sections/AccessibilitySettings";
 
 interface SectionInformation {
     title: string;
@@ -78,7 +80,11 @@ export default function Settings() {
                     </header>
 
                     <div className="settings-section-content">
-                        {/* Componentes de cada sección */}
+
+                        {activeSection === "accessibility" && (
+                            <AccessibilitySettings />
+                        )}
+
                     </div>
 
                 </div>
