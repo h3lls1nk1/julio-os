@@ -2,15 +2,35 @@ import type { Certification } from "../types/profile";
 
 export const certifications: Certification[] = [
   {
-    id: "cntg-forensics",
-    name: "Computer Hacking Forensic Investigator (40 h)",
+    id: "cntg-chfi",
+    name: "Computer Hacking Forensic Investigator (CHFI)",
     issuer: "Centro de Novas Tecnoloxías de Galicia (CNTG)",
     year: 2025,
+    type: "course",
+    duration: 40,
+    logo: "images/certifications/cntg.svg",
   },
   {
-    id: "toefl-b1-english",
-    name: "TOEFL IBT B1 English",
-    issuer: "TOEFL",
+    id: "toeic-b1-english",
+    name: "TOEIC — B1 (MCER)",
+    issuer: "TOEIC",
     year: 2025,
+    type: "certificate",
+  },
+  {
+    id: "cisco-cybersecurity-essentials",
+    name: "Cybersecurity Essentials",
+    issuer: "Cisco Networking Academy",
+    year: 2023,
+    type: "certificate",
+    logo: "images/certifications/cisco.svg",
+  },
+  {
+    id: "google-inteligencia-productividad",
+    name: "Google: Inteligencia Artificial y productividad",
+    issuer: "Santander Open Academy",
+    year: 2025,
+    type: "certificate",
+    logo: "images/certifications/santander.svg",
   },
 ];

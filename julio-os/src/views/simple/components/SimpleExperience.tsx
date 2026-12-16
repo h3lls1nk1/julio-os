@@ -4,6 +4,8 @@ import { ChevronDown } from "lucide-react";
 
 import { experience } from "../../../data/experience";
 
+import OrganizationLogo from "../../../components/ui/organizationLogo/OrganizationLogo";
+
 import {
     formatMonthYear,
     calculateDuration,
@@ -57,7 +59,9 @@ export default function SimpleExperience() {
                                         {job.position}
                                     </span>
 
-                                    <span className="simple-career-company">
+                                    <span className="simple-career-company organization-name">
+                                        <OrganizationLogo logo={job.logo} />
+
                                         {job.company}
                                     </span>
 

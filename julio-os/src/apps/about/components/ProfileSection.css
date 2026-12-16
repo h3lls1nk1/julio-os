@@ -552,3 +552,30 @@
     padding-left: 16px;
   }
 }
+
+.profile-section > .profile-languages {
+  grid-column: 1 / -1;
+
+  padding-top: 26px;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.profile-section .profile-languages-list {
+  display: grid;
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(210px, 100%), 1fr)
+  );
+
+  gap: 12px 28px;
+}
+
+.profile-section .profile-language-item {
+  border-top: none;
+
+  justify-content: flex-start;
+
+  gap: 12px;
+}

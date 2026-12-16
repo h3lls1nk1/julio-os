@@ -7,6 +7,8 @@ import {
     CalendarDays,
 } from "lucide-react";
 
+import OrganizationLogo from "../../../components/ui/organizationLogo/OrganizationLogo";
+
 import Badge from "../../../components/ui/badge/Badge";
 import SectionHeading from "../../../components/ui/sectionHeading/SectionHeading";
 
@@ -60,8 +62,11 @@ export default function EducationSection() {
                                 </div>
 
                                 <div className="education-metadata">
-                                    <div className="education-institution">
-                                        <Landmark size={16} />
+                                    <div className="education-institution organization-name">
+                                        <OrganizationLogo
+                                            logo={item.logo}
+                                            fallback={Landmark}
+                                        />
 
                                         <span>{item.institution}</span>
                                     </div>

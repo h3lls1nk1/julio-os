@@ -6,6 +6,7 @@ export const education: Education[] = [
     title:
       "Curso de Especialización en Ciberseguridad en Entornos de las Tecnologías de la Información",
     institution: "IES San Clemente",
+    logo: "images/education/san-clemente.svg",
     startYear: 2025,
     endYear: 2026,
     description:
@@ -16,6 +17,7 @@ export const education: Education[] = [
     id: "dam",
     title: "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma",
     institution: "IES San Clemente",
+    logo: "images/education/san-clemente.svg",
     startYear: 2024,
     endYear: 2025,
     description:
@@ -26,6 +28,7 @@ export const education: Education[] = [
     id: "daw",
     title: "Técnico Superior en Desarrollo de Aplicaciones Web",
     institution: "IES San Clemente",
+    logo: "images/education/san-clemente.svg",
     startYear: 2022,
     endYear: 2024,
     description:

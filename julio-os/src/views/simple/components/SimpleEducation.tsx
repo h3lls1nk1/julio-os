@@ -8,6 +8,8 @@ import {
     ChevronDown,
 } from "lucide-react";
 
+import OrganizationLogo from "../../../components/ui/organizationLogo/OrganizationLogo";
+
 import type { LucideIcon } from "lucide-react";
 
 import { education } from "../../../data/education";
@@ -78,7 +80,9 @@ export default function SimpleEducation() {
                                             {item.title}
                                         </span>
 
-                                        <span className="simple-career-company">
+                                        <span className="simple-career-company organization-name">
+                                            <OrganizationLogo logo={item.logo} />
+
                                             {item.institution}
                                         </span>
 

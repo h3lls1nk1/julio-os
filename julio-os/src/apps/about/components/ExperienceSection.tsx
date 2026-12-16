@@ -4,6 +4,8 @@ import {
     Building2,
 } from "lucide-react";
 
+import OrganizationLogo from "../../../components/ui/organizationLogo/OrganizationLogo";
+
 import { experience } from "../../../data/experience";
 
 import SectionHeading from "../../../components/ui/sectionHeading/SectionHeading";
@@ -52,8 +54,11 @@ export default function ExperienceSection() {
                                 )}
                             </div>
 
-                            <div className="experience-company">
-                                <Building2 size={17} />
+                            <div className="experience-company organization-name">
+                                <OrganizationLogo
+                                    logo={job.logo}
+                                    fallback={Building2}
+                                />
 
                                 <span>{job.company}</span>
                             </div>

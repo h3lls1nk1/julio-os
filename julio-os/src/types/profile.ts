@@ -7,6 +7,7 @@ export interface Experience {
   endDate: string | null;
   description: string[];
   technologies: string[];
+  logo?: string;
 }
 
 export interface Education {
@@ -16,6 +17,7 @@ export interface Education {
   startYear: number;
   endYear: number | null;
   description?: string;
+  logo?: string;
 }
 
 export interface TechnologyGroup {
@@ -28,7 +30,12 @@ export interface Certification {
   id: string;
   name: string;
   issuer: string;
-  year: number;
+  year?: number;
+
+  type: "certificate" | "course";
+
+  duration?: number;
+  logo?: string;
   credentialUrl?: string;
   fileUrl?: string;
 }

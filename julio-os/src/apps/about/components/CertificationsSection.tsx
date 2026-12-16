@@ -6,6 +6,8 @@ import {
     ExternalLink,
 } from "lucide-react";
 
+import OrganizationLogo from "../../../components/ui/organizationLogo/OrganizationLogo";
+
 import SectionHeading from "../../../components/ui/sectionHeading/SectionHeading";
 
 import { certifications } from "../../../data/certifications";
@@ -17,7 +19,7 @@ import { useFileOpener } from "../../../hooks/useFileOpener";
 import "./CertificationsSection.css";
 
 const sortedCertifications = [...certifications].sort(
-    (a, b) => b.year - a.year,
+    (a, b) => (b.year ?? 0) - (a.year ?? 0),
 );
 
 export default function CertificationsSection() {
@@ -48,18 +50,31 @@ export default function CertificationsSection() {
                             <div className="certification-information">
                                 <h2>{certificate.name}</h2>
 
+                                <span className="certification-type">
+                                    {certificate.type === "course"
+                                        ? "Curso de formación"
+                                        : "Certificado de finalización"}
+
+                                    {certificate.duration &&
+                                        ` · ${certificate.duration} horas`}
+                                </span>
+
                                 <div className="certification-metadata">
-                                    <div className="certification-issuer">
-                                        <Building2 size={16} />
+                                    <div className="certification-issuer organization-name">
+                                        <OrganizationLogo
+                                            logo={certificate.logo}
+                                            fallback={Building2}
+                                        />
 
                                         <span>{certificate.issuer}</span>
                                     </div>
 
-                                    <div className="certification-year">
-                                        <CalendarDays size={15} />
-
-                                        <span>{certificate.year}</span>
-                                    </div>
+                                    {certificate.year && (
+                                        <div className="certification-year">
+                                            <CalendarDays size={16} />
+                                            <span>{certificate.year}</span>
+                                        </div>
+                                    )}
                                 </div>
 
                                 {(file || certificate.credentialUrl) && (

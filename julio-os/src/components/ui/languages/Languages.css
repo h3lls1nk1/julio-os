@@ -1,0 +1,118 @@
+.profile-languages {
+  width: 100%;
+
+  color: var(--color-text);
+}
+
+.profile-languages-title {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin: 0 0 12px;
+
+  font-size: calc(18px * var(--text-scale, 1));
+  font-weight: 750;
+
+  letter-spacing: -0.3px;
+}
+
+.profile-languages-title svg {
+  color: var(--color-primary);
+}
+
+.profile-languages-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-language-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  padding: 13px 0;
+}
+
+.profile-language-item + .profile-language-item {
+  border-top: 1px solid var(--color-border);
+}
+
+.profile-language-name {
+  font-size: calc(15px * var(--text-scale, 1));
+  font-weight: 600;
+}
+
+.profile-language-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.profile-language-level {
+  font-size: calc(14px * var(--text-scale, 1));
+
+  color: var(--color-text-secondary);
+}
+
+.profile-language-certificate {
+  padding: 4px 9px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+
+  background: var(--color-hover);
+  color: var(--color-primary);
+
+  font-size: calc(12px * var(--text-scale, 1));
+  font-weight: 600;
+}
+
+/* Integración en la vista sencilla */
+
+.simple-view .profile-languages {
+  margin-top: 40px;
+  padding-top: 30px;
+
+  border-top: 1px solid var(--simple-border);
+}
+
+.simple-view .profile-languages-list {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 32px;
+}
+
+.simple-view .profile-language-item {
+  justify-content: flex-start;
+
+  gap: 16px;
+
+  border-top: none;
+}
+
+@media (max-width: 850px) {
+  .simple-view .profile-languages-list {
+    grid-template-columns: 1fr;
+
+    gap: 0;
+  }
+
+  .simple-view .profile-language-item {
+    justify-content: space-between;
+  }
+
+  .simple-view .profile-language-item
+    + .profile-language-item {
+    border-top: 1px solid var(--simple-border);
+  }
+}

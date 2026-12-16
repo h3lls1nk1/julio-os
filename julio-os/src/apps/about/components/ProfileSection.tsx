@@ -6,6 +6,8 @@ import {
     Download
 } from "lucide-react";
 
+import Languages from "../../../components/ui/languages/Languages";
+
 import { profile } from "../../../data/profile";
 
 import Badge from "../../../components/ui/badge/Badge";
@@ -104,6 +106,8 @@ export default function ProfileSection() {
                     draggable={false}
                 />
             </div>
+
+            <Languages />
         </section>
     );
 }
