@@ -2,6 +2,8 @@ import { useState } from "react";
 
 import type { SettingsSection } from "../../types/settings";
 
+import AppearanceSettings from "./sections/AppearanceSettings";
+
 import SettingsSidebar from "./components/SettingsSidebar";
 
 import "./Settings.css";
@@ -80,6 +82,10 @@ export default function Settings() {
                     </header>
 
                     <div className="settings-section-content">
+
+                        {activeSection === "appearance" && (
+                            <AppearanceSettings />
+                        )}
 
                         {activeSection === "accessibility" && (
                             <AccessibilitySettings />
