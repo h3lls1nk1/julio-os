@@ -4,10 +4,10 @@ export const profile = {
 
   fullName: "Julio Aller Acuña",
 
-  role: "Desarrollo backend y ciberseguridad",
+  role: "Desarrollador fullstack y ciberseguridad",
 
   description:
-    "Desarrollo aplicaciones, automatizo procesos y diseño infraestructuras seguras. Me apasiona entender cómo funcionan los sistemas y cómo protegerlos.",
+    "Desarrollo aplicaciones y APIs, automatizo procesos y administro sistemas Linux. Me gusta construir proyectos seguros y experimentar con diferentes tecnologías y arquitecturas.",
 
   location: "Galicia, España",
 

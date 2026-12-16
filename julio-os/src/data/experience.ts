@@ -5,35 +5,39 @@ export const experience: Experience[] = [
     id: "dooingit",
     company: "DooingIT Ciberseguridad",
     position: "Desarrollador PHP",
-    location: "Galicia, España",
+    location: "Ames, España",
     startDate: "2025-04",
     endDate: "2025-06",
 
     description: [
-      "Desarrollo de plugins personalizados para GLPI.",
-      "Implementación de funcionalidades de control horario y gestión de permisos.",
-      "Participación como observador en auditorías técnicas y normativas.",
-      "Aplicación de buenas prácticas de desarrollo seguro.",
+      "Desarrollo de plugins personalizados para GLPI mediante PHP.",
+      "Implementación de funcionalidades de control horario y gestión de permisos de usuario.",
+      "Integración de aplicaicones y servicios mediante APIs.",
+      "Mantenimiento y resolución de incidencias en aplicaciones web.",
+      "Participación en auditorías técnicas y normativas de ciberseguridad.",
+      "Aplicación de buenas prácticas de desarrollo seguro y validación de datos."
     ],
 
-    technologies: ["PHP", "JavaScript", "SQL", "GLPI", "Git"],
+    technologies: ["PHP", "JavaScript", "SQL", "GLPI", "Git", "REST API"],
   },
 
   {
     id: "grupo-dsg",
     company: "Grupo DSG",
-    position: "Desarrollador Python",
-    location: "Galicia, España",
-    startDate: "2024-06",
-    endDate: "2024-10",
+    position: "Desarrollador fullstack",
+    location: "Santiago de Compostela, España",
+    startDate: "2024-04",
+    endDate: "2024-11",
 
     description: [
-      "Desarrollo y mantenimiento de aplicaciones web.",
-      "Integración de servicios mediante APIs.",
-      "Desarrollo y mantenimiento de sitios WordPress y Drupal.",
-      "Resolución de incidencias técnicas y mantenimiento de sistemas.",
+      "Desarrollo y mantenimiento de aplicaciones y herramientas internas con Python.",
+      "Integración de APIs para la sincronización de datos entre sistemas y distribuidores.",
+      "Automatización de procesos mediante scripts de Python y Bash.",
+      "Desarrollo y mantenimiento de sitios web con WordPress y Drupal.",
+      "Consultas y gestión de información en bases de datos SQL.",
+      "Diagnóstico y resolución de incidencias en aplicaciones, servidores y equipos informáticos."
     ],
 
-    technologies: ["Python", "JavaScript", "SQL", "WordPress", "Drupal", "Git"],
+    technologies: ["Python", "FastAPI", "Bash", "JavaScript", "SQL", "WordPress", "Drupal", "Git"],
   },
 ];

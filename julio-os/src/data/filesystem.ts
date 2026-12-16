@@ -7,6 +7,7 @@ import { createProjectsFilesystem } from "../utils/projectFilesystem";
 import about from "../content/personal/about.md?raw";
 import experience from "../content/personal/experience.md?raw";
 import education from "../content/personal/education.md?raw";
+import dockerHardening from "../content/security/docker-hardening/README.md?raw";
 
 
 export const filesystem: DirectoryNode = {
@@ -59,7 +60,15 @@ export const filesystem: DirectoryNode = {
       id: "lab",
       name: "Laboratorio",
       type: "directory",
-      children: [],
+      children: [
+        {
+          id: "docker-hardening-report",
+          name: "Docker_Hardening.md",
+          type: "file",
+          fileType: "markdown",
+          content: dockerHardening,
+        },
+      ],
     },
 
     {

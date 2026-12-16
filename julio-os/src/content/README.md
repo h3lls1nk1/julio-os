@@ -1,15 +1,31 @@
 # Bienvenido a JulioOS
 
-Soy **Julio Aller Acuña**, desarrollador de software con formación especializada en ciberseguridad.
+Hola! Soy Julio Aller Acuña.
 
-Este escritorio es mi portfolio personal, inspirado en los entornos de escritorio Linux.
+Este es mi portfolio personal, un escritorio interctivo 
+inspirado en los entornos Linux y desarrollado desde cero 
+como aplicación web.
 
-## Explora mi escritorio
+## Primeros pasos
 
-- **Documentos:** información personal y profesional.
-- **Proyectos:** aplicaciones y herramientas desarrolladas.
-- **Laboratorio:** infraestructura y servicios autoalojados.
-- **Certificaciones:** formación complementaria.
+- Abre Sobre mí para conocer mi trayectoria.
+- Explora mis proyectos de desarrollo y automatización.
+- Visita Ciberseguridad para descubrir mis laboratorios.
+- Consulta mi currículum desde Documentos.
+- Personaliza el escritorio desde Configuración.
+
+## Prefieres la terminal?
+
+Prueba algunos de estos comandos:
+
+```bash
+help
+neofetch
+ls
+pwd
+portfolio
+github
+```
 
 ## Tecnologías de JulioOS
 
@@ -20,21 +36,15 @@ Este escritorio es mi portfolio personal, inspirado en los entornos de escritori
 | Zustand | Gestión del estado |
 | Tailwind CSS | Estilos |
 | Vite | Entorno de desarrollo |
+| React Rnd | Gestión de ventanas |
 
-## Ejemplo de código
+## Hay algo más?
 
-```python
-class JulioOS:
-    def __init__(self):
-        self.author = "Julio Aller Acuña"
+Algunos archivos están ocultos y ciertos comandos
+no aparecen en la ayuda.
 
-    def welcome(self):
-        return "Bienvenido a mi portfolio"
-
-system = JulioOS()
-print(system.welcome())
-```
+Si eres curios@ los encontrarás!
 
 ---
 
-Gracias por visitar mi portfolio.
+Gracias por visitar mi portfolio. Julio Aller Acuña

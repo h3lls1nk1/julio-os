@@ -13,13 +13,14 @@ export const technologies: TechnologyGroup[] = [
       "C++",
       "C#",
       "SQL",
+      "Bash"
     ],
   },
 
   {
     id: "backend",
     name: "Backend",
-    technologies: ["Django", "FastAPI", "SQLAlchemy", "REST API"],
+    technologies: ["Django", "FastAPI", "SQLAlchemy", "Spring Boot", "Symfony", "REST API"],
   },
 
   {
@@ -31,7 +32,7 @@ export const technologies: TechnologyGroup[] = [
   {
     id: "databases",
     name: "Bases de datos",
-    technologies: ["PostgreSQL", "MySQL", "MariaDB", "SQLite"],
+    technologies: ["PostgreSQL", "MySQL", "MariaDB", "SQLite", "OracleDB"],
   },
 
   {
@@ -44,6 +45,7 @@ export const technologies: TechnologyGroup[] = [
       "Nginx",
       "Ansible",
       "VMware",
+      "Ubuntu Server"
     ],
   },
 
@@ -59,6 +61,7 @@ export const technologies: TechnologyGroup[] = [
       "Wireshark",
       "Lynis",
       "Trivy",
+      "Snort",
     ],
   },
 
