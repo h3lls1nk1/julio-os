@@ -1,12 +1,9 @@
-import { useState } from "react";
-
 import { useNotificationStore } from "../../../stores/notificationStore";
 
 import {
     MapPin,
     Mail,
     Copy,
-    Check,
     FileText,
     ExternalLink,
 } from "lucide-react";
