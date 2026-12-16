@@ -1,6 +1,6 @@
 {
   "name": "JulioOS",
-  "description": "Portfolio interactivo inspirado en Linux con un gestor de ventanas y un sistema de archivos virtual.",
+  "description": "Un escritorio Linux en el navegador para explorar mi portfolio, con ventanas ajustables, terminal interactiva y un sistema de archivos virtual.",
   "category": "development",
   "status": "in-progress",
   "icon": "monitor",
@@ -9,7 +9,8 @@
     "TypeScript",
     "Zustand",
     "Tailwind CSS",
-    "Vite"
+    "Vite",
+    "React Rnd"
   ],
   "featured": true,
   "visible": true,
