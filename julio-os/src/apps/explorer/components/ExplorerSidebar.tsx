@@ -7,7 +7,7 @@ import {
     Images,
 } from 'lucide-react'
 
-import { HOME_PATH } from '../../../utils/filesystem'
+import { HOME_PATH, getDirectoryByPath } from '../../../utils/filesystem'
 
 interface ExplorerSidebarProps {
     currentPath: string
@@ -47,6 +47,10 @@ const shortcuts = [
     },
 ]
 
+const availableShortcuts = shortcuts.filter(
+    (shortcut) => getDirectoryByPath(shortcut.path) !== null
+)
+
 export default function ExplorerSidebar({
     currentPath,
     onNavigate,
@@ -58,7 +62,7 @@ export default function ExplorerSidebar({
                 Accesos rápidos
             </span>
 
-            {shortcuts.map((shortcut) => {
+            {availableShortcuts.map((shortcut) => {
                 const Icon = shortcut.icon
 
                 const isActive =

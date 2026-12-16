@@ -1,6 +1,6 @@
 import readme from "../content/README.md?raw";
 
-import type { DirectoryNode } from "../types/filesystem";
+import type { DirectoryNode, FileSystemNode } from "../types/filesystem";
 import { certificationFiles, cvFile } from "./documents";
 import { createProjectsFilesystem } from "../utils/projectFilesystem";
 
@@ -10,12 +10,21 @@ import education from "../content/personal/education.md?raw";
 import dockerHardening from "../content/security/docker-hardening/README.md?raw";
 
 
+function removeEmptyDirectories(nodes: FileSystemNode[]): FileSystemNode[] {
+  return nodes.flatMap((node): FileSystemNode[] => {
+    if (node.type === "file") return [node];
+
+    const children = removeEmptyDirectories(node.children);
+    return children.length > 0 ? [{ ...node, children }] : [];
+  });
+}
+
 export const filesystem: DirectoryNode = {
   id: "home",
   name: "julio",
   type: "directory",
 
-  children: [
+  children: removeEmptyDirectories([
     {
       id: "documents",
       name: "Documentos",
@@ -126,5 +135,5 @@ export const filesystem: DirectoryNode = {
 
       - Julio`,
     },
-  ],
+  ]),
 };
