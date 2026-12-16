@@ -3,26 +3,19 @@
 ======================================== */
 
 .settings-app {
-  --settings-background: var(--color-background, #fff9eb);
-  --settings-sidebar: var(--color-sidebar, #f8f3e5);
+  --settings-background: var(--color-surface);
+  --settings-sidebar: var(--color-sidebar);
 
-  --settings-text: var(--color-text, #142f20);
-  --settings-muted: var(--color-text-muted, #687363);
+  --settings-text: var(--color-text);
+  --settings-muted: var(--color-text-muted);
 
-  --settings-primary: var(--color-primary, #294d15);
-  --settings-primary-text: var(--color-on-primary, #ffffff);
+  --settings-primary: var(--color-primary);
+  --settings-primary-text: var(--color-on-primary);
 
-  --settings-border: var(
-    --color-border,
-    rgba(42, 65, 27, 0.22)
-  );
+  --settings-border: var(--color-border);
+  --settings-hover: var(--color-hover);
 
-  --settings-hover: var(
-    --color-hover,
-    rgba(41, 77, 21, 0.07)
-  );
-
-  --settings-surface: var(--color-surface, #fffbf1);
+  --settings-surface: var(--color-surface-elevated);
 
   display: grid;
 

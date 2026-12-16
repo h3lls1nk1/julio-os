@@ -1,19 +1,31 @@
-import TopBar from '../topbar/TopBar'
-import Dock from '../dock/Dock'
-import WindowManager from '../window/WindowManager'
+import TopBar from "../topbar/TopBar";
+import Dock from "../dock/Dock";
+import WindowManager from "../window/WindowManager";
 
-import { useAutoStart } from '../../hooks/useAutoStart'
+import { useAutoStart } from "../../hooks/useAutoStart";
+import { useSystemSettings } from "../../hooks/useSystemSettings";
 
-import './Desktop.css'
+import "./Desktop.css";
 
 export default function Desktop() {
-    useAutoStart()
+    useAutoStart();
+
+    const {
+        resolvedTheme,
+        desktopStyles,
+    } = useSystemSettings();
 
     return (
-        <main className="desktop">
+        <main
+            className="desktop"
+            data-theme={resolvedTheme}
+            style={desktopStyles}
+        >
             <TopBar />
+
             <WindowManager />
+
             <Dock />
         </main>
-    )
+    );
 }
