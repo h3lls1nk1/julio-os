@@ -75,7 +75,7 @@ export default function HeroSection() {
 
             <div className="simple-hero-illustration">
                 <img
-                    src={`${import.meta.env.BASE_URL}images/simple/lighthouse.png`}
+                    src={`${import.meta.env.BASE_URL}images/simple/lighthouse.webp`}
                     alt=""
                     draggable={false}
                     fetchPriority="high"

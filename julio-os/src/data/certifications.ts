@@ -13,8 +13,8 @@ export const certifications: Certification[] = [
   {
     id: "toeic-b1-english",
     name: "TOEIC — B1 (MCER)",
-    issuer: "TOEIC",
-    year: 2025,
+    issuer: "Capman",
+    year: 2024,
     type: "certificate",
   },
   {

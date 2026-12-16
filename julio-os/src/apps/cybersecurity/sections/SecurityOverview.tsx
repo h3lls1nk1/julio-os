@@ -74,7 +74,7 @@ export default function SecurityOverview({
 
                 <img
                     className="security-hero-image"
-                    src={`${import.meta.env.BASE_URL}images/about/lighthouse.png`}
+                    src={`${import.meta.env.BASE_URL}images/about/lighthouse.webp`}
                     alt=""
                     draggable={false}
                 />

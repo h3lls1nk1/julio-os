@@ -85,10 +85,10 @@ export const filesystem: DirectoryNode = {
           children: [
             {
               id: "galicia-day",
-              name: "Costa gallega.png",
+              name: "Costa gallega.webp",
               type: "file",
               fileType: "image",
-              url: "/wallpapers/galicia-day.png",
+              url: "/wallpapers/galicia-day.webp",
             },
           ],
         },

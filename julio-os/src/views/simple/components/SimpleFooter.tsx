@@ -115,7 +115,7 @@ export default function SimpleFooter() {
 
                     <img
                         className="simple-footer-illustration"
-                        src={`${import.meta.env.BASE_URL}images/simple/coast.png`}
+                        src={`${import.meta.env.BASE_URL}images/simple/coast.webp`}
                         alt=""
                         loading="lazy"
                     />

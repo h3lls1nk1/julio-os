@@ -101,7 +101,7 @@ export default function ProfileSection() {
 
             <div className="profile-illustration">
                 <img
-                    src={`${import.meta.env.BASE_URL}images/about/lighthouse.png`}
+                    src={`${import.meta.env.BASE_URL}images/about/lighthouse.webp`}
                     alt=""
                     draggable={false}
                 />
